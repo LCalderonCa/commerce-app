@@ -2,7 +2,7 @@
 
 E-commerce de tecnología (tipo Coolbox) desarrollado para el curso **Desarrollo de Servicios Web**.
 
-- **Backend:** API RESTful generada con **JHipster 9** (Java 21 · Spring Boot · PostgreSQL en Docker) y ampliada con un servicio de negocio propio para la tienda.
+- **Backend:** API RESTful generada con **JHipster 9** (Java 21 · Spring Boot · H2 en desarrollo / PostgreSQL en producción) y ampliada con un servicio de negocio propio para la tienda.
 - **Frontend:** **Blazor Web App** en **.NET 10 (C#)** que consume la API.
 
 > Repositorio del backend: `<<ENLACE DEL REPOSITORIO BACKEND>>`
@@ -32,9 +32,9 @@ E-commerce de tecnología (tipo Coolbox) desarrollado para el curso **Desarrollo
 
 ```
 ┌──────────────────────┐   HTTP + JWT   ┌──────────────────────────────┐   JPA   ┌──────────────┐
-│  TiendaTech (Blazor) │ ─────────────► │ commerce-app (JHipster)      │ ──────► │ PostgreSQL   │
-│  .NET 10 · C#        │                │  web.rest   → CRUD generado  │         │ (Docker)     │
-│  localhost:5080      │ ◄───────────── │  tienda     → negocio propio │ ◄────── │ :15432       │
+│  TiendaTech (Blazor) │ ─────────────► │ commerce-app (JHipster)      │ ──────► │ H2 (archivo) │
+│  .NET 10 · C#        │                │  web.rest   → CRUD generado  │         │ target/h2db  │
+│  localhost:5080      │ ◄───────────── │  tienda     → negocio propio │ ◄────── │ /h2-console  │
 └──────────────────────┘     JSON       │  service / repository / domain│        └──────────────┘
                                          └──────────────────────────────┘
 ```
@@ -54,14 +54,13 @@ Capas del backend:
 
 ## Requisitos
 
-| Herramienta    | Versión                                         |
-| -------------- | ----------------------------------------------- |
-| Java           | 21                                              |
-| Node.js        | 22 o superior (para JHipster)                   |
-| JHipster       | 9.4 (`npm i -g generator-jhipster`)             |
-| Docker Desktop | 4.x con WSL 2 (virtualización activada en BIOS) |
-| .NET SDK       | 10                                              |
-| Postman        | cualquier versión reciente                      |
+| Herramienta | Versión                             |
+| ----------- | ----------------------------------- |
+| Java        | 21                                  |
+| Node.js     | 22 o superior (para JHipster)       |
+| JHipster    | 9.4 (`npm i -g generator-jhipster`) |
+| .NET SDK    | 10                                  |
+| Postman     | cualquier versión reciente          |
 
 ---
 
@@ -77,24 +76,27 @@ powershell -ExecutionPolicy Bypass -File .\ajustes.ps1
 ```
 
 `ajustes.ps1` reaplica la configuración propia después de cada regeneración:
-puertos (PostgreSQL 15432, API 9999), catálogo y API de tienda públicos, roles `ROLE_SUPERVISOR` / `ROLE_OPERADOR` y auditoría automática en todas las entidades.
+API en el puerto 9999, carga de datos de prueba, consola H2, catálogo y API de tienda públicos, roles `ROLE_SUPERVISOR` / `ROLE_OPERADOR` y auditoría automática en todas las entidades.
 
-Al arrancar en modo `dev`, Spring Boot levanta el contenedor de PostgreSQL y Liquibase crea las tablas.
+En modo `dev` la base de datos es **H2 en archivo** (`target/h2db`): no se necesita PostgreSQL ni Docker.
+Liquibase crea las tablas y carga los datos de prueba al primer arranque.
 Esperar el mensaje `Application 'commerceApp' is running!` → http://localhost:9999
 
-### 2. Datos de prueba
+### 2. Datos de prueba y consola H2
 
-Con el backend corriendo, en otra terminal:
+Se cargan solos al primer arranque desde `src/main/resources/config/liquibase/data/seed-datos-h2.sql`:
+63 productos con imágenes, 15 categorías, 18 marcas, 5 tiendas e inventario, 36 clientes, 11 empleados,
+89 pedidos en todos los estados con su detalle, historial, pagos, envíos, comprobantes y reseñas.
 
-```powershell
-powershell -ExecutionPolicy Bypass -File .\poblar-bd.ps1
-```
+Consola de la base de datos: http://localhost:9999/h2-console
 
-Carga `seed-datos.sql`: 63 productos con imágenes, 15 categorías, 18 marcas, 5 tiendas e inventario,
-36 clientes, 11 empleados, 89 pedidos en todos los estados con su detalle, historial, pagos, envíos,
-comprobantes y reseñas. Se puede ejecutar varias veces.
+| Campo    | Valor                                       |
+| -------- | ------------------------------------------- |
+| JDBC URL | `jdbc:h2:file:./target/h2db/db/commerceApp` |
+| Usuario  | `commerceApp`                               |
+| Clave    | (vacía)                                     |
 
-> Para empezar de cero: `docker compose -p commerceapp down`, luego `.\mvnw` y `poblar-bd.ps1`.
+> Para empezar de cero: detener el backend, borrar la carpeta `target/h2db` (o `.\mvnw clean`) y volver a ejecutar `.\mvnw`.
 
 ### 3. Frontend (TiendaTech)
 
@@ -115,7 +117,7 @@ Abrir http://localhost:5080. La URL del backend se configura en `appsettings.jso
 ```
 commerce-app/                         Backend JHipster
 ├─ commerce-app-v3.jdl                Modelo de datos (fuente de la generación)
-├─ ajustes.ps1 · poblar-bd.ps1 · seed-datos.sql
+├─ ajustes.ps1 · cargar-datos.ps1 · commerce-app.postman_collection.json
 └─ src/main/java/pe/commerce/app/
    ├─ domain/                         Entidades JPA (generadas)
    ├─ repository/                     Repositorios Spring Data (generados)
@@ -420,7 +422,7 @@ Fuera de alcance (servicios externos): procesamiento real de pagos (pasarela), g
 | Integrante                      | Rol                                    | Responsabilidades                                                                                                     |
 | ------------------------------- | -------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
 | Lucio Calderón Cáceres          | Jefe de proyecto y analista de negocio | Alcance, reglas de negocio, incorporación del feedback del docente, coordinación y revisión de entregables            |
-| Jairo Aranya Haman              | Arquitecto y modelador de datos        | Modelo JDL, generación con JHipster, PostgreSQL/Docker, Liquibase, configuración (`ajustes.ps1`) y diagrama E-R       |
+| Jairo Aranya Haman              | Arquitecto y modelador de datos        | Modelo JDL, generación con JHipster, H2, Liquibase, configuración (`ajustes.ps1`) y diagrama E-R                      |
 | Gino Llanes Calero              | Desarrollador backend                  | API de tienda (`VentaResource`, `VentaService`), validaciones, manejo de errores, job de expiración y datos de prueba |
 | Esteffen Medina Silva           | Desarrollador frontend                 | Front Blazor: layout, páginas, componentes, integración con la API y sesión JWT                                       |
 | Edwin Cristhian Huertas Arriaga | QA y documentación                     | Colección Postman y pruebas, README, informe técnico y repositorios en GitHub                                         |

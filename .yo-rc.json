@@ -8,7 +8,7 @@
     "creationTimestamp": 1702246707543,
     "databaseType": "sql",
     "defaultCommand": "app",
-    "devDatabaseType": "postgresql",
+    "devDatabaseType": "h2Disk",
     "enableTranslation": true,
     "entities": [
       "Ubigeo",

@@ -1,24 +1,42 @@
 package pe.commerce.app.config;
 
+import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.boot.test.context.TestConfiguration;
-import org.springframework.boot.testcontainers.service.connection.ServiceConnection;
-import org.springframework.context.annotation.Bean;
+import org.springframework.beans.factory.DisposableBean;
+import org.springframework.beans.factory.InitializingBean;
+import org.testcontainers.containers.JdbcDatabaseContainer;
 import org.testcontainers.containers.output.Slf4jLogConsumer;
 import org.testcontainers.postgresql.PostgreSQLContainer;
 
-@TestConfiguration(proxyBeanMethods = false)
-public class DatabaseTestcontainer {
+public class DatabaseTestcontainer implements SqlTestContainer, InitializingBean, DisposableBean {
 
-    private static final PostgreSQLContainer DATABASE_CONTAINER = new PostgreSQLContainer("postgres:18.6")
-        .withDatabaseName("commerceApp")
+    private static final Logger LOG = LoggerFactory.getLogger(DatabaseTestcontainer.class);
 
-        .withLogConsumer(new Slf4jLogConsumer(LoggerFactory.getLogger(DatabaseTestcontainer.class)))
-        .withReuse(true);
+    private PostgreSQLContainer databaseContainer;
 
-    @Bean
-    @ServiceConnection
-    PostgreSQLContainer databaseContainer() {
-        return DATABASE_CONTAINER;
+    @Override
+    public void destroy() {
+        if (null != databaseContainer && databaseContainer.isRunning()) {
+            databaseContainer.stop();
+        }
+    }
+
+    @Override
+    public void afterPropertiesSet() {
+        if (null == databaseContainer) {
+            databaseContainer = new PostgreSQLContainer("postgres:18.6")
+                .withDatabaseName("commerceApp")
+
+                .withLogConsumer(new Slf4jLogConsumer(LOG))
+                .withReuse(true);
+        }
+        if (!databaseContainer.isRunning()) {
+            databaseContainer.start();
+        }
+    }
+
+    @Override
+    public JdbcDatabaseContainer<?> getTestContainer() {
+        return databaseContainer;
     }
 }

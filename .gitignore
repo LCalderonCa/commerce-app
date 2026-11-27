@@ -57,3 +57,6 @@ desktop.ini
 #   .jhipster/  .yo-rc.json  .mvn/wrapper/  mvnw  mvnw.cmd
 #   commerce-app-v3.jdl  ajustes.ps1  poblar-bd.ps1  seed-datos.sql  cargar-datos.ps1
 ######################
+
+# Preferencias locales de la consola H2
+.h2.server.properties

@@ -42,6 +42,10 @@ if ($t -notmatch '/api/productos') {
 if ($t -notmatch '/api/tienda/publico') {
     $t = $t -replace '(?m)^(\s*\.requestMatchers\("/api/\*\*"\)\.authenticated\(\))', ('                    .requestMatchers("/api/tienda/publico/**").permitAll()' + "`n" + '$1')
 }
+if ($t -notmatch 'sameOrigin') {
+    $t = $t -replace '(?m)^(\s*http\.authorizeHttpRequests\(authz -> authz\.requestMatchers\("/h2-console/\*\*"\)\.permitAll\(\)\);)',
+        ('$1' + "`n" + '            http.headers(headers -> headers.frameOptions(frame -> frame.sameOrigin())); // la consola H2 usa frames')
+}
 Escribir $f $t
 Write-Host "2. Catalogo publico y API de tienda: OK"
 

@@ -930,11 +930,15 @@ public class VentaService {
             }
             devolverAlCarrito(carrito, d.getProducto(), d.getCantidad());
         }
-        em.createQuery("select e from Envio e where e.pedido = :p and e.estado = :pend", Envio.class)
+        List<Envio> envios = em
+            .createQuery("select e from Envio e where e.pedido = :p and e.estado = :pend", Envio.class)
             .setParameter("p", p)
             .setParameter("pend", EstadoEnvio.PENDIENTE)
-            .getResultList()
-            .forEach(em::remove);
+            .getResultList();
+        if (!envios.isEmpty()) {
+            p.setEnvio(null); // desvincula el lado inverso antes de borrar, si no Hibernate lo ve como transitorio
+            envios.forEach(em::remove);
+        }
         p.setEstado(EstadoPedido.EXPIRADO);
         historial(p, EstadoPedido.EXPIRADO, "Sin pago dentro de los " + MINUTOS_PAGO + " minutos; stock liberado");
     }
