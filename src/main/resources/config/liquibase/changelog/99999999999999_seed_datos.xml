@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <!-- Datos de prueba (clientes, empleados, catalogo, pedidos, pagos, comprobantes...).
+         Solo perfil dev (H2). Se ejecuta una vez; para recargar, borrar target/h2db. -->
+    <changeSet id="99999999999999-seed-datos" author="commerce-app" context="dev">
+        <sqlFile path="config/liquibase/data/seed-datos-h2.sql"
+                 encoding="UTF-8"
+                 splitStatements="true"
+                 stripComments="true"
+                 relativeToChangelogFile="false"/>
+    </changeSet>
+</databaseChangeLog>

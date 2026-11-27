@@ -1,31 +1,34 @@
-# ajustes.ps1 (version 3) - reaplica los ajustes propios despues de regenerar con JHipster
-# Uso: copiar en la raiz del proyecto y ejecutar  .\ajustes.ps1
+# ajustes.ps1 (version 4) - reaplica los ajustes propios despues de regenerar con JHipster
+# Uso: en la raiz del proyecto ejecutar  .\ajustes.ps1
 # Se puede ejecutar varias veces (no duplica cambios).
-# Configuracion del equipo: PostgreSQL en Docker (puerto 15432 en el host), API en 9999.
-# Si antes se aplico la version para PostgreSQL local, la revierte.
+# Desarrollo con H2 en archivo (sin PostgreSQL ni Docker), API en 9999.
+# Consola H2: http://localhost:9999/h2-console
+#   JDBC URL: jdbc:h2:file:./target/h2db/db/commerceApp   Usuario: commerceApp   Clave: (vacia)
 Set-Location $PSScriptRoot
 $ErrorActionPreference = "Stop"
 $utf8 = New-Object System.Text.UTF8Encoding($false)
 function Leer($p) { [IO.File]::ReadAllText((Resolve-Path $p).Path, $utf8) }
 function Escribir($p, $t) { [IO.File]::WriteAllText((Resolve-Path $p).Path, $t, $utf8) }
 
-# 1. PostgreSQL en Docker (15432), API en 9999 y sin datos de relleno (faker)
-$f = "src\main\docker\postgresql.yml"
-Escribir $f ((Leer $f) -replace '127\.0\.0\.1:5432:5432', '127.0.0.1:15432:5432')
-
-$f = "src\main\resources\config\application.yml"
-Escribir $f ((Leer $f) -replace '(compose:\s*\r?\n\s*enabled:) false', '$1 true')
-
-$f = "src\main\resources\config\application-secret-samples.yml"
-Escribir $f ((Leer $f) -replace '(?m)^([ \t]+password:)[^\r\n]*', '$1')
-
+# 1. API en 9999, sin datos de relleno (faker) y carga del seed en H2
 $f = "src\main\resources\config\application-dev.yml"
 Escribir $f ((Leer $f) `
-    -replace 'localhost:5432/', 'localhost:15432/' `
     -replace 'port: 8080', 'port: 9999' `
     -replace 'base-url: http://127\.0\.0\.1:8080', 'base-url: http://127.0.0.1:9999' `
     -replace 'contexts: dev, faker', 'contexts: dev')
-Write-Host "1. Docker (15432), puerto 9999 y faker: OK"
+
+foreach ($s in "src\main\resources\config\liquibase\changelog\99999999999999_seed_datos.xml",
+               "src\main\resources\config\liquibase\data\seed-datos-h2.sql") {
+    if (-not (Test-Path $s)) { throw "Falta $s" }
+}
+$f = "src\main\resources\config\liquibase\master.xml"
+$t = Leer $f
+if ($t -notmatch '99999999999999_seed_datos') {
+    $t = $t -replace '</databaseChangeLog>',
+        ('    <include file="config/liquibase/changelog/99999999999999_seed_datos.xml" relativeToChangelogFile="false"/>' + "`n</databaseChangeLog>")
+    Escribir $f $t
+}
+Write-Host "1. H2, puerto 9999, sin faker y seed: OK"
 
 # 2. Catalogo publico (lectura abierta, escritura solo ADMIN)
 $f = "src\main\java\pe\commerce\app\config\SecurityConfiguration.java"
