@@ -783,7 +783,6 @@ public class VentaService {
             d.setDescuento(desc);
             d.setSubtotal(precio(prod).multiply(BigDecimal.valueOf(i.getCantidad())));
             d.setProducto(prod);
-            d.setCarritoItem(i);
             d.setPedido(p);
             em.persist(d);
             i.setEstado(EstadoItemCarrito.CONVERTIDO);
@@ -922,20 +921,14 @@ public class VentaService {
 
     private void expirar(Pedido p) {
         Tienda origen = p.getTiendaRecojo() != null ? p.getTiendaRecojo() : almacen();
+        Carrito carrito = carritoDe(p.getCliente());
         for (PedidoDetalle d : detalles(p)) {
             if (origen != null) {
                 inventario(d.getProducto(), origen, true).ifPresent(inv ->
                     inv.setStockReservado(Math.max(0, inv.getStockReservado() - d.getCantidad()))
                 );
             }
-            CarritoItem item = d.getCarritoItem();
-            if (item != null) {
-                d.setCarritoItem(null);
-                if (item.getEstado() == EstadoItemCarrito.CONVERTIDO) {
-                    item.setEstado(EstadoItemCarrito.ACTIVO);
-                    item.setSeleccionado(true);
-                }
-            }
+            devolverAlCarrito(carrito, d.getProducto(), d.getCantidad());
         }
         em.createQuery("select e from Envio e where e.pedido = :p and e.estado = :pend", Envio.class)
             .setParameter("p", p)
@@ -944,6 +937,33 @@ public class VentaService {
             .forEach(em::remove);
         p.setEstado(EstadoPedido.EXPIRADO);
         historial(p, EstadoPedido.EXPIRADO, "Sin pago dentro de los " + MINUTOS_PAGO + " minutos; stock liberado");
+    }
+
+    /**
+     * Devuelve un producto al carrito tras la expiracion del pedido. El detalle del pedido no
+     * depende del carrito: se busca por producto y se suma la cantidad o se crea el item.
+     */
+    private void devolverAlCarrito(Carrito carrito, Producto producto, int cantidad) {
+        CarritoItem item = em
+            .createQuery("select i from CarritoItem i where i.carrito = :c and i.producto = :p and i.estado in :estados", CarritoItem.class)
+            .setParameter("c", carrito)
+            .setParameter("p", producto)
+            .setParameter("estados", List.of(EstadoItemCarrito.ACTIVO, EstadoItemCarrito.GUARDADO))
+            .getResultStream()
+            .findFirst()
+            .orElse(null);
+        boolean nuevo = item == null;
+        if (nuevo) {
+            item = new CarritoItem();
+            item.setCarrito(carrito);
+            item.setProducto(producto);
+            item.setCantidad(cantidad);
+        } else {
+            item.setCantidad(item.getCantidad() + cantidad);
+        }
+        item.setEstado(EstadoItemCarrito.ACTIVO);
+        item.setSeleccionado(true);
+        if (nuevo) em.persist(item);
     }
 
     private record Calculo(

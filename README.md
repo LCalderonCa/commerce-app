@@ -1,171 +1,426 @@
-# commerceApp
+# commerce-app · TiendaTech
 
-This application was generated using JHipster 9.4.0, you can find documentation and help at [https://www.jhipster.tech/documentation-archive/v9.4.0](https://www.jhipster.tech/documentation-archive/v9.4.0).
+E-commerce de tecnología (tipo Coolbox) desarrollado para el curso **Desarrollo de Servicios Web**.
 
-## Project Structure
+- **Backend:** API RESTful generada con **JHipster 9** (Java 21 · Spring Boot · PostgreSQL en Docker) y ampliada con un servicio de negocio propio para la tienda.
+- **Frontend:** **Blazor Web App** en **.NET 10 (C#)** que consume la API.
 
-Node is required for generation and recommended for development. `package.json` is always generated for a better development experience with prettier, commit hooks, scripts and so on.
+> Repositorio del backend: `<<ENLACE DEL REPOSITORIO BACKEND>>`
+> Repositorio del front (TiendaTech): `<<ENLACE DEL REPOSITORIO FRONT>>`
 
-In the project root, JHipster generates configuration files for tools like git, prettier, eslint, husky, and others that are well known and you can find references in the web.
+---
 
-`/src/*` structure follows default Java structure.
+## Contenido
 
-- `.yo-rc.json` - Yeoman configuration file
-  JHipster configuration is stored in this file at `generator-jhipster` key. You may find `generator-jhipster-*` for specific blueprints configuration.
-- `.yo-resolve` (optional) - Yeoman conflict resolver
-  Allows to use a specific action when conflicts are found skipping prompts for files that matches a pattern. Each line should match `[pattern] [action]` with pattern been a [Minimatch](https://github.com/isaacs/minimatch#minimatch) pattern and action been one of skip (default if omitted) or force. Lines starting with `#` are considered comments and are ignored.
-- `.jhipster/*.json` - JHipster entity configuration files
-- `/src/main/docker` - Docker configurations for the application and services that the application depends on
+1. [Arquitectura](#arquitectura)
+2. [Requisitos](#requisitos)
+3. [Instalación y ejecución](#instalación-y-ejecución)
+4. [Estructura del repositorio](#estructura-del-repositorio)
+5. [Modelo de datos](#modelo-de-datos)
+6. [Reglas de negocio](#reglas-de-negocio)
+7. [API: endpoints](#api-endpoints)
+8. [Ejemplos de uso](#ejemplos-de-uso)
+9. [Manejo de errores](#manejo-de-errores)
+10. [Pruebas con Postman](#pruebas-con-postman)
+11. [Usuarios de prueba](#usuarios-de-prueba)
+12. [Alcance](#alcance)
+13. [Equipo](#equipo)
 
-## Development
+---
 
-To start your application in the dev profile, run:
+## Arquitectura
 
-```bash
-./mvnw
+```
+┌──────────────────────┐   HTTP + JWT   ┌──────────────────────────────┐   JPA   ┌──────────────┐
+│  TiendaTech (Blazor) │ ─────────────► │ commerce-app (JHipster)      │ ──────► │ PostgreSQL   │
+│  .NET 10 · C#        │                │  web.rest   → CRUD generado  │         │ (Docker)     │
+│  localhost:5080      │ ◄───────────── │  tienda     → negocio propio │ ◄────── │ :15432       │
+└──────────────────────┘     JSON       │  service / repository / domain│        └──────────────┘
+                                         └──────────────────────────────┘
 ```
 
-For further instructions on how to develop with JHipster, have a look at [Using JHipster in development][].
+Capas del backend:
 
-## Building for production
+| Capa               | Paquete                                        | Responsabilidad                                                 |
+| ------------------ | ---------------------------------------------- | --------------------------------------------------------------- |
+| Controladores REST | `web.rest` (generado) · `tienda.VentaResource` | Rutas HTTP, validación de entrada (`@Valid`), códigos de estado |
+| Servicios          | `service` (generado) · `tienda.VentaService`   | Lógica de negocio y transacciones                               |
+| DTOs               | `service.dto` (generado) · `tienda.VentaDtos`  | Contratos de entrada y salida, desacoplados de las entidades    |
+| Repositorios       | `repository`                                   | Acceso a datos con Spring Data JPA                              |
+| Dominio            | `domain`                                       | Entidades JPA con auditoría automática                          |
+| Tareas programadas | `tienda.ExpiracionPedidosJob`                  | Expira los pedidos no pagados cada minuto                       |
 
-### Packaging as jar
+---
 
-To build the final jar and optimize the commerceApp application for production, run:
+## Requisitos
 
-```bash
-./mvnw -Pprod clean verify
+| Herramienta    | Versión                                         |
+| -------------- | ----------------------------------------------- |
+| Java           | 21                                              |
+| Node.js        | 22 o superior (para JHipster)                   |
+| JHipster       | 9.4 (`npm i -g generator-jhipster`)             |
+| Docker Desktop | 4.x con WSL 2 (virtualización activada en BIOS) |
+| .NET SDK       | 10                                              |
+| Postman        | cualquier versión reciente                      |
+
+---
+
+## Instalación y ejecución
+
+### 1. Backend (commerce-app)
+
+```powershell
+cd commerce-app
+jhipster jdl commerce-app-v3.jdl          # solo si se regenera el proyecto
+powershell -ExecutionPolicy Bypass -File .\ajustes.ps1
+.\mvnw
 ```
 
-To ensure everything worked, run:
+`ajustes.ps1` reaplica la configuración propia después de cada regeneración:
+puertos (PostgreSQL 15432, API 9999), catálogo y API de tienda públicos, roles `ROLE_SUPERVISOR` / `ROLE_OPERADOR` y auditoría automática en todas las entidades.
 
-```bash
-java -jar target/*.jar
+Al arrancar en modo `dev`, Spring Boot levanta el contenedor de PostgreSQL y Liquibase crea las tablas.
+Esperar el mensaje `Application 'commerceApp' is running!` → http://localhost:9999
+
+### 2. Datos de prueba
+
+Con el backend corriendo, en otra terminal:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\poblar-bd.ps1
 ```
 
-Refer to [Using JHipster in production][] for more details.
+Carga `seed-datos.sql`: 63 productos con imágenes, 15 categorías, 18 marcas, 5 tiendas e inventario,
+36 clientes, 11 empleados, 89 pedidos en todos los estados con su detalle, historial, pagos, envíos,
+comprobantes y reseñas. Se puede ejecutar varias veces.
 
-### Packaging as war
+> Para empezar de cero: `docker compose -p commerceapp down`, luego `.\mvnw` y `poblar-bd.ps1`.
 
-To package your application as a war in order to deploy it to an application server, run:
+### 3. Frontend (TiendaTech)
 
-```bash
-./mvnw -Pprod,war clean verify
+El front está en su propio repositorio:
+
+```powershell
+git clone <<ENLACE DEL REPOSITORIO FRONT>> TiendaTech
+cd TiendaTech
+dotnet run
 ```
 
-### JHipster Control Center
+Abrir http://localhost:5080. La URL del backend se configura en `appsettings.json` → `Api:BaseUrl`.
 
-JHipster Control Center can help you manage and control your application(s). You can start a local control center server (accessible on http://localhost:7419) with:
+---
 
-```bash
-docker compose -f src/main/docker/jhipster-control-center.yml up
+## Estructura del repositorio
+
+```
+commerce-app/                         Backend JHipster
+├─ commerce-app-v3.jdl                Modelo de datos (fuente de la generación)
+├─ ajustes.ps1 · poblar-bd.ps1 · seed-datos.sql
+└─ src/main/java/pe/commerce/app/
+   ├─ domain/                         Entidades JPA (generadas)
+   ├─ repository/                     Repositorios Spring Data (generados)
+   ├─ service/ · service/dto/ · service/mapper/   Servicios, DTOs y MapStruct (generados)
+   ├─ web/rest/                       CRUD REST por entidad (generado)
+   └─ tienda/                         Negocio de la tienda (código propio)
+      ├─ VentaResource.java           Endpoints /api/tienda/**
+      ├─ VentaService.java            Reglas de negocio
+      ├─ VentaDtos.java               Contratos de la API
+      ├─ VentaException.java          Errores de negocio → 409
+      └─ ExpiracionPedidosJob.java    Expiración de pedidos
+
+TiendaTech/  (repositorio aparte)     Frontend Blazor (.NET 10)
+├─ Program.cs · appsettings.json
+├─ Services/                          ApiClient, Sesion, Modelos (DTOs), Formato
+├─ Components/
+│  ├─ App.razor · Routes.razor · _Imports.razor
+│  ├─ Layout/MainLayout.razor
+│  ├─ Pages/                          Home, Catalogo, ProductoPagina, Login, Registro,
+│  │                                  Carrito, Checkout, Pago, MisPedidos, PedidoPagina, MiCuenta
+│  └─ Shared/                         TarjetaProducto, Precio, Estrellas, EstadoBadge, Alerta, formularios
+└─ wwwroot/                           app.css · Image/Productos
+
+postman/commerce-app.postman_collection.json
 ```
 
-## Testing
+---
 
-### Spring Boot tests
+## Modelo de datos
 
-To launch your application's tests, run:
+Definido en `commerce-app-v3.jdl` (24 entidades + `User`/`Authority` de JHipster):
 
-```bash
-./mvnw verify
+| Módulo     | Entidades                                                                                 |
+| ---------- | ----------------------------------------------------------------------------------------- |
+| Ubicación  | Ubigeo                                                                                    |
+| Personas   | Persona, DocumentoIdentidad, MedioContacto, Cliente, Empleado, Direccion, DatoFacturacion |
+| Catálogo   | Categoria (jerárquica), Marca, Producto, ProductoImagen                                   |
+| Inventario | Tienda, Inventario                                                                        |
+| Carrito    | Carrito, CarritoItem                                                                      |
+| Ventas     | Cupon, Pedido, PedidoDetalle, PedidoEstadoHistorial, Pago, Envio, Comprobante, Resena     |
+
+Todas las tablas tienen auditoría (`created_by`, `created_date`, `last_modified_by`, `last_modified_date`) que se llena automáticamente.
+
+---
+
+## Reglas de negocio
+
+| Regla                                                                          | Implementación                                                                                                                            |
+| ------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| El carrito **no reserva stock**                                                | Solo valida que exista stock al agregar                                                                                                   |
+| Al confirmar, el pedido nace en `PENDIENTE_PAGO` con **30 minutos** para pagar | `fechaExpiracion = fechaPedido + 30 min`, se reserva `stockReservado`                                                                     |
+| Pedidos no pagados se **expiran**                                              | Job cada minuto → `EXPIRADO`, libera stock y devuelve los ítems al carrito                                                                |
+| Máximo **3 pedidos pendientes** por cliente                                    | Evita bloqueo de stock por bots                                                                                                           |
+| Precio aplicado: la **oferta manda**                                           | `PedidoDetalle.tipoPrecio = OFERTA / LISTA` para trazabilidad                                                                             |
+| Cupón: % o monto fijo sobre el total                                           | Valida vigencia, monto mínimo, usos máximos y por cliente                                                                                 |
+| Envío                                                                          | Delivery S/ 15, gratis desde S/ 299; recojo en tienda gratis                                                                              |
+| IGV                                                                            | Precios con IGV incluido: `igv = total × 18 / 118`                                                                                        |
+| Pago (simulado)                                                                | `Pago APROBADO` → pedido `PAGADO`, descuenta stock, emite **boleta B001** o **factura F001** con numeración correlativa                   |
+| RUC                                                                            | Valida formato y dígito verificador (módulo 11)                                                                                           |
+| Ciclo de estados                                                               | `PENDIENTE_PAGO → PAGADO → EN_PREPARACION → ENVIADO / LISTO_RECOJO → ENTREGADO`; cierres: `EXPIRADO`, `CANCELADO`, `ANULADO`, `RECHAZADO` |
+
+---
+
+## API: endpoints
+
+Base: `http://localhost:9999`. Autenticación: header `Authorization: Bearer <id_token>`.
+
+### Autenticación (JHipster)
+
+| Método | Ruta                | Descripción                     |
+| ------ | ------------------- | ------------------------------- |
+| POST   | `/api/authenticate` | Login → `{ "id_token": "..." }` |
+| GET    | `/api/account`      | Usuario actual y roles          |
+
+### Tienda · público (sin token)
+
+| Método | Ruta                                   | Descripción                                                                                                                                       |
+| ------ | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| GET    | `/api/tienda/publico/categorias`       | Árbol de categorías                                                                                                                               |
+| GET    | `/api/tienda/publico/marcas`           | Marcas con productos activos                                                                                                                      |
+| GET    | `/api/tienda/publico/productos`        | Catálogo paginado. Parámetros: `categoria`, `marca`, `q`, `ofertas`, `orden` (`recientes`, `precio_asc`, `precio_desc`, `nombre`), `page`, `size` |
+| GET    | `/api/tienda/publico/productos/{slug}` | Detalle con imágenes, stock y reseñas                                                                                                             |
+| GET    | `/api/tienda/publico/tiendas`          | Tiendas de recojo                                                                                                                                 |
+| GET    | `/api/tienda/publico/ubigeos`          | Distritos                                                                                                                                         |
+| POST   | `/api/tienda/publico/registro`         | Registro de cliente → **201**                                                                                                                     |
+
+### Tienda · cliente (con token)
+
+| Método     | Ruta                             | Descripción                                                  |
+| ---------- | -------------------------------- | ------------------------------------------------------------ |
+| GET        | `/api/tienda/perfil`             | Datos del cliente                                            |
+| GET / POST | `/api/tienda/direcciones`        | Direcciones de entrega                                       |
+| GET / POST | `/api/tienda/facturacion`        | RUC para factura                                             |
+| GET        | `/api/tienda/carrito`            | Carrito                                                      |
+| POST       | `/api/tienda/carrito/items`      | Agregar producto                                             |
+| PUT        | `/api/tienda/carrito/items/{id}` | Cambiar cantidad, selección o estado (`ACTIVO` / `GUARDADO`) |
+| DELETE     | `/api/tienda/carrito/items/{id}` | Eliminar del carrito                                         |
+| POST       | `/api/tienda/checkout/resumen`   | Totales sin crear el pedido                                  |
+| POST       | `/api/tienda/checkout`           | Confirmar pedido → **201**, `PENDIENTE_PAGO`                 |
+| POST       | `/api/tienda/pedidos/{id}/pago`  | Pagar (simulado) → `PAGADO`                                  |
+| GET        | `/api/tienda/pedidos`            | Mis pedidos                                                  |
+| GET        | `/api/tienda/pedidos/{id}`       | Detalle con historial, pagos, comprobantes y envío           |
+
+### CRUD generado por JHipster
+
+Para cada entidad (`/api/productos`, `/api/marcas`, `/api/pedidos`, `/api/clientes`, ...):
+
+| Método      | Ruta                                           | Descripción                                      |
+| ----------- | ---------------------------------------------- | ------------------------------------------------ |
+| GET         | `/api/{entidad}?page=0&size=20&sort=campo,asc` | Listado paginado (header `X-Total-Count`)        |
+| GET         | `/api/{entidad}?campo.equals=valor`            | Filtros (Producto, Pedido, Cliente, Comprobante) |
+| GET         | `/api/{entidad}/{id}`                          | Obtener uno                                      |
+| POST        | `/api/{entidad}`                               | Crear → **201**                                  |
+| PUT / PATCH | `/api/{entidad}/{id}`                          | Actualizar                                       |
+| DELETE      | `/api/{entidad}/{id}`                          | Eliminar → **204**                               |
+
+La lectura del catálogo (`productos`, `categorias`, `marcas`, `producto-imagens`) es pública; su escritura requiere `ROLE_ADMIN`.
+
+---
+
+## Ejemplos de uso
+
+### Login
+
+```http
+POST /api/authenticate
+Content-Type: application/json
+
+{ "username": "jorge.gonzales@example.com", "password": "user", "rememberMe": true }
 ```
 
-## Others
-
-### Code quality using Sonar
-
-Sonar is used to analyse code quality. You can start a local Sonar server (accessible on http://localhost:9001) with:
-
-```bash
-docker compose -f src/main/docker/sonar.yml up -d
+```json
+{ "id_token": "eyJhbGciOiJIUzUxMiJ9..." }
 ```
 
-Note: we have turned off forced authentication redirect for UI in [src/main/docker/sonar.yml](src/main/docker/sonar.yml) for out of the box experience while trying out SonarQube, for real use cases turn it back on.
+### Catálogo filtrado
 
-You can run a Sonar analysis with using the [sonar-scanner](https://docs.sonarqube.org/display/SCAN/Analyzing+with+SonarQube+Scanner) or by using the maven plugin.
-
-Then, run a Sonar analysis:
-
-```bash
-./mvnw -Pprod clean verify sonar:sonar -Dsonar.login=admin -Dsonar.password=admin
+```http
+GET /api/tienda/publico/productos?categoria=celulares&orden=precio_asc&size=2
 ```
 
-If you need to re-run the Sonar phase, please be sure to specify at least the `initialize` phase since Sonar properties are loaded from the sonar-project.properties file.
-
-```bash
-./mvnw initialize sonar:sonar -Dsonar.login=admin -Dsonar.password=admin
+```json
+{
+  "items": [
+    {
+      "id": 104012,
+      "sku": "CEL-MOT-001",
+      "nombre": "Motorola Moto G85 5G 256GB",
+      "slug": "motorola-moto-g85-5g-256gb",
+      "marca": "Motorola",
+      "categoria": "Celulares",
+      "precioLista": 999.0,
+      "precioOferta": 849.0,
+      "imagen": "/Image/Productos/celulares/cel-mot-001-1.svg",
+      "rating": 4.5,
+      "resenas": 2
+    }
+  ],
+  "total": 10,
+  "page": 0,
+  "size": 2
+}
 ```
 
-Additionally, Instead of passing `sonar.password` and `sonar.login` as CLI arguments, these parameters can be configured from [sonar-project.properties](sonar-project.properties) as shown below:
+### Registro de cliente
 
-```bash
-sonar.login=admin
-sonar.password=admin
+```http
+POST /api/tienda/publico/registro
+Content-Type: application/json
+
+{ "email": "lucia@test.pe", "password": "Clave123", "nombres": "Lucía", "apellidos": "Prueba",
+  "tipoDocumento": "DNI", "numeroDocumento": "45678912", "celular": "987654321", "aceptaPublicidad": true }
 ```
 
-For more information, refer to the [Code quality page][].
-
-### Docker Compose support
-
-JHipster generates a number of Docker Compose configuration files in the [src/main/docker/](src/main/docker/) folder to launch required third party services.
-
-For example, to start required services in Docker containers, run:
-
-```bash
-docker compose -f src/main/docker/services.yml up -d
+```json
+{
+  "clienteId": 105001,
+  "codigo": "CLI-000037",
+  "nombres": "Lucía",
+  "apellidos": "Prueba",
+  "email": "lucia@test.pe",
+  "tipoDocumento": "DNI",
+  "numeroDocumento": "45678912",
+  "celular": "987654321"
+}
 ```
 
-To stop and remove the containers, run:
+### Agregar al carrito
 
-```bash
-docker compose -f src/main/docker/services.yml down
+```http
+POST /api/tienda/carrito/items
+Authorization: Bearer <token>
+Content-Type: application/json
+
+{ "productoId": 104012, "cantidad": 1 }
 ```
 
-[Spring Docker Compose Integration](https://docs.spring.io/spring-boot/reference/features/dev-services.html) is enabled by default. It's possible to disable it in `application.yml`:
+### Confirmar pedido
 
-```yaml
-spring:
-  ...
-  docker:
-    compose:
-      enabled: false
+```http
+POST /api/tienda/checkout
+Authorization: Bearer <token>
+Content-Type: application/json
+
+{ "tipoEntrega": "DELIVERY", "direccionId": 105100, "tipoComprobante": "BOLETA",
+  "cuponCodigo": "BIENVENIDA10", "observaciones": "Llamar antes de llegar" }
 ```
 
-You can also fully dockerize your application and all the services that it depends on.
-To achieve this, first build a Docker image of your app by running:
-
-```bash
-npm run java:docker
+```json
+{
+  "id": 105200,
+  "nroPedido": "PED-2026-000090",
+  "estado": "PENDIENTE_PAGO",
+  "tipoEntrega": "DELIVERY",
+  "fechaPedido": "2026-11-02T23:10:00Z",
+  "fechaExpiracion": "2026-11-02T23:40:00Z",
+  "subtotal": 849.0,
+  "descuento": 84.9,
+  "costoEnvio": 0.0,
+  "igv": 116.56,
+  "total": 764.1,
+  "lineas": [
+    { "sku": "CEL-MOT-001", "cantidad": 1, "tipoPrecio": "OFERTA", "precioUnitario": 999.0, "descuento": 150.0, "subtotal": 849.0 }
+  ],
+  "historial": [{ "estado": "PENDIENTE_PAGO", "comentario": "Pedido registrado desde la web. Tienes 30 minutos para pagar." }]
+}
 ```
 
-Or build an arm64 Docker image when using an arm64 processor OS, i.e., Apple Silicon chips (M*), running:
+### Pagar
 
-```bash
-npm run java:docker:arm64
+```http
+POST /api/tienda/pedidos/105200/pago
+Authorization: Bearer <token>
+Content-Type: application/json
+
+{ "metodo": "BILLETERA_DIGITAL", "subMetodo": "YAPE" }
 ```
 
-Then run:
+Respuesta: el pedido con `estado: "PAGADO"`, el pago `APROBADO` y la boleta `B001-000000NN`.
 
-```bash
-docker compose -f src/main/docker/app.yml up -d
-```
+> Los IDs de los ejemplos son ilustrativos; en Postman se toman automáticamente de las respuestas.
 
-For more information refer to [Docker and Docker-Compose](https://www.jhipster.tech/documentation-archive/v9.4.0/docker-compose/), this page also contains information on the Docker Compose sub-generator (`jhipster docker-compose`), which is able to generate Docker configurations for one or several JHipster applications.
+---
 
-## Continuous Integration (optional)
+## Manejo de errores
 
-To configure CI for your project, run the ci-cd sub-generator (`jhipster ci-cd`), this will let you generate configuration files for a number of Continuous Integration systems. Consult the [Setting up Continuous Integration](https://www.jhipster.tech/documentation-archive/v9.4.0/setting-up-ci/) page for more information.
+| Código | Cuándo                                                                   | Cuerpo                                        |
+| ------ | ------------------------------------------------------------------------ | --------------------------------------------- |
+| 400    | Datos inválidos (`@Valid`: `@NotBlank`, `@Email`, `@Pattern`, `@Min`...) | Problem Details de JHipster con `fieldErrors` |
+| 401    | Sin token o token vencido / credenciales incorrectas                     | —                                             |
+| 403    | Rol insuficiente (p. ej. cliente modificando el catálogo)                | —                                             |
+| 404    | Recurso CRUD inexistente                                                 | Problem Details                               |
+| 409    | Regla de negocio no cumplida                                             | `{ "mensaje": "..." }`                        |
 
-## References
+Ejemplos de 409: _"Solo hay 3 unidades disponibles de ..."_, _"El cupón requiere una compra mínima de S/ 100.00"_,
+_"El tiempo para pagar el pedido PED-2026-000090 venció..."_, _"El RUC no es válido (dígito verificador)"_.
 
-- [JHipster Homepage and latest documentation](https://www.jhipster.tech/)
-- [JHipster 9.4.0 archive](https://www.jhipster.tech/documentation-archive/v9.4.0)
-- [Using JHipster in development](https://www.jhipster.tech/documentation-archive/v9.4.0/development/)
-- [Using Docker and Docker-Compose](https://www.jhipster.tech/documentation-archive/v9.4.0/docker-compose)
-- [Using JHipster in production](https://www.jhipster.tech/documentation-archive/v9.4.0/production/)
-- [Running tests page](https://www.jhipster.tech/documentation-archive/v9.4.0/running-tests/)
-- [Code quality page](https://www.jhipster.tech/documentation-archive/v9.4.0/code-quality/)
-- [Setting up Continuous Integration](https://www.jhipster.tech/documentation-archive/v9.4.0/setting-up-ci/)
-- [Node.js](https://nodejs.org/)
-- [NPM](https://www.npmjs.com/)
+- Errores de negocio: `VentaException` → `@ExceptionHandler` en `VentaResource` (409 con mensaje claro).
+- Resto de errores: `ExceptionTranslator` de JHipster (`@ControllerAdvice` centralizado, formato RFC 7807).
+
+---
+
+## Pruebas con Postman
+
+1. Importar `postman/commerce-app.postman_collection.json`.
+2. Verificar la variable `baseUrl` = `http://localhost:9999`.
+3. Ejecutar la colección completa con **Run collection** (en orden). Cada request tiene tests automáticos y guarda en variables lo que usa el siguiente.
+
+| Carpeta                      | Qué prueba                                                                                                               |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| 01 Autenticación             | Login admin, contraseña incorrecta (401), cuenta                                                                         |
+| 02 Catálogo público          | Categorías, marcas, filtros, orden, ofertas, búsqueda, detalle, producto inexistente (409)                               |
+| 03 Registro y login          | Registro (201), duplicado (409), inválido (400), login, perfil, sin token (401)                                          |
+| 04 Direcciones y facturación | Alta de dirección y RUC, validaciones (400) y dígito verificador (409)                                                   |
+| 05 Carrito                   | Agregar, cantidad, guardar para después, exceso de stock (409), cantidad inválida (400)                                  |
+| 06 Checkout y pago           | Resumen, cupón válido e inválido, factura sin RUC (409), confirmar (201), pagar, pagar dos veces (409), recojo en tienda |
+| 07 Mis pedidos               | Listado, detalle con historial, pedido ajeno (409)                                                                       |
+| 08 CRUD JHipster             | Paginación, filtros, crear/actualizar/eliminar marca, auditoría, validación (400), permisos (403)                        |
+
+---
+
+## Usuarios de prueba
+
+| Usuario                                                                   | Contraseña | Rol                                          |
+| ------------------------------------------------------------------------- | ---------- | -------------------------------------------- |
+| `admin`                                                                   | `admin`    | ROLE_ADMIN                                   |
+| `jorge.gonzales@example.com` (y cualquier `<login>@example.com` del seed) | `user`     | ROLE_USER (cliente con historial de pedidos) |
+
+---
+
+## Alcance
+
+Incluido: catálogo, clientes, carrito, pedidos, pagos (registro del resultado), envíos y comprobantes.
+
+Fuera de alcance (servicios externos): procesamiento real de pagos (pasarela), gestión de inventario
+(el stock lo alimentaría el servicio de logística) y postventa (reclamos y devoluciones).
+
+---
+
+## Equipo
+
+| Integrante                      | Rol                                    | Responsabilidades                                                                                                     |
+| ------------------------------- | -------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| Lucio Calderón Cáceres          | Jefe de proyecto y analista de negocio | Alcance, reglas de negocio, incorporación del feedback del docente, coordinación y revisión de entregables            |
+| Jairo Aranya Haman              | Arquitecto y modelador de datos        | Modelo JDL, generación con JHipster, PostgreSQL/Docker, Liquibase, configuración (`ajustes.ps1`) y diagrama E-R       |
+| Gino Llanes Calero              | Desarrollador backend                  | API de tienda (`VentaResource`, `VentaService`), validaciones, manejo de errores, job de expiración y datos de prueba |
+| Esteffen Medina Silva           | Desarrollador frontend                 | Front Blazor: layout, páginas, componentes, integración con la API y sesión JWT                                       |
+| Edwin Cristhian Huertas Arriaga | QA y documentación                     | Colección Postman y pruebas, README, informe técnico y repositorios en GitHub                                         |

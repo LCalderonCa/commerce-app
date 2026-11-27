@@ -377,6 +377,7 @@ entity Pedido {
  * descuento      = precioLista - precioOferta (0 si tipoPrecio = LISTA).
  * subtotal       = (precioUnitario - descuento) * cantidad.
  * El cupón NO se prorratea aquí; va en Pedido.descuento.
+ * No se relaciona con CarritoItem: el historial del pedido es independiente del carrito.
  */
 entity PedidoDetalle {
   skuProducto String required maxlength(30)
@@ -493,7 +494,6 @@ relationship OneToOne {
   Empleado{persona(nombres) required} to Persona{empleado}
   Carrito{cliente(codigo) required} to Cliente{carrito}
   Envio{pedido(nroPedido) required} to Pedido{envio}
-  PedidoDetalle{carritoItem} to CarritoItem
 }
 
 relationship OneToMany {

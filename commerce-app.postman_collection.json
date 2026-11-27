@@ -1,0 +1,1997 @@
+{
+  "info": {
+    "_postman_id": "b73642e3-43f4-4dd7-9a45-b27da54391ed",
+    "name": "commerce-app - API TiendaTech",
+    "description": "Pruebas funcionales de la API de commerce-app (JHipster). Ejecutar en orden con el Collection Runner: cada request guarda en variables lo que usa el siguiente (token, productoId, itemId, pedidoId...).\n\nRequisitos: backend en http://localhost:9999 con la base poblada (poblar-bd.ps1).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:9999"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "adminToken",
+      "value": ""
+    },
+    {
+      "key": "email",
+      "value": ""
+    },
+    {
+      "key": "password",
+      "value": "Clave123"
+    },
+    {
+      "key": "documento",
+      "value": ""
+    },
+    {
+      "key": "productoId",
+      "value": ""
+    },
+    {
+      "key": "productoSlug",
+      "value": ""
+    },
+    {
+      "key": "categoriaSlug",
+      "value": "celulares"
+    },
+    {
+      "key": "itemId",
+      "value": ""
+    },
+    {
+      "key": "ubigeoId",
+      "value": ""
+    },
+    {
+      "key": "direccionId",
+      "value": ""
+    },
+    {
+      "key": "tiendaId",
+      "value": ""
+    },
+    {
+      "key": "facturacionId",
+      "value": ""
+    },
+    {
+      "key": "pedidoId",
+      "value": ""
+    },
+    {
+      "key": "pedidoRecojoId",
+      "value": ""
+    },
+    {
+      "key": "marcaId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "01 Autenticación",
+      "description": "Login JWT de JHipster (POST /api/authenticate). El token se guarda en variables.",
+      "item": [
+        {
+          "name": "Login admin",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/authenticate",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "authenticate"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"admin\",\n  \"password\": \"admin\",\n  \"rememberMe\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test(\"Devuelve id_token\", () => pm.expect(j.id_token).to.be.a(\"string\"));",
+                  "pm.collectionVariables.set(\"adminToken\", j.id_token);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login con contraseña incorrecta",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/authenticate",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "authenticate"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"admin\",\n  \"password\": \"mala\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test(\"Status 401\", () => pm.response.to.have.status(401));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Cuenta del admin",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/account",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "account"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Es ROLE_ADMIN\", () => pm.expect(pm.response.json().authorities).to.include(\"ROLE_ADMIN\"));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "02 Catálogo público",
+      "description": "Endpoints sin token: /api/tienda/publico/**",
+      "item": [
+        {
+          "name": "Categorías (árbol)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/tienda/publico/categorias",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "tienda", "publico", "categorias"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test(\"Tiene categorías con hijas\", () => { pm.expect(j.length).to.be.above(0); pm.expect(j.some(c => c.hijas.length > 0)).to.be.true; });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Marcas",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/tienda/publico/marcas",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "tienda", "publico", "marcas"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.collectionVariables.set(\"marcaId\", pm.response.json()[0].id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Productos (página 1)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/tienda/publico/productos?page=0&size=12",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "tienda", "publico", "productos"],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "12"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test(\"Paginado\", () => { pm.expect(j.items.length).to.be.at.most(12); pm.expect(j.total).to.be.above(0); });",
+                  "pm.collectionVariables.set(\"productoId\", j.items[0].id);",
+                  "pm.collectionVariables.set(\"productoSlug\", j.items[0].slug);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Productos por categoría y orden",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/tienda/publico/productos?categoria={{categoriaSlug}}&orden=precio_asc&size=5",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "tienda", "publico", "productos"],
+              "query": [
+                {
+                  "key": "categoria",
+                  "value": "{{categoriaSlug}}"
+                },
+                {
+                  "key": "orden",
+                  "value": "precio_asc"
+                },
+                {
+                  "key": "size",
+                  "value": "5"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+                  "const p = pm.response.json().items.map(x => x.precioOferta ?? x.precioLista);",
+                  "pm.test(\"Ordenado por precio ascendente\", () => pm.expect(p).to.eql([...p].sort((a,b)=>a-b)));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Productos en oferta",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/tienda/publico/productos?ofertas=true",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "tienda", "publico", "productos"],
+              "query": [
+                {
+                  "key": "ofertas",
+                  "value": "true"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Todos con precioOferta\", () => pm.response.json().items.forEach(x => pm.expect(x.precioOferta).to.not.be.null));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Buscar por texto",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/tienda/publico/productos?q=samsung",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "tienda", "publico", "productos"],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "samsung"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test(\"Status 200\", () => pm.response.to.have.status(200));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Detalle de producto",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/tienda/publico/productos/{{productoSlug}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "tienda", "publico", "productos", "{{productoSlug}}"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test(\"Incluye imágenes y stock\", () => { pm.expect(j.imagenes).to.be.an(\"array\"); pm.expect(j).to.have.property(\"stockOnline\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Producto inexistente (409)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/tienda/publico/productos/no-existe",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "tienda", "publico", "productos", "no-existe"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 409\", () => pm.response.to.have.status(409));",
+                  "pm.test(\"Mensaje claro\", () => pm.expect(pm.response.json().mensaje).to.eql(\"Producto no encontrado\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Tiendas de recojo",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/tienda/publico/tiendas",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "tienda", "publico", "tiendas"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.collectionVariables.set(\"tiendaId\", pm.response.json()[0].id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Ubigeos",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/tienda/publico/ubigeos",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "tienda", "publico", "ubigeos"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+                  "const u = pm.response.json().find(x => x.codigo === \"150122\") || pm.response.json()[0];",
+                  "pm.collectionVariables.set(\"ubigeoId\", u.id);"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "03 Registro y login de cliente",
+      "description": "Registro público de un cliente nuevo (crea usuario activo, persona, documento, contactos, cliente y carrito).",
+      "item": [
+        {
+          "name": "Registrar cliente",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/tienda/publico/registro",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "tienda", "publico", "registro"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{email}}\",\n  \"password\": \"{{password}}\",\n  \"nombres\": \"Lucía\",\n  \"apellidos\": \"Prueba Postman\",\n  \"tipoDocumento\": \"DNI\",\n  \"numeroDocumento\": \"{{documento}}\",\n  \"celular\": \"987654321\",\n  \"aceptaPublicidad\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const n = Date.now();",
+                  "pm.collectionVariables.set(\"email\", `cliente${n}@test.pe`);",
+                  "pm.collectionVariables.set(\"documento\", String(n).slice(-8));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 201\", () => pm.response.to.have.status(201));",
+                  "pm.test(\"Devuelve código de cliente\", () => pm.expect(pm.response.json().codigo).to.match(/^CLI-/));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Registro duplicado (409)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/tienda/publico/registro",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "tienda", "publico", "registro"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{email}}\",\n  \"password\": \"{{password}}\",\n  \"nombres\": \"Lucía\",\n  \"apellidos\": \"Prueba\",\n  \"tipoDocumento\": \"DNI\",\n  \"numeroDocumento\": \"{{documento}}\",\n  \"celular\": \"987654321\",\n  \"aceptaPublicidad\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 409\", () => pm.response.to.have.status(409));",
+                  "pm.test(\"Mensaje de duplicado\", () => pm.expect(pm.response.json().mensaje).to.include(\"Ya existe\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Registro inválido (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/tienda/publico/registro",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "tienda", "publico", "registro"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"no-es-correo\",\n  \"password\": \"123\",\n  \"nombres\": \"\",\n  \"apellidos\": \"X\",\n  \"tipoDocumento\": \"DNI\",\n  \"numeroDocumento\": \"1\",\n  \"celular\": \"12345\",\n  \"aceptaPublicidad\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"Lista errores por campo\", () => pm.expect(pm.response.json().fieldErrors.length).to.be.above(0));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login del cliente nuevo",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/authenticate",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "authenticate"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"{{email}}\",\n  \"password\": \"{{password}}\",\n  \"rememberMe\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.collectionVariables.set(\"token\", pm.response.json().id_token);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Perfil",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/tienda/perfil",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "tienda", "perfil"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Email correcto\", () => pm.expect(pm.response.json().email).to.eql(pm.collectionVariables.get(\"email\")));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Sin token (401)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/tienda/perfil",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "tienda", "perfil"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test(\"Status 401\", () => pm.response.to.have.status(401));"]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "04 Direcciones y facturación",
+      "description": "",
+      "item": [
+        {
+          "name": "Agregar dirección",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/tienda/direcciones",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "tienda", "direcciones"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"alias\": \"Casa\",\n  \"direccion\": \"Av. Larco 1234 Dpto. 501\",\n  \"referencia\": \"Frente al parque\",\n  \"ubigeoId\": {{ubigeoId}},\n  \"predeterminada\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.collectionVariables.set(\"direccionId\", pm.response.json().id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Dirección sin datos (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/tienda/direcciones",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "tienda", "direcciones"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"alias\": \"\",\n  \"direccion\": \"\",\n  \"ubigeoId\": null,\n  \"predeterminada\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test(\"Status 400\", () => pm.response.to.have.status(400));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Listar direcciones",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/tienda/direcciones",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "tienda", "direcciones"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test(\"Status 200\", () => pm.response.to.have.status(200));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Agregar RUC",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/tienda/facturacion",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "tienda", "facturacion"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ruc\": \"20601234565\",\n  \"razonSocial\": \"Inversiones Prueba S.A.C.\",\n  \"direccionFiscal\": \"Av. Arequipa 500, Lima\",\n  \"predeterminado\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.collectionVariables.set(\"facturacionId\", pm.response.json().id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "RUC con dígito verificador inválido (409)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/tienda/facturacion",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "tienda", "facturacion"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ruc\": \"20601234560\",\n  \"razonSocial\": \"Empresa X\",\n  \"direccionFiscal\": \"Lima\",\n  \"predeterminado\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 409\", () => pm.response.to.have.status(409));",
+                  "pm.test(\"Valida dígito verificador\", () => pm.expect(pm.response.json().mensaje).to.include(\"RUC\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Listar RUC",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/tienda/facturacion",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "tienda", "facturacion"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test(\"Status 200\", () => pm.response.to.have.status(200));"]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "05 Carrito",
+      "description": "El carrito no reserva stock; solo los ítems seleccionados pasan al checkout.",
+      "item": [
+        {
+          "name": "Ver carrito (vacío)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/tienda/carrito",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "tienda", "carrito"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test(\"Status 200\", () => pm.response.to.have.status(200));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Agregar producto",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/tienda/carrito/items",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "tienda", "carrito", "items"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"productoId\": {{productoId}},\n  \"cantidad\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.collectionVariables.set(\"itemId\", j.items[0].id);",
+                  "pm.test(\"1 seleccionado\", () => pm.expect(j.cantidadSeleccionada).to.eql(1));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Cambiar cantidad",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/tienda/carrito/items/{{itemId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "tienda", "carrito", "items", "{{itemId}}"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cantidad\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Cantidad 2\", () => pm.expect(pm.response.json().items[0].cantidad).to.eql(2));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Guardar para después",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/tienda/carrito/items/{{itemId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "tienda", "carrito", "items", "{{itemId}}"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"estado\": \"GUARDADO\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"No seleccionado\", () => pm.expect(pm.response.json().cantidadSeleccionada).to.eql(0));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Mover al carrito",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/tienda/carrito/items/{{itemId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "tienda", "carrito", "items", "{{itemId}}"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"estado\": \"ACTIVO\",\n  \"seleccionado\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test(\"Status 200\", () => pm.response.to.have.status(200));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Cantidad mayor al stock (409)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/tienda/carrito/items",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "tienda", "carrito", "items"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"productoId\": {{productoId}},\n  \"cantidad\": 9999\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 409\", () => pm.response.to.have.status(409));",
+                  "pm.test(\"Indica unidades disponibles\", () => pm.expect(pm.response.json().mensaje).to.include(\"disponibles\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Cantidad inválida (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/tienda/carrito/items",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "tienda", "carrito", "items"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"productoId\": {{productoId}},\n  \"cantidad\": 0\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test(\"Status 400\", () => pm.response.to.have.status(400));"]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "06 Checkout y pago",
+      "description": "Checkout crea el pedido en PENDIENTE_PAGO (30 min para pagar) y reserva stock; el pago (simulado) lo pasa a PAGADO y emite el comprobante.",
+      "item": [
+        {
+          "name": "Resumen (delivery)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/tienda/checkout/resumen",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "tienda", "checkout", "resumen"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tipoEntrega\": \"DELIVERY\",\n  \"direccionId\": {{direccionId}},\n  \"tipoComprobante\": \"FACTURA\",\n  \"datoFacturacionId\": {{facturacionId}},\n  \"cuponCodigo\": null,\n  \"observaciones\": \"Llamar antes de llegar\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test(\"Total = subtotal - descuento + envío\", () => pm.expect(+(j.subtotal - j.descuento + j.costoEnvio).toFixed(2)).to.eql(j.total));",
+                  "pm.test(\"IGV incluido 18%\", () => pm.expect(j.igv).to.eql(+(j.total*18/118).toFixed(2)));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Resumen con cupón BIENVENIDA10",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/tienda/checkout/resumen",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "tienda", "checkout", "resumen"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tipoEntrega\": \"DELIVERY\",\n  \"direccionId\": {{direccionId}},\n  \"tipoComprobante\": \"FACTURA\",\n  \"datoFacturacionId\": {{facturacionId}},\n  \"cuponCodigo\": \"BIENVENIDA10\",\n  \"observaciones\": \"Llamar antes de llegar\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test(\"Aplica cupón o explica por qué no\", () => pm.expect(j.mensajeCupon).to.be.a(\"string\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Resumen con cupón inexistente",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/tienda/checkout/resumen",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "tienda", "checkout", "resumen"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tipoEntrega\": \"DELIVERY\",\n  \"direccionId\": {{direccionId}},\n  \"tipoComprobante\": \"FACTURA\",\n  \"datoFacturacionId\": {{facturacionId}},\n  \"cuponCodigo\": \"NOEXISTE\",\n  \"observaciones\": \"Llamar antes de llegar\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Sin descuento\", () => pm.expect(pm.response.json().descuento).to.eql(0));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Checkout factura sin RUC (409)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/tienda/checkout",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "tienda", "checkout"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tipoEntrega\": \"DELIVERY\",\n  \"direccionId\": {{direccionId}},\n  \"tipoComprobante\": \"FACTURA\",\n  \"datoFacturacionId\": null,\n  \"cuponCodigo\": null,\n  \"observaciones\": \"Llamar antes de llegar\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test(\"Status 409\", () => pm.response.to.have.status(409));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Confirmar pedido",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/tienda/checkout",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "tienda", "checkout"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tipoEntrega\": \"DELIVERY\",\n  \"direccionId\": {{direccionId}},\n  \"tipoComprobante\": \"FACTURA\",\n  \"datoFacturacionId\": {{facturacionId}},\n  \"cuponCodigo\": null,\n  \"observaciones\": \"Llamar antes de llegar\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 201\", () => pm.response.to.have.status(201));",
+                  "const j = pm.response.json();",
+                  "pm.collectionVariables.set(\"pedidoId\", j.id);",
+                  "pm.test(\"Pendiente de pago\", () => pm.expect(j.estado).to.eql(\"PENDIENTE_PAGO\"));",
+                  "pm.test(\"Vence en 30 minutos\", () => { const m = (new Date(j.fechaExpiracion) - new Date(j.fechaPedido)) / 60000; pm.expect(Math.round(m)).to.eql(30); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Carrito vacío tras confirmar (409)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/tienda/checkout",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "tienda", "checkout"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tipoEntrega\": \"DELIVERY\",\n  \"direccionId\": {{direccionId}},\n  \"tipoComprobante\": \"FACTURA\",\n  \"datoFacturacionId\": {{facturacionId}},\n  \"cuponCodigo\": null,\n  \"observaciones\": \"Llamar antes de llegar\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 409\", () => pm.response.to.have.status(409));",
+                  "pm.test(\"No hay seleccionados\", () => pm.expect(pm.response.json().mensaje).to.include(\"No hay productos\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Pagar pedido (Yape)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/tienda/pedidos/{{pedidoId}}/pago",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "tienda", "pedidos", "{{pedidoId}}", "pago"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"metodo\": \"BILLETERA_DIGITAL\",\n  \"subMetodo\": \"YAPE\",\n  \"datoFacturacionId\": {{facturacionId}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test(\"Pagado\", () => pm.expect(j.estado).to.eql(\"PAGADO\"));",
+                  "pm.test(\"Factura F001 emitida\", () => pm.expect(j.comprobantes[0].serie).to.eql(\"F001\"));",
+                  "pm.test(\"Pago aprobado\", () => pm.expect(j.pagos[0].estado).to.eql(\"APROBADO\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Pagar dos veces (409)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/tienda/pedidos/{{pedidoId}}/pago",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "tienda", "pedidos", "{{pedidoId}}", "pago"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"metodo\": \"TARJETA_CREDITO\",\n  \"subMetodo\": \"VISA\",\n  \"datoFacturacionId\": {{facturacionId}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test(\"Status 409\", () => pm.response.to.have.status(409));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Agregar producto (para recojo)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/tienda/carrito/items",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "tienda", "carrito", "items"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"productoId\": {{productoId}},\n  \"cantidad\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test(\"Status 200\", () => pm.response.to.have.status(200));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Confirmar pedido con recojo en tienda",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/tienda/checkout",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "tienda", "checkout"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tipoEntrega\": \"RECOJO_TIENDA\",\n  \"tiendaId\": {{tiendaId}},\n  \"tipoComprobante\": \"BOLETA\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 201\", () => pm.response.to.have.status(201));",
+                  "const j = pm.response.json();",
+                  "pm.collectionVariables.set(\"pedidoRecojoId\", j.id);",
+                  "pm.test(\"Sin costo de envío\", () => pm.expect(j.costoEnvio).to.eql(0));",
+                  "pm.test(\"Pendiente (se deja sin pagar: el job lo expira a los 30 min)\", () => pm.expect(j.estado).to.eql(\"PENDIENTE_PAGO\"));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "07 Mis pedidos",
+      "description": "",
+      "item": [
+        {
+          "name": "Listar mis pedidos",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/tienda/pedidos",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "tienda", "pedidos"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Tiene 2 pedidos\", () => pm.expect(pm.response.json().length).to.be.at.least(2));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Detalle del pedido pagado",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/tienda/pedidos/{{pedidoId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "tienda", "pedidos", "{{pedidoId}}"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test(\"Historial con 2 estados\", () => pm.expect(j.historial.map(h => h.estado)).to.eql([\"PENDIENTE_PAGO\",\"PAGADO\"]));",
+                  "pm.test(\"Tiene envío\", () => pm.expect(j.envio).to.not.be.null);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Pedido de otro cliente (409)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/tienda/pedidos/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "tienda", "pedidos", "1"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 409\", () => pm.response.to.have.status(409));",
+                  "pm.test(\"No se expone\", () => pm.expect(pm.response.json().mensaje).to.eql(\"Pedido no encontrado\"));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "08 CRUD JHipster (admin)",
+      "description": "Endpoints generados por JHipster para cada entidad: paginación, filtros (criteria) y validaciones.",
+      "item": [
+        {
+          "name": "Productos paginados",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/productos?page=0&size=5&sort=precioLista,desc",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "productos"],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "5"
+                },
+                {
+                  "key": "sort",
+                  "value": "precioLista,desc"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Header X-Total-Count\", () => pm.expect(pm.response.headers.get(\"X-Total-Count\")).to.exist);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Filtrar pedidos entregados",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/pedidos?estado.equals=ENTREGADO&size=5",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "pedidos"],
+              "query": [
+                {
+                  "key": "estado.equals",
+                  "value": "ENTREGADO"
+                },
+                {
+                  "key": "size",
+                  "value": "5"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Todos ENTREGADO\", () => pm.response.json().forEach(p => pm.expect(p.estado).to.eql(\"ENTREGADO\")));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Crear marca",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/marcas",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "marcas"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Marca Postman {{$timestamp}}\",\n  \"activo\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 201\", () => pm.response.to.have.status(201));",
+                  "const j = pm.response.json();",
+                  "pm.collectionVariables.set(\"marcaId\", j.id);",
+                  "pm.test(\"Auditoría: createdBy = admin\", () => pm.expect(j.createdBy).to.eql(\"admin\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Actualizar marca",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/marcas/{{marcaId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "marcas", "{{marcaId}}"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": {{marcaId}},\n  \"nombre\": \"Marca Postman editada {{$timestamp}}\",\n  \"activo\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test(\"Status 200\", () => pm.response.to.have.status(200));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Crear marca inválida (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/marcas",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "marcas"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"activo\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test(\"Status 400\", () => pm.response.to.have.status(400));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Eliminar marca",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/marcas/{{marcaId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "marcas", "{{marcaId}}"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test(\"Status 204\", () => pm.response.to.have.status(204));"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Cliente sin rol admin no modifica catálogo (403)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/marcas",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "marcas"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"No permitido\",\n  \"activo\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test(\"Status 403\", () => pm.response.to.have.status(403));"]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
