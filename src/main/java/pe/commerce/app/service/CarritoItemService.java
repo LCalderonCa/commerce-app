@@ -40,13 +40,6 @@ public interface CarritoItemService {
     List<CarritoItemDTO> findAll();
 
     /**
-     * Get all the CarritoItemDTO where PedidoDetalle is {@code null}.
-     *
-     * @return the {@link List} of entities.
-     */
-    List<CarritoItemDTO> findAllWherePedidoDetalleIsNull();
-
-    /**
      * Get all the carritoItems with eager load of many-to-many relationships.
      *
      * @return the list of entities.

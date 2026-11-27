@@ -64,7 +64,7 @@ public class Carrito implements Serializable {
 
     @OneToMany(fetch = FetchType.LAZY, mappedBy = "carrito")
     @Cache(usage = CacheConcurrencyStrategy.READ_WRITE)
-    @JsonIgnoreProperties(value = { "producto", "carrito", "pedidoDetalle" }, allowSetters = true)
+    @JsonIgnoreProperties(value = { "producto", "carrito" }, allowSetters = true)
     private Set<CarritoItem> itemses = new HashSet<>();
 
     // jhipster-needle-entity-add-field - JHipster will add fields here

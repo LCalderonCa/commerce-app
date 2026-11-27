@@ -79,7 +79,6 @@ public class PedidoDetalleAsserts {
     public static void assertPedidoDetalleUpdatableRelationshipsEquals(PedidoDetalle expected, PedidoDetalle actual) {
         assertThat(actual)
             .as("Verify PedidoDetalle relationships")
-            .satisfies(a -> assertThat(a.getCarritoItem()).as("check carritoItem").isEqualTo(expected.getCarritoItem()))
             .satisfies(a -> assertThat(a.getProducto()).as("check producto").isEqualTo(expected.getProducto()))
             .satisfies(a -> assertThat(a.getPedido()).as("check pedido").isEqualTo(expected.getPedido()));
     }

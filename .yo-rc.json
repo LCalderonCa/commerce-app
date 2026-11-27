@@ -7,6 +7,7 @@
     "clientFramework": "no",
     "creationTimestamp": 1702246707543,
     "databaseType": "sql",
+    "defaultCommand": "app",
     "devDatabaseType": "postgresql",
     "enableTranslation": true,
     "entities": [
@@ -42,6 +43,9 @@
     "nativeLanguage": "es",
     "packageName": "pe.commerce.app",
     "prodDatabaseType": "postgresql",
+    "promptValues": {
+      "nativeLanguage": "es"
+    },
     "skipClient": true
   }
 }

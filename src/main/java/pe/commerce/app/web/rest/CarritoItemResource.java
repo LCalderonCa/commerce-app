@@ -134,18 +134,12 @@ public class CarritoItemResource {
      * {@code GET  /carrito-items} : get all the Carrito Items.
      *
      * @param eagerload flag to eager load entities from relationships (This is applicable for many-to-many).
-     * @param filter the filter of the request.
      * @return the {@link ResponseEntity} with status {@code 200 (OK)} and the list of Carrito Items in body.
      */
     @GetMapping("")
     public List<CarritoItemDTO> getAllCarritoItems(
-        @RequestParam(name = "filter", required = false) String filter,
         @RequestParam(name = "eagerload", required = false, defaultValue = "true") boolean eagerload
     ) {
-        if ("pedidodetalle-is-null".equals(filter)) {
-            LOG.debug("REST request to get all CarritoItems where pedidoDetalle is null");
-            return carritoItemService.findAllWherePedidoDetalleIsNull();
-        }
         LOG.debug("REST request to get all CarritoItems");
         if (eagerload) {
             return carritoItemService.findAllWithEagerRelationships();

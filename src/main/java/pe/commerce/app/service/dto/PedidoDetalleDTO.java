@@ -12,7 +12,7 @@ import pe.commerce.app.domain.enumeration.TipoPrecio;
  * A DTO for the {@link pe.commerce.app.domain.PedidoDetalle} entity.
  */
 @Schema(
-    description = "Línea del pedido: copia inmutable con precio congelado.\nprecioUnitario = precioLista del producto al momento de la compra.\ndescuento      = precioLista - precioOferta (0 si tipoPrecio = LISTA).\nsubtotal       = (precioUnitario - descuento) * cantidad.\nEl cupón NO se prorratea aquí; va en Pedido.descuento."
+    description = "Línea del pedido: copia inmutable con precio congelado.\nprecioUnitario = precioLista del producto al momento de la compra.\ndescuento      = precioLista - precioOferta (0 si tipoPrecio = LISTA).\nsubtotal       = (precioUnitario - descuento) * cantidad.\nEl cupón NO se prorratea aquí; va en Pedido.descuento.\nNo se relaciona con CarritoItem: el historial del pedido es independiente del carrito."
 )
 @SuppressWarnings("common-java:DuplicatedBlocks")
 public class PedidoDetalleDTO implements Serializable {
@@ -55,8 +55,6 @@ public class PedidoDetalleDTO implements Serializable {
     private String lastModifiedBy;
 
     private Instant lastModifiedDate;
-
-    private CarritoItemDTO carritoItem;
 
     @NotNull
     private ProductoDTO producto;
@@ -160,14 +158,6 @@ public class PedidoDetalleDTO implements Serializable {
         this.lastModifiedDate = lastModifiedDate;
     }
 
-    public CarritoItemDTO getCarritoItem() {
-        return carritoItem;
-    }
-
-    public void setCarritoItem(CarritoItemDTO carritoItem) {
-        this.carritoItem = carritoItem;
-    }
-
     public ProductoDTO getProducto() {
         return producto;
     }
@@ -221,7 +211,6 @@ public class PedidoDetalleDTO implements Serializable {
             ", createdDate='" + getCreatedDate() + "'" +
             ", lastModifiedBy='" + getLastModifiedBy() + "'" +
             ", lastModifiedDate='" + getLastModifiedDate() + "'" +
-            ", carritoItem=" + getCarritoItem() +
             ", producto=" + getProducto() +
             ", pedido=" + getPedido() +
             "}";

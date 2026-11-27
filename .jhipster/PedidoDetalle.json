@@ -3,7 +3,7 @@
     "changelogDate": "20231210223727"
   },
   "applications": ["commerceApp"],
-  "documentation": "Línea del pedido: copia inmutable con precio congelado.\\nprecioUnitario = precioLista del producto al momento de la compra.\\ndescuento      = precioLista - precioOferta (0 si tipoPrecio = LISTA).\\nsubtotal       = (precioUnitario - descuento) * cantidad.\\nEl cupón NO se prorratea aquí; va en Pedido.descuento.",
+  "documentation": "Línea del pedido: copia inmutable con precio congelado.\\nprecioUnitario = precioLista del producto al momento de la compra.\\ndescuento      = precioLista - precioOferta (0 si tipoPrecio = LISTA).\\nsubtotal       = (precioUnitario - descuento) * cantidad.\\nEl cupón NO se prorratea aquí; va en Pedido.descuento.\\nNo se relaciona con CarritoItem: el historial del pedido es independiente del carrito.",
   "dto": "mapstruct",
   "fields": [
     {
@@ -71,12 +71,6 @@
   ],
   "name": "PedidoDetalle",
   "relationships": [
-    {
-      "otherEntityName": "carritoItem",
-      "relationshipName": "carritoItem",
-      "relationshipSide": "left",
-      "relationshipType": "one-to-one"
-    },
     {
       "otherEntityField": "sku",
       "otherEntityName": "producto",

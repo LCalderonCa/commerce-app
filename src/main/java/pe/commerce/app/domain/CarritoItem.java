@@ -78,10 +78,6 @@ public class CarritoItem implements Serializable {
     @JsonIgnoreProperties(value = { "cliente", "itemses" }, allowSetters = true)
     private Carrito carrito;
 
-    @JsonIgnoreProperties(value = { "carritoItem", "producto", "pedido" }, allowSetters = true)
-    @OneToOne(fetch = FetchType.LAZY, mappedBy = "carritoItem")
-    private PedidoDetalle pedidoDetalle;
-
     // jhipster-needle-entity-add-field - JHipster will add fields here
 
     public Long getId() {
@@ -211,25 +207,6 @@ public class CarritoItem implements Serializable {
 
     public CarritoItem carrito(Carrito carrito) {
         this.setCarrito(carrito);
-        return this;
-    }
-
-    public PedidoDetalle getPedidoDetalle() {
-        return this.pedidoDetalle;
-    }
-
-    public void setPedidoDetalle(PedidoDetalle pedidoDetalle) {
-        if (this.pedidoDetalle != null) {
-            this.pedidoDetalle.setCarritoItem(null);
-        }
-        if (pedidoDetalle != null) {
-            pedidoDetalle.setCarritoItem(this);
-        }
-        this.pedidoDetalle = pedidoDetalle;
-    }
-
-    public CarritoItem pedidoDetalle(PedidoDetalle pedidoDetalle) {
-        this.setPedidoDetalle(pedidoDetalle);
         return this;
     }
 

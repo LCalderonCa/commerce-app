@@ -10,13 +10,6 @@
     -->
     <changeSet id="20231210223727-2" author="jhipster">
 
-        <addForeignKeyConstraint baseColumnNames="carrito_item_id"
-                                 baseTableName="pedido_detalle"
-                                 constraintName="fk_pedido_detalle__carrito_item_id"
-                                 referencedColumnNames="id"
-                                 referencedTableName="carrito_item"
-                                 />
-
         <addForeignKeyConstraint baseColumnNames="producto_id"
                                  baseTableName="pedido_detalle"
                                  constraintName="fk_pedido_detalle__producto_id"

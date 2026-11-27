@@ -124,7 +124,7 @@ public class Pedido implements Serializable {
 
     @OneToMany(fetch = FetchType.LAZY, mappedBy = "pedido")
     @Cache(usage = CacheConcurrencyStrategy.READ_WRITE)
-    @JsonIgnoreProperties(value = { "carritoItem", "producto", "pedido" }, allowSetters = true)
+    @JsonIgnoreProperties(value = { "producto", "pedido" }, allowSetters = true)
     private Set<PedidoDetalle> detalleses = new HashSet<>();
 
     @OneToMany(fetch = FetchType.LAZY, mappedBy = "pedido")

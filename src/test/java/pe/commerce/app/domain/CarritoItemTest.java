@@ -3,7 +3,6 @@ package pe.commerce.app.domain;
 import static org.assertj.core.api.Assertions.assertThat;
 import static pe.commerce.app.domain.CarritoItemTestSamples.*;
 import static pe.commerce.app.domain.CarritoTestSamples.*;
-import static pe.commerce.app.domain.PedidoDetalleTestSamples.*;
 import static pe.commerce.app.domain.ProductoTestSamples.*;
 
 import org.junit.jupiter.api.Test;
@@ -47,19 +46,5 @@ class CarritoItemTest {
 
         carritoItem.carrito(null);
         assertThat(carritoItem.getCarrito()).isNull();
-    }
-
-    @Test
-    void pedidoDetalleTest() {
-        CarritoItem carritoItem = getCarritoItemRandomSampleGenerator();
-        PedidoDetalle pedidoDetalleBack = getPedidoDetalleRandomSampleGenerator();
-
-        carritoItem.setPedidoDetalle(pedidoDetalleBack);
-        assertThat(carritoItem.getPedidoDetalle()).isEqualTo(pedidoDetalleBack);
-        assertThat(pedidoDetalleBack.getCarritoItem()).isEqualTo(carritoItem);
-
-        carritoItem.pedidoDetalle(null);
-        assertThat(carritoItem.getPedidoDetalle()).isNull();
-        assertThat(pedidoDetalleBack.getCarritoItem()).isNull();
     }
 }

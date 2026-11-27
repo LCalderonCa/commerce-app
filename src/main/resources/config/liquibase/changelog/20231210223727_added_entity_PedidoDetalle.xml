@@ -10,7 +10,7 @@
         Added the entity PedidoDetalle.
     -->
     <changeSet id="20231210223727-1" author="jhipster">
-        <createTable tableName="pedido_detalle" remarks="Línea del pedido: copia inmutable con precio congelado.\nprecioUnitario = precioLista del producto al momento de la compra.\ndescuento      = precioLista - precioOferta (0 si tipoPrecio = LISTA).\nsubtotal       = (precioUnitario - descuento) * cantidad.\nEl cupón NO se prorratea aquí; va en Pedido.descuento.">
+        <createTable tableName="pedido_detalle" remarks="Línea del pedido: copia inmutable con precio congelado.\nprecioUnitario = precioLista del producto al momento de la compra.\ndescuento      = precioLista - precioOferta (0 si tipoPrecio = LISTA).\nsubtotal       = (precioUnitario - descuento) * cantidad.\nEl cupón NO se prorratea aquí; va en Pedido.descuento.\nNo se relaciona con CarritoItem: el historial del pedido es independiente del carrito.">
             <column name="id" type="bigint">
                 <constraints primaryKey="true" nullable="false"/>
             </column>
@@ -46,9 +46,6 @@
             </column>
             <column name="last_modified_date" type="${datetimeType}">
                 <constraints nullable="true" />
-            </column>
-            <column name="carrito_item_id" type="bigint">
-                <constraints nullable="true" unique="true" uniqueConstraintName="ux_pedido_detalle__carrito_item_id" />
             </column>
             <column name="producto_id" type="bigint">
                 <constraints nullable="false" />

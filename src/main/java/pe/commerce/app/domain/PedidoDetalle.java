@@ -22,6 +22,7 @@ import pe.commerce.app.domain.enumeration.TipoPrecio;
  * descuento      = precioLista - precioOferta (0 si tipoPrecio = LISTA).
  * subtotal       = (precioUnitario - descuento) * cantidad.
  * El cupón NO se prorratea aquí; va en Pedido.descuento.
+ * No se relaciona con CarritoItem: el historial del pedido es independiente del carrito.
  */
 @Entity
 @EntityListeners(AuditingEntityListener.class)
@@ -91,11 +92,6 @@ public class PedidoDetalle implements Serializable {
     @LastModifiedDate
     @Column(name = "last_modified_date")
     private Instant lastModifiedDate;
-
-    @JsonIgnoreProperties(value = { "producto", "carrito", "pedidoDetalle" }, allowSetters = true)
-    @OneToOne(fetch = FetchType.LAZY)
-    @JoinColumn(unique = true)
-    private CarritoItem carritoItem;
 
     @ManyToOne(optional = false)
     @NotNull
@@ -276,19 +272,6 @@ public class PedidoDetalle implements Serializable {
 
     public void setLastModifiedDate(Instant lastModifiedDate) {
         this.lastModifiedDate = lastModifiedDate;
-    }
-
-    public CarritoItem getCarritoItem() {
-        return this.carritoItem;
-    }
-
-    public void setCarritoItem(CarritoItem carritoItem) {
-        this.carritoItem = carritoItem;
-    }
-
-    public PedidoDetalle carritoItem(CarritoItem carritoItem) {
-        this.setCarritoItem(carritoItem);
-        return this;
     }
 
     public Producto getProducto() {

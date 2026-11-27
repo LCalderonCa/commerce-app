@@ -1,7 +1,6 @@
 package pe.commerce.app.domain;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static pe.commerce.app.domain.CarritoItemTestSamples.*;
 import static pe.commerce.app.domain.PedidoDetalleTestSamples.*;
 import static pe.commerce.app.domain.PedidoTestSamples.*;
 import static pe.commerce.app.domain.ProductoTestSamples.*;
@@ -23,18 +22,6 @@ class PedidoDetalleTest {
 
         pedidoDetalle2 = getPedidoDetalleSample2();
         assertThat(pedidoDetalle1).isNotEqualTo(pedidoDetalle2);
-    }
-
-    @Test
-    void carritoItemTest() {
-        PedidoDetalle pedidoDetalle = getPedidoDetalleRandomSampleGenerator();
-        CarritoItem carritoItemBack = getCarritoItemRandomSampleGenerator();
-
-        pedidoDetalle.setCarritoItem(carritoItemBack);
-        assertThat(pedidoDetalle.getCarritoItem()).isEqualTo(carritoItemBack);
-
-        pedidoDetalle.carritoItem(null);
-        assertThat(pedidoDetalle.getCarritoItem()).isNull();
     }
 
     @Test
