@@ -1,0 +1,33 @@
+{
+  "commerceApp": {
+    "datoFacturacion": {
+      "home": {
+        "title": "Dato Facturacions",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Dato Facturacion",
+        "createOrEditLabel": "Create or edit a Dato Facturacion",
+        "notFound": "No Dato Facturacions found"
+      },
+      "created": "A new Dato Facturacion is created with identifier {{ param }}",
+      "updated": "A Dato Facturacion is updated with identifier {{ param }}",
+      "deleted": "A Dato Facturacion is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Dato Facturacion {{ id }}?"
+      },
+      "detail": {
+        "title": "Dato Facturacion"
+      },
+      "id": "ID",
+      "ruc": "Ruc",
+      "razonSocial": "Razon Social",
+      "direccionFiscal": "Direccion Fiscal",
+      "predeterminado": "Predeterminado",
+      "activo": "Activo",
+      "createdBy": "Created By",
+      "createdDate": "Created Date",
+      "lastModifiedBy": "Last Modified By",
+      "lastModifiedDate": "Last Modified Date",
+      "cliente": "Cliente"
+    }
+  }
+}

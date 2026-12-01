@@ -1,0 +1,35 @@
+{
+  "commerceApp": {
+    "tienda": {
+      "home": {
+        "title": "Tiendas",
+        "refreshListLabel": "Refrescar lista",
+        "createLabel": "Crear nuevo Tienda",
+        "createOrEditLabel": "Crear o editar Tienda",
+        "notFound": "Ningún Tiendas encontrado"
+      },
+      "created": "Un nuevo Tienda ha sido creado con el identificador {{ param }}",
+      "updated": "Un Tienda ha sido actualizado con el identificador {{ param }}",
+      "deleted": "Un Tienda ha sido eliminado con el identificador {{ param }}",
+      "delete": {
+        "question": "¿Seguro que quiere eliminar Tienda {{ id }}?"
+      },
+      "detail": {
+        "title": "Tienda"
+      },
+      "id": "ID",
+      "nombre": "Nombre",
+      "direccion": "Direccion",
+      "telefono": "Telefono",
+      "permiteRecojo": "Permite Recojo",
+      "activo": "Activo",
+      "createdBy": "Created By",
+      "createdDate": "Created Date",
+      "lastModifiedBy": "Last Modified By",
+      "lastModifiedDate": "Last Modified Date",
+      "inventarios": "Inventarios",
+      "empleados": "Empleados",
+      "ubigeo": "Ubigeo"
+    }
+  }
+}

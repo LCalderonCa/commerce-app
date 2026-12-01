@@ -1,0 +1,82 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (resena(); as resenaRef) {
+      <div>
+        <h2 data-cy="resenaDetailsHeading"><span jhiTranslate="commerceApp.resena.detail.title">Resena</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ resenaRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.resena.calificacion">Calificacion</span></dt>
+          <dd>
+            <span>{{ resenaRef.calificacion }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.resena.comentario">Comentario</span></dt>
+          <dd>
+            <span>{{ resenaRef.comentario }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.resena.compraVerificada">Compra Verificada</span></dt>
+          <dd>
+            <span>{{ resenaRef.compraVerificada }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.resena.aprobada">Aprobada</span></dt>
+          <dd>
+            <span>{{ resenaRef.aprobada }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.resena.fecha">Fecha</span></dt>
+          <dd>
+            <span>{{ resenaRef.fecha | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.resena.createdBy">Created By</span></dt>
+          <dd>
+            <span>{{ resenaRef.createdBy }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.resena.createdDate">Created Date</span></dt>
+          <dd>
+            <span>{{ resenaRef.createdDate | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.resena.lastModifiedBy">Last Modified By</span></dt>
+          <dd>
+            <span>{{ resenaRef.lastModifiedBy }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.resena.lastModifiedDate">Last Modified Date</span></dt>
+          <dd>
+            <span>{{ resenaRef.lastModifiedDate | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.resena.cliente">Cliente</span></dt>
+          <dd>
+            @if (resena()!.cliente) {
+              <div>
+                <a [routerLink]="['/cliente', resena()!.cliente?.id, 'view']">{{ resenaRef.cliente?.codigo }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="commerceApp.resena.producto">Producto</span></dt>
+          <dd>
+            @if (resena()!.producto) {
+              <div>
+                <a [routerLink]="['/producto', resena()!.producto?.id, 'view']">{{ resenaRef.producto?.sku }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="button" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left" />&nbsp;<span jhiTranslate="entity.action.back">Volver</span>
+        </button>
+
+        <button type="button" [routerLink]="['/resena', resenaRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt" />&nbsp;<span jhiTranslate="entity.action.edit">Editar</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

@@ -1,0 +1,38 @@
+{
+  "commerceApp": {
+    "cliente": {
+      "home": {
+        "title": "Clientes",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Cliente",
+        "createOrEditLabel": "Create or edit a Cliente",
+        "notFound": "No Clientes found"
+      },
+      "created": "A new Cliente is created with identifier {{ param }}",
+      "updated": "A Cliente is updated with identifier {{ param }}",
+      "deleted": "A Cliente is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Cliente {{ id }}?"
+      },
+      "detail": {
+        "title": "Cliente"
+      },
+      "id": "ID",
+      "codigo": "Codigo",
+      "fechaRegistro": "Fecha Registro",
+      "aceptaPublicidad": "Acepta Publicidad",
+      "activo": "Activo",
+      "createdBy": "Created By",
+      "createdDate": "Created Date",
+      "lastModifiedBy": "Last Modified By",
+      "lastModifiedDate": "Last Modified Date",
+      "user": "User",
+      "persona": "Persona",
+      "direcciones": "Direcciones",
+      "datosFacturacion": "Datos Facturacion",
+      "pedidos": "Pedidos",
+      "resenas": "Resenas",
+      "carrito": "Carrito"
+    }
+  }
+}

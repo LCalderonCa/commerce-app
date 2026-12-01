@@ -1,0 +1,32 @@
+{
+  "commerceApp": {
+    "inventario": {
+      "home": {
+        "title": "Inventarios",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Inventario",
+        "createOrEditLabel": "Create or edit a Inventario",
+        "notFound": "No Inventarios found"
+      },
+      "created": "A new Inventario is created with identifier {{ param }}",
+      "updated": "A Inventario is updated with identifier {{ param }}",
+      "deleted": "A Inventario is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Inventario {{ id }}?"
+      },
+      "detail": {
+        "title": "Inventario"
+      },
+      "id": "ID",
+      "stock": "Stock",
+      "stockReservado": "Stock Reservado",
+      "stockMinimo": "Stock Minimo",
+      "createdBy": "Created By",
+      "createdDate": "Created Date",
+      "lastModifiedBy": "Last Modified By",
+      "lastModifiedDate": "Last Modified Date",
+      "producto": "Producto",
+      "tienda": "Tienda"
+    }
+  }
+}

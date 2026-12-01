@@ -1,0 +1,304 @@
+<div>
+  <h2 id="page-heading" data-cy="PedidoHeading">
+    <span jhiTranslate="commerceApp.pedido.home.title">Pedidos</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading()">
+        <fa-icon icon="sync" [animation]="isLoading() ? 'spin' : undefined" />
+        <span jhiTranslate="commerceApp.pedido.home.refreshListLabel">Refrescar lista</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-pedido"
+        [routerLink]="['/pedido/new']"
+      >
+        <fa-icon icon="plus" />
+        <span jhiTranslate="commerceApp.pedido.home.createLabel">Crear nuevo Pedido</span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error />
+
+  <jhi-alert />
+
+  <jhi-filter [filters]="filters" />
+
+  @if (pedidos().length === 0) {
+    <div class="alert alert-warning" id="no-result">
+      <span jhiTranslate="commerceApp.pedido.home.notFound">Ningún Pedidos encontrado</span>
+    </div>
+  } @else {
+    <div class="table-responsive table-entities" id="entities">
+      <table class="table table-striped" aria-describedby="page-heading">
+        <thead>
+          <tr jhiSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+            <th scope="col" jhiSortBy="id">
+              <div class="d-flex">
+                <span jhiTranslate="global.field.id">ID</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="nroPedido">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.pedido.nroPedido">Nro Pedido</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="tipoEntrega">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.pedido.tipoEntrega">Tipo Entrega</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="tipoComprobante">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.pedido.tipoComprobante">Tipo Comprobante</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="estado">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.pedido.estado">Estado</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="moneda">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.pedido.moneda">Moneda</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="subtotal">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.pedido.subtotal">Subtotal</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="descuento">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.pedido.descuento">Descuento</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="costoEnvio">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.pedido.costoEnvio">Costo Envio</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="igv">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.pedido.igv">Igv</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="total">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.pedido.total">Total</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="fechaPedido">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.pedido.fechaPedido">Fecha Pedido</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="fechaExpiracion">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.pedido.fechaExpiracion">Fecha Expiracion</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="observaciones">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.pedido.observaciones">Observaciones</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="createdBy">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.pedido.createdBy">Created By</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="createdDate">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.pedido.createdDate">Created Date</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="lastModifiedBy">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.pedido.lastModifiedBy">Last Modified By</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="lastModifiedDate">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.pedido.lastModifiedDate">Last Modified Date</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="cupon.codigo">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.pedido.cupon">Cupon</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="tiendaRecojo.nombre">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.pedido.tiendaRecojo">Tienda Recojo</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="atendidoPor.codigo">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.pedido.atendidoPor">Atendido Por</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="cliente.codigo">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.pedido.cliente">Cliente</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (pedido of pedidos(); track trackId(pedido)) {
+            <tr data-cy="entityTable">
+              <td>
+                <a [routerLink]="['/pedido', pedido.id, 'view']">{{ pedido.id }}</a>
+              </td>
+              <td>{{ pedido.nroPedido }}</td>
+              <td [jhiTranslate]="'commerceApp.TipoEntrega.' + (pedido.tipoEntrega ?? 'null')">
+                {{ { null: '', DELIVERY: 'DELIVERY', RECOJO_TIENDA: 'RECOJO_TIENDA' }[pedido.tipoEntrega ?? 'null'] }}
+              </td>
+              <td [jhiTranslate]="'commerceApp.TipoComprobantePedido.' + (pedido.tipoComprobante ?? 'null')">
+                {{ { null: '', BOLETA: 'BOLETA', FACTURA: 'FACTURA' }[pedido.tipoComprobante ?? 'null'] }}
+              </td>
+              <td [jhiTranslate]="'commerceApp.EstadoPedido.' + (pedido.estado ?? 'null')">
+                {{
+                  {
+                    null: '',
+                    PENDIENTE_PAGO: 'PENDIENTE_PAGO',
+                    PAGADO: 'PAGADO',
+                    EN_PREPARACION: 'EN_PREPARACION',
+                    ENVIADO: 'ENVIADO',
+                    LISTO_RECOJO: 'LISTO_RECOJO',
+                    ENTREGADO: 'ENTREGADO',
+                    RECHAZADO: 'RECHAZADO',
+                    ANULADO: 'ANULADO',
+                    CANCELADO: 'CANCELADO',
+                    EXPIRADO: 'EXPIRADO',
+                  }[pedido.estado ?? 'null']
+                }}
+              </td>
+              <td [jhiTranslate]="'commerceApp.Moneda.' + (pedido.moneda ?? 'null')">
+                {{ { null: '', PEN: 'PEN', USD: 'USD' }[pedido.moneda ?? 'null'] }}
+              </td>
+              <td>{{ pedido.subtotal }}</td>
+              <td>{{ pedido.descuento }}</td>
+              <td>{{ pedido.costoEnvio }}</td>
+              <td>{{ pedido.igv }}</td>
+              <td>{{ pedido.total }}</td>
+              <td>{{ pedido.fechaPedido | formatMediumDatetime }}</td>
+              <td>{{ pedido.fechaExpiracion | formatMediumDatetime }}</td>
+              <td>{{ pedido.observaciones }}</td>
+              <td>{{ pedido.createdBy }}</td>
+              <td>{{ pedido.createdDate | formatMediumDatetime }}</td>
+              <td>{{ pedido.lastModifiedBy }}</td>
+              <td>{{ pedido.lastModifiedDate | formatMediumDatetime }}</td>
+              <td>
+                @if (pedido.cupon) {
+                  <div>
+                    <a [routerLink]="['/cupon', pedido.cupon.id, 'view']">{{ pedido.cupon.codigo }}</a>
+                  </div>
+                }
+              </td>
+              <td>
+                @if (pedido.tiendaRecojo) {
+                  <div>
+                    <a [routerLink]="['/tienda', pedido.tiendaRecojo.id, 'view']">{{ pedido.tiendaRecojo.nombre }}</a>
+                  </div>
+                }
+              </td>
+              <td>
+                @if (pedido.atendidoPor) {
+                  <div>
+                    <a [routerLink]="['/empleado', pedido.atendidoPor.id, 'view']">{{ pedido.atendidoPor.codigo }}</a>
+                  </div>
+                }
+              </td>
+              <td>
+                @if (pedido.cliente) {
+                  <div>
+                    <a [routerLink]="['/cliente', pedido.cliente.id, 'view']">{{ pedido.cliente.codigo }}</a>
+                  </div>
+                }
+              </td>
+              <td class="text-end">
+                <div class="btn-group">
+                  <button
+                    type="submit"
+                    [routerLink]="['/comprobante']"
+                    [queryParams]="{ 'filter[pedidoId.in]': pedido.id }"
+                    class="btn btn-info btn-sm"
+                    data-cy="filterOtherEntityButton"
+                  >
+                    <fa-icon icon="eye" />
+                    <span
+                      class="d-none d-md-inline"
+                      jhiTranslate="entity.action.show"
+                      [translateValues]="{ otherEntity: ('commerceApp.pedido.comprobantes' | translate) }"
+                      >Show Comprobantes</span
+                    >
+                  </button>
+                  <a [routerLink]="['/pedido', pedido.id, 'view']" class="btn btn-info btn-sm" data-cy="entityDetailsButton">
+                    <fa-icon icon="eye" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.view">Vista</span>
+                  </a>
+
+                  <a [routerLink]="['/pedido', pedido.id, 'edit']" class="btn btn-primary btn-sm" data-cy="entityEditButton">
+                    <fa-icon icon="pencil-alt" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Editar</span>
+                  </a>
+
+                  <button type="button" (click)="delete(pedido)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                    <fa-icon icon="times" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Eliminar</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+  @if (pedidos().length > 0) {
+    <div>
+      <div class="d-flex justify-content-center">
+        <jhi-item-count [params]="{ page: page(), totalItems: totalItems(), itemsPerPage: itemsPerPage() }" />
+      </div>
+
+      <div class="d-flex justify-content-center">
+        <ngb-pagination
+          [collectionSize]="totalItems()"
+          [page]="page()"
+          [pageSize]="itemsPerPage()"
+          [maxSize]="5"
+          [rotate]="true"
+          [boundaryLinks]="true"
+          (pageChange)="navigateToPage($event)"
+        />
+      </div>
+    </div>
+  }
+</div>

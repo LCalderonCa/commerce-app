@@ -1,0 +1,12 @@
+{
+  "commerceApp": {
+    "EstadoSunat": {
+      "null": "",
+      "PENDIENTE": "PENDIENTE",
+      "ACEPTADO": "ACEPTADO",
+      "OBSERVADO": "OBSERVADO",
+      "RECHAZADO": "RECHAZADO",
+      "ANULADO": "ANULADO"
+    }
+  }
+}

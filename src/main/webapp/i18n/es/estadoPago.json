@@ -1,0 +1,11 @@
+{
+  "commerceApp": {
+    "EstadoPago": {
+      "null": "",
+      "PENDIENTE": "PENDIENTE",
+      "APROBADO": "APROBADO",
+      "RECHAZADO": "RECHAZADO",
+      "REEMBOLSADO": "REEMBOLSADO"
+    }
+  }
+}

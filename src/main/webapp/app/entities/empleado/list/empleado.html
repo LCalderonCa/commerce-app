@@ -1,0 +1,203 @@
+<div>
+  <h2 id="page-heading" data-cy="EmpleadoHeading">
+    <span jhiTranslate="commerceApp.empleado.home.title">Empleados</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading()">
+        <fa-icon icon="sync" [animation]="isLoading() ? 'spin' : undefined" />
+        <span jhiTranslate="commerceApp.empleado.home.refreshListLabel">Refrescar lista</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-empleado"
+        [routerLink]="['/empleado/new']"
+      >
+        <fa-icon icon="plus" />
+        <span jhiTranslate="commerceApp.empleado.home.createLabel">Crear nuevo Empleado</span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error />
+
+  <jhi-alert />
+
+  @if (empleados().length === 0) {
+    <div class="alert alert-warning" id="no-result">
+      <span jhiTranslate="commerceApp.empleado.home.notFound">Ningún Empleados encontrado</span>
+    </div>
+  } @else {
+    <div class="table-responsive table-entities" id="entities">
+      <table class="table table-striped" aria-describedby="page-heading">
+        <thead>
+          <tr jhiSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+            <th scope="col" jhiSortBy="id">
+              <div class="d-flex">
+                <span jhiTranslate="global.field.id">ID</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="codigo">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.empleado.codigo">Codigo</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="cargo">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.empleado.cargo">Cargo</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="fechaIngreso">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.empleado.fechaIngreso">Fecha Ingreso</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="fechaCese">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.empleado.fechaCese">Fecha Cese</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="activo">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.empleado.activo">Activo</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="createdBy">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.empleado.createdBy">Created By</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="createdDate">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.empleado.createdDate">Created Date</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="lastModifiedBy">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.empleado.lastModifiedBy">Last Modified By</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="lastModifiedDate">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.empleado.lastModifiedDate">Last Modified Date</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="user.login">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.empleado.user">User</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="persona.nombres">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.empleado.persona">Persona</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="tienda.nombre">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.empleado.tienda">Tienda</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (empleado of empleados(); track trackId(empleado)) {
+            <tr data-cy="entityTable">
+              <td>
+                <a [routerLink]="['/empleado', empleado.id, 'view']">{{ empleado.id }}</a>
+              </td>
+              <td>{{ empleado.codigo }}</td>
+              <td [jhiTranslate]="'commerceApp.Cargo.' + (empleado.cargo ?? 'null')">
+                {{
+                  {
+                    null: '',
+                    ADMINISTRADOR: 'ADMINISTRADOR',
+                    SUPERVISOR: 'SUPERVISOR',
+                    OPERADOR: 'OPERADOR',
+                    ALMACENERO: 'ALMACENERO',
+                    VENDEDOR: 'VENDEDOR',
+                  }[empleado.cargo ?? 'null']
+                }}
+              </td>
+              <td>{{ empleado.fechaIngreso | formatMediumDate }}</td>
+              <td>{{ empleado.fechaCese | formatMediumDate }}</td>
+              <td>{{ empleado.activo }}</td>
+              <td>{{ empleado.createdBy }}</td>
+              <td>{{ empleado.createdDate | formatMediumDatetime }}</td>
+              <td>{{ empleado.lastModifiedBy }}</td>
+              <td>{{ empleado.lastModifiedDate | formatMediumDatetime }}</td>
+              <td>
+                {{ empleado.user?.login }}
+              </td>
+              <td>
+                @if (empleado.persona) {
+                  <div>
+                    <a [routerLink]="['/persona', empleado.persona.id, 'view']">{{ empleado.persona.nombres }}</a>
+                  </div>
+                }
+              </td>
+              <td>
+                @if (empleado.tienda) {
+                  <div>
+                    <a [routerLink]="['/tienda', empleado.tienda.id, 'view']">{{ empleado.tienda.nombre }}</a>
+                  </div>
+                }
+              </td>
+              <td class="text-end">
+                <div class="btn-group">
+                  <a [routerLink]="['/empleado', empleado.id, 'view']" class="btn btn-info btn-sm" data-cy="entityDetailsButton">
+                    <fa-icon icon="eye" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.view">Vista</span>
+                  </a>
+
+                  <a [routerLink]="['/empleado', empleado.id, 'edit']" class="btn btn-primary btn-sm" data-cy="entityEditButton">
+                    <fa-icon icon="pencil-alt" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Editar</span>
+                  </a>
+
+                  <button type="button" (click)="delete(empleado)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                    <fa-icon icon="times" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Eliminar</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+  @if (empleados().length > 0) {
+    <div>
+      <div class="d-flex justify-content-center">
+        <jhi-item-count [params]="{ page: page(), totalItems: totalItems(), itemsPerPage: itemsPerPage() }" />
+      </div>
+
+      <div class="d-flex justify-content-center">
+        <ngb-pagination
+          [collectionSize]="totalItems()"
+          [page]="page()"
+          [pageSize]="itemsPerPage()"
+          [maxSize]="5"
+          [rotate]="true"
+          [boundaryLinks]="true"
+          (pageChange)="navigateToPage($event)"
+        />
+      </div>
+    </div>
+  }
+</div>

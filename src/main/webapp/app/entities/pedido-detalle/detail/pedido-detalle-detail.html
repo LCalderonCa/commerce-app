@@ -1,0 +1,92 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (pedidoDetalle(); as pedidoDetalleRef) {
+      <div>
+        <h2 data-cy="pedidoDetalleDetailsHeading"><span jhiTranslate="commerceApp.pedidoDetalle.detail.title">Pedido Detalle</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ pedidoDetalleRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.pedidoDetalle.skuProducto">Sku Producto</span></dt>
+          <dd>
+            <span>{{ pedidoDetalleRef.skuProducto }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.pedidoDetalle.nombreProducto">Nombre Producto</span></dt>
+          <dd>
+            <span>{{ pedidoDetalleRef.nombreProducto }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.pedidoDetalle.cantidad">Cantidad</span></dt>
+          <dd>
+            <span>{{ pedidoDetalleRef.cantidad }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.pedidoDetalle.tipoPrecio">Tipo Precio</span></dt>
+          <dd>
+            <span [jhiTranslate]="'commerceApp.TipoPrecio.' + (pedidoDetalleRef.tipoPrecio ?? 'null')">{{
+              { null: '', LISTA: 'LISTA', OFERTA: 'OFERTA' }[pedidoDetalleRef.tipoPrecio ?? 'null']
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.pedidoDetalle.precioUnitario">Precio Unitario</span></dt>
+          <dd>
+            <span>{{ pedidoDetalleRef.precioUnitario }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.pedidoDetalle.descuento">Descuento</span></dt>
+          <dd>
+            <span>{{ pedidoDetalleRef.descuento }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.pedidoDetalle.subtotal">Subtotal</span></dt>
+          <dd>
+            <span>{{ pedidoDetalleRef.subtotal }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.pedidoDetalle.createdBy">Created By</span></dt>
+          <dd>
+            <span>{{ pedidoDetalleRef.createdBy }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.pedidoDetalle.createdDate">Created Date</span></dt>
+          <dd>
+            <span>{{ pedidoDetalleRef.createdDate | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.pedidoDetalle.lastModifiedBy">Last Modified By</span></dt>
+          <dd>
+            <span>{{ pedidoDetalleRef.lastModifiedBy }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.pedidoDetalle.lastModifiedDate">Last Modified Date</span></dt>
+          <dd>
+            <span>{{ pedidoDetalleRef.lastModifiedDate | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.pedidoDetalle.producto">Producto</span></dt>
+          <dd>
+            @if (pedidoDetalle()!.producto) {
+              <div>
+                <a [routerLink]="['/producto', pedidoDetalle()!.producto?.id, 'view']">{{ pedidoDetalleRef.producto?.sku }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="commerceApp.pedidoDetalle.pedido">Pedido</span></dt>
+          <dd>
+            @if (pedidoDetalle()!.pedido) {
+              <div>
+                <a [routerLink]="['/pedido', pedidoDetalle()!.pedido?.id, 'view']">{{ pedidoDetalleRef.pedido?.nroPedido }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="button" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left" />&nbsp;<span jhiTranslate="entity.action.back">Volver</span>
+        </button>
+
+        <button type="button" [routerLink]="['/pedido-detalle', pedidoDetalleRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt" />&nbsp;<span jhiTranslate="entity.action.edit">Editar</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

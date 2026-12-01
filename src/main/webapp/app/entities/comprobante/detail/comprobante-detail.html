@@ -1,0 +1,137 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (comprobante(); as comprobanteRef) {
+      <div>
+        <h2 data-cy="comprobanteDetailsHeading"><span jhiTranslate="commerceApp.comprobante.detail.title">Comprobante</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ comprobanteRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.comprobante.tipo">Tipo</span></dt>
+          <dd>
+            <span [jhiTranslate]="'commerceApp.TipoComprobante.' + (comprobanteRef.tipo ?? 'null')">{{
+              { null: '', BOLETA: 'BOLETA', FACTURA: 'FACTURA', NOTA_CREDITO: 'NOTA_CREDITO' }[comprobanteRef.tipo ?? 'null']
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.comprobante.serie">Serie</span></dt>
+          <dd>
+            <span>{{ comprobanteRef.serie }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.comprobante.numero">Numero</span></dt>
+          <dd>
+            <span>{{ comprobanteRef.numero }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.comprobante.fechaEmision">Fecha Emision</span></dt>
+          <dd>
+            <span>{{ comprobanteRef.fechaEmision | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.comprobante.receptorTipoDocumento">Receptor Tipo Documento</span></dt>
+          <dd>
+            <span>{{ comprobanteRef.receptorTipoDocumento }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.comprobante.receptorNroDocumento">Receptor Nro Documento</span></dt>
+          <dd>
+            <span>{{ comprobanteRef.receptorNroDocumento }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.comprobante.receptorNombre">Receptor Nombre</span></dt>
+          <dd>
+            <span>{{ comprobanteRef.receptorNombre }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.comprobante.receptorDireccion">Receptor Direccion</span></dt>
+          <dd>
+            <span>{{ comprobanteRef.receptorDireccion }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.comprobante.moneda">Moneda</span></dt>
+          <dd>
+            <span [jhiTranslate]="'commerceApp.Moneda.' + (comprobanteRef.moneda ?? 'null')">{{
+              { null: '', PEN: 'PEN', USD: 'USD' }[comprobanteRef.moneda ?? 'null']
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.comprobante.opGravada">Op Gravada</span></dt>
+          <dd>
+            <span>{{ comprobanteRef.opGravada }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.comprobante.igv">Igv</span></dt>
+          <dd>
+            <span>{{ comprobanteRef.igv }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.comprobante.total">Total</span></dt>
+          <dd>
+            <span>{{ comprobanteRef.total }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.comprobante.estadoSunat">Estado Sunat</span></dt>
+          <dd>
+            <span [jhiTranslate]="'commerceApp.EstadoSunat.' + (comprobanteRef.estadoSunat ?? 'null')">{{
+              {
+                null: '',
+                PENDIENTE: 'PENDIENTE',
+                ACEPTADO: 'ACEPTADO',
+                OBSERVADO: 'OBSERVADO',
+                RECHAZADO: 'RECHAZADO',
+                ANULADO: 'ANULADO',
+              }[comprobanteRef.estadoSunat ?? 'null']
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.comprobante.xmlUrl">Xml Url</span></dt>
+          <dd>
+            <span>{{ comprobanteRef.xmlUrl }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.comprobante.pdfUrl">Pdf Url</span></dt>
+          <dd>
+            <span>{{ comprobanteRef.pdfUrl }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.comprobante.createdBy">Created By</span></dt>
+          <dd>
+            <span>{{ comprobanteRef.createdBy }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.comprobante.createdDate">Created Date</span></dt>
+          <dd>
+            <span>{{ comprobanteRef.createdDate | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.comprobante.lastModifiedBy">Last Modified By</span></dt>
+          <dd>
+            <span>{{ comprobanteRef.lastModifiedBy }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.comprobante.lastModifiedDate">Last Modified Date</span></dt>
+          <dd>
+            <span>{{ comprobanteRef.lastModifiedDate | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.comprobante.comprobanteReferencia">Comprobante Referencia</span></dt>
+          <dd>
+            @if (comprobante()!.comprobanteReferencia) {
+              <div>
+                <a [routerLink]="['/comprobante', comprobante()!.comprobanteReferencia?.id, 'view']">{{
+                  comprobanteRef.comprobanteReferencia?.numero
+                }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="commerceApp.comprobante.pedido">Pedido</span></dt>
+          <dd>
+            @if (comprobante()!.pedido) {
+              <div>
+                <a [routerLink]="['/pedido', comprobante()!.pedido?.id, 'view']">{{ comprobanteRef.pedido?.nroPedido }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="button" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left" />&nbsp;<span jhiTranslate="entity.action.back">Volver</span>
+        </button>
+
+        <button type="button" [routerLink]="['/comprobante', comprobanteRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt" />&nbsp;<span jhiTranslate="entity.action.edit">Editar</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

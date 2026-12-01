@@ -1,0 +1,101 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (pago(); as pagoRef) {
+      <div>
+        <h2 data-cy="pagoDetailsHeading"><span jhiTranslate="commerceApp.pago.detail.title">Pago</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ pagoRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.pago.metodo">Metodo</span></dt>
+          <dd>
+            <span [jhiTranslate]="'commerceApp.MetodoPago.' + (pagoRef.metodo ?? 'null')">{{
+              {
+                null: '',
+                EFECTIVO: 'EFECTIVO',
+                TARJETA_CREDITO: 'TARJETA_CREDITO',
+                TARJETA_DEBITO: 'TARJETA_DEBITO',
+                BILLETERA_DIGITAL: 'BILLETERA_DIGITAL',
+                TRANSFERENCIA: 'TRANSFERENCIA',
+              }[pagoRef.metodo ?? 'null']
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.pago.subMetodo">Sub Metodo</span></dt>
+          <dd>
+            <span>{{ pagoRef.subMetodo }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.pago.pasarela">Pasarela</span></dt>
+          <dd>
+            <span>{{ pagoRef.pasarela }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.pago.nroTransaccion">Nro Transaccion</span></dt>
+          <dd>
+            <span>{{ pagoRef.nroTransaccion }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.pago.moneda">Moneda</span></dt>
+          <dd>
+            <span [jhiTranslate]="'commerceApp.Moneda.' + (pagoRef.moneda ?? 'null')">{{
+              { null: '', PEN: 'PEN', USD: 'USD' }[pagoRef.moneda ?? 'null']
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.pago.monto">Monto</span></dt>
+          <dd>
+            <span>{{ pagoRef.monto }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.pago.estado">Estado</span></dt>
+          <dd>
+            <span [jhiTranslate]="'commerceApp.EstadoPago.' + (pagoRef.estado ?? 'null')">{{
+              { null: '', PENDIENTE: 'PENDIENTE', APROBADO: 'APROBADO', RECHAZADO: 'RECHAZADO', REEMBOLSADO: 'REEMBOLSADO' }[
+                pagoRef.estado ?? 'null'
+              ]
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.pago.fechaPago">Fecha Pago</span></dt>
+          <dd>
+            <span>{{ pagoRef.fechaPago | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.pago.createdBy">Created By</span></dt>
+          <dd>
+            <span>{{ pagoRef.createdBy }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.pago.createdDate">Created Date</span></dt>
+          <dd>
+            <span>{{ pagoRef.createdDate | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.pago.lastModifiedBy">Last Modified By</span></dt>
+          <dd>
+            <span>{{ pagoRef.lastModifiedBy }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.pago.lastModifiedDate">Last Modified Date</span></dt>
+          <dd>
+            <span>{{ pagoRef.lastModifiedDate | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.pago.pedido">Pedido</span></dt>
+          <dd>
+            @if (pago()!.pedido) {
+              <div>
+                <a [routerLink]="['/pedido', pago()!.pedido?.id, 'view']">{{ pagoRef.pedido?.nroPedido }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="button" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left" />&nbsp;<span jhiTranslate="entity.action.back">Volver</span>
+        </button>
+
+        <button type="button" [routerLink]="['/pago', pagoRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt" />&nbsp;<span jhiTranslate="entity.action.edit">Editar</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

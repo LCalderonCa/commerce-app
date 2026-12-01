@@ -1,0 +1,35 @@
+{
+  "commerceApp": {
+    "medioContacto": {
+      "home": {
+        "title": "Medio Contactos",
+        "refreshListLabel": "Refrescar lista",
+        "createLabel": "Crear nuevo Medio Contacto",
+        "createOrEditLabel": "Crear o editar Medio Contacto",
+        "notFound": "Ningún Medio Contactos encontrado"
+      },
+      "created": "Un nuevo Medio Contacto ha sido creado con el identificador {{ param }}",
+      "updated": "Un Medio Contacto ha sido actualizado con el identificador {{ param }}",
+      "deleted": "Un Medio Contacto ha sido eliminado con el identificador {{ param }}",
+      "delete": {
+        "question": "¿Seguro que quiere eliminar Medio Contacto {{ id }}?"
+      },
+      "detail": {
+        "title": "Medio Contacto"
+      },
+      "id": "ID",
+      "tipo": "Tipo",
+      "valor": "Valor",
+      "codigoPais": "Codigo Pais",
+      "anexo": "Anexo",
+      "principal": "Principal",
+      "verificado": "Verificado",
+      "activo": "Activo",
+      "createdBy": "Created By",
+      "createdDate": "Created Date",
+      "lastModifiedBy": "Last Modified By",
+      "lastModifiedDate": "Last Modified Date",
+      "persona": "Persona"
+    }
+  }
+}

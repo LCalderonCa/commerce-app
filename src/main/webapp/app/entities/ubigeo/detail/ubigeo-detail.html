@@ -1,0 +1,62 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (ubigeo(); as ubigeoRef) {
+      <div>
+        <h2 data-cy="ubigeoDetailsHeading"><span jhiTranslate="commerceApp.ubigeo.detail.title">Ubigeo</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ ubigeoRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.ubigeo.codigo">Codigo</span></dt>
+          <dd>
+            <span>{{ ubigeoRef.codigo }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.ubigeo.departamento">Departamento</span></dt>
+          <dd>
+            <span>{{ ubigeoRef.departamento }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.ubigeo.provincia">Provincia</span></dt>
+          <dd>
+            <span>{{ ubigeoRef.provincia }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.ubigeo.distrito">Distrito</span></dt>
+          <dd>
+            <span>{{ ubigeoRef.distrito }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.ubigeo.createdBy">Created By</span></dt>
+          <dd>
+            <span>{{ ubigeoRef.createdBy }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.ubigeo.createdDate">Created Date</span></dt>
+          <dd>
+            <span>{{ ubigeoRef.createdDate | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.ubigeo.lastModifiedBy">Last Modified By</span></dt>
+          <dd>
+            <span>{{ ubigeoRef.lastModifiedBy }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.ubigeo.lastModifiedDate">Last Modified Date</span></dt>
+          <dd>
+            <span>{{ ubigeoRef.lastModifiedDate | formatMediumDatetime }}</span>
+          </dd>
+        </dl>
+
+        <button type="button" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left" />&nbsp;<span jhiTranslate="entity.action.back">Volver</span>
+        </button>
+
+        <button type="button" [routerLink]="['/ubigeo', ubigeoRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt" />&nbsp;<span jhiTranslate="entity.action.edit">Editar</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

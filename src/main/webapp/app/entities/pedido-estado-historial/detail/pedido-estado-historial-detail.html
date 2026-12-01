@@ -1,0 +1,80 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (pedidoEstadoHistorial(); as pedidoEstadoHistorialRef) {
+      <div>
+        <h2 data-cy="pedidoEstadoHistorialDetailsHeading">
+          <span jhiTranslate="commerceApp.pedidoEstadoHistorial.detail.title">Pedido Estado Historial</span>
+        </h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ pedidoEstadoHistorialRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.pedidoEstadoHistorial.estado">Estado</span></dt>
+          <dd>
+            <span [jhiTranslate]="'commerceApp.EstadoPedido.' + (pedidoEstadoHistorialRef.estado ?? 'null')">{{
+              {
+                null: '',
+                PENDIENTE_PAGO: 'PENDIENTE_PAGO',
+                PAGADO: 'PAGADO',
+                EN_PREPARACION: 'EN_PREPARACION',
+                ENVIADO: 'ENVIADO',
+                LISTO_RECOJO: 'LISTO_RECOJO',
+                ENTREGADO: 'ENTREGADO',
+                RECHAZADO: 'RECHAZADO',
+                ANULADO: 'ANULADO',
+                CANCELADO: 'CANCELADO',
+                EXPIRADO: 'EXPIRADO',
+              }[pedidoEstadoHistorialRef.estado ?? 'null']
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.pedidoEstadoHistorial.comentario">Comentario</span></dt>
+          <dd>
+            <span>{{ pedidoEstadoHistorialRef.comentario }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.pedidoEstadoHistorial.createdBy">Created By</span></dt>
+          <dd>
+            <span>{{ pedidoEstadoHistorialRef.createdBy }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.pedidoEstadoHistorial.createdDate">Created Date</span></dt>
+          <dd>
+            <span>{{ pedidoEstadoHistorialRef.createdDate | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.pedidoEstadoHistorial.lastModifiedBy">Last Modified By</span></dt>
+          <dd>
+            <span>{{ pedidoEstadoHistorialRef.lastModifiedBy }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.pedidoEstadoHistorial.lastModifiedDate">Last Modified Date</span></dt>
+          <dd>
+            <span>{{ pedidoEstadoHistorialRef.lastModifiedDate | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.pedidoEstadoHistorial.pedido">Pedido</span></dt>
+          <dd>
+            @if (pedidoEstadoHistorial()!.pedido) {
+              <div>
+                <a [routerLink]="['/pedido', pedidoEstadoHistorial()!.pedido?.id, 'view']">{{
+                  pedidoEstadoHistorialRef.pedido?.nroPedido
+                }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="button" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left" />&nbsp;<span jhiTranslate="entity.action.back">Volver</span>
+        </button>
+
+        <button type="button" [routerLink]="['/pedido-estado-historial', pedidoEstadoHistorialRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt" />&nbsp;<span jhiTranslate="entity.action.edit">Editar</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

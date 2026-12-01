@@ -1,0 +1,49 @@
+{
+  "commerceApp": {
+    "pedido": {
+      "home": {
+        "title": "Pedidos",
+        "refreshListLabel": "Refrescar lista",
+        "createLabel": "Crear nuevo Pedido",
+        "createOrEditLabel": "Crear o editar Pedido",
+        "notFound": "Ningún Pedidos encontrado"
+      },
+      "created": "Un nuevo Pedido ha sido creado con el identificador {{ param }}",
+      "updated": "Un Pedido ha sido actualizado con el identificador {{ param }}",
+      "deleted": "Un Pedido ha sido eliminado con el identificador {{ param }}",
+      "delete": {
+        "question": "¿Seguro que quiere eliminar Pedido {{ id }}?"
+      },
+      "detail": {
+        "title": "Pedido"
+      },
+      "id": "ID",
+      "nroPedido": "Nro Pedido",
+      "tipoEntrega": "Tipo Entrega",
+      "tipoComprobante": "Tipo Comprobante",
+      "estado": "Estado",
+      "moneda": "Moneda",
+      "subtotal": "Subtotal",
+      "descuento": "Descuento",
+      "costoEnvio": "Costo Envio",
+      "igv": "Igv",
+      "total": "Total",
+      "fechaPedido": "Fecha Pedido",
+      "fechaExpiracion": "Fecha Expiracion",
+      "observaciones": "Observaciones",
+      "createdBy": "Created By",
+      "createdDate": "Created Date",
+      "lastModifiedBy": "Last Modified By",
+      "lastModifiedDate": "Last Modified Date",
+      "detalles": "Detalles",
+      "historialEstados": "Historial Estados",
+      "pagos": "Pagos",
+      "comprobantes": "Comprobantes",
+      "cupon": "Cupon",
+      "tiendaRecojo": "Tienda Recojo",
+      "atendidoPor": "Atendido Por",
+      "envio": "Envio",
+      "cliente": "Cliente"
+    }
+  }
+}

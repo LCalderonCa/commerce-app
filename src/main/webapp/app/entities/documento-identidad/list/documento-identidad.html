@@ -1,0 +1,161 @@
+<div>
+  <h2 id="page-heading" data-cy="DocumentoIdentidadHeading">
+    <span jhiTranslate="commerceApp.documentoIdentidad.home.title">Documento Identidads</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading()">
+        <fa-icon icon="sync" [animation]="isLoading() ? 'spin' : undefined" />
+        <span jhiTranslate="commerceApp.documentoIdentidad.home.refreshListLabel">Refrescar lista</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-documento-identidad"
+        [routerLink]="['/documento-identidad/new']"
+      >
+        <fa-icon icon="plus" />
+        <span jhiTranslate="commerceApp.documentoIdentidad.home.createLabel">Crear nuevo Documento Identidad</span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error />
+
+  <jhi-alert />
+
+  @if (documentoIdentidads().length === 0) {
+    <div class="alert alert-warning" id="no-result">
+      <span jhiTranslate="commerceApp.documentoIdentidad.home.notFound">Ningún Documento Identidads encontrado</span>
+    </div>
+  } @else {
+    <div class="table-responsive table-entities" id="entities">
+      <table class="table table-striped" aria-describedby="page-heading">
+        <thead>
+          <tr jhiSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+            <th scope="col" jhiSortBy="id">
+              <div class="d-flex">
+                <span jhiTranslate="global.field.id">ID</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="tipoDocumento">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.documentoIdentidad.tipoDocumento">Tipo Documento</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="numero">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.documentoIdentidad.numero">Numero</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="fechaVencimiento">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.documentoIdentidad.fechaVencimiento">Fecha Vencimiento</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="principal">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.documentoIdentidad.principal">Principal</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="vigente">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.documentoIdentidad.vigente">Vigente</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="createdBy">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.documentoIdentidad.createdBy">Created By</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="createdDate">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.documentoIdentidad.createdDate">Created Date</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="lastModifiedBy">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.documentoIdentidad.lastModifiedBy">Last Modified By</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="lastModifiedDate">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.documentoIdentidad.lastModifiedDate">Last Modified Date</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="persona.nombres">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.documentoIdentidad.persona">Persona</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (documentoIdentidad of documentoIdentidads(); track trackId(documentoIdentidad)) {
+            <tr data-cy="entityTable">
+              <td>
+                <a [routerLink]="['/documento-identidad', documentoIdentidad.id, 'view']">{{ documentoIdentidad.id }}</a>
+              </td>
+              <td [jhiTranslate]="'commerceApp.TipoDocumento.' + (documentoIdentidad.tipoDocumento ?? 'null')">
+                {{ { null: '', DNI: 'DNI', CE: 'CE', PASAPORTE: 'PASAPORTE', OTRO: 'OTRO' }[documentoIdentidad.tipoDocumento ?? 'null'] }}
+              </td>
+              <td>{{ documentoIdentidad.numero }}</td>
+              <td>{{ documentoIdentidad.fechaVencimiento | formatMediumDate }}</td>
+              <td>{{ documentoIdentidad.principal }}</td>
+              <td>{{ documentoIdentidad.vigente }}</td>
+              <td>{{ documentoIdentidad.createdBy }}</td>
+              <td>{{ documentoIdentidad.createdDate | formatMediumDatetime }}</td>
+              <td>{{ documentoIdentidad.lastModifiedBy }}</td>
+              <td>{{ documentoIdentidad.lastModifiedDate | formatMediumDatetime }}</td>
+              <td>
+                @if (documentoIdentidad.persona) {
+                  <div>
+                    <a [routerLink]="['/persona', documentoIdentidad.persona.id, 'view']">{{ documentoIdentidad.persona.nombres }}</a>
+                  </div>
+                }
+              </td>
+              <td class="text-end">
+                <div class="btn-group">
+                  <a
+                    [routerLink]="['/documento-identidad', documentoIdentidad.id, 'view']"
+                    class="btn btn-info btn-sm"
+                    data-cy="entityDetailsButton"
+                  >
+                    <fa-icon icon="eye" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.view">Vista</span>
+                  </a>
+
+                  <a
+                    [routerLink]="['/documento-identidad', documentoIdentidad.id, 'edit']"
+                    class="btn btn-primary btn-sm"
+                    data-cy="entityEditButton"
+                  >
+                    <fa-icon icon="pencil-alt" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Editar</span>
+                  </a>
+
+                  <button type="button" (click)="delete(documentoIdentidad)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                    <fa-icon icon="times" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Eliminar</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>

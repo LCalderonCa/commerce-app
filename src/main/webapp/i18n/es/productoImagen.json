@@ -1,0 +1,30 @@
+{
+  "commerceApp": {
+    "productoImagen": {
+      "home": {
+        "title": "Producto Imagens",
+        "refreshListLabel": "Refrescar lista",
+        "createLabel": "Crear nuevo Producto Imagen",
+        "createOrEditLabel": "Crear o editar Producto Imagen",
+        "notFound": "Ningún Producto Imagens encontrado"
+      },
+      "created": "Un nuevo Producto Imagen ha sido creado con el identificador {{ param }}",
+      "updated": "Un Producto Imagen ha sido actualizado con el identificador {{ param }}",
+      "deleted": "Un Producto Imagen ha sido eliminado con el identificador {{ param }}",
+      "delete": {
+        "question": "¿Seguro que quiere eliminar Producto Imagen {{ id }}?"
+      },
+      "detail": {
+        "title": "Producto Imagen"
+      },
+      "id": "ID",
+      "url": "Url",
+      "orden": "Orden",
+      "createdBy": "Created By",
+      "createdDate": "Created Date",
+      "lastModifiedBy": "Last Modified By",
+      "lastModifiedDate": "Last Modified Date",
+      "producto": "Producto"
+    }
+  }
+}

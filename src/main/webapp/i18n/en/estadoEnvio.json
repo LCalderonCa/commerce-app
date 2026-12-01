@@ -1,0 +1,11 @@
+{
+  "commerceApp": {
+    "EstadoEnvio": {
+      "null": "",
+      "PENDIENTE": "PENDIENTE",
+      "EN_RUTA": "EN_RUTA",
+      "ENTREGADO": "ENTREGADO",
+      "DEVUELTO": "DEVUELTO"
+    }
+  }
+}

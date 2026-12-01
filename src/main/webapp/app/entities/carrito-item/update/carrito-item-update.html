@@ -1,0 +1,222 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <form name="editForm" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+      <h2
+        id="jhi-carrito-item-heading"
+        data-cy="CarritoItemCreateUpdateHeading"
+        jhiTranslate="commerceApp.carritoItem.home.createOrEditLabel"
+      >
+        Crear o editar Carrito Item
+      </h2>
+
+      <div>
+        <jhi-alert-error />
+
+        @if (editForm.controls.id.value !== null) {
+          <div class="mb-3">
+            <label class="form-label" for="field_id" jhiTranslate="global.field.id">ID</label>
+            <input type="number" class="form-control" name="id" id="field_id" data-cy="id" formControlName="id" [readonly]="true" />
+          </div>
+        }
+
+        @let cantidadRef = editForm.get('cantidad')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_cantidad" jhiTranslate="commerceApp.carritoItem.cantidad">Cantidad</label>
+          <input type="number" class="form-control" name="cantidad" id="field_cantidad" data-cy="cantidad" formControlName="cantidad" />
+          @if (cantidadRef.invalid && (cantidadRef.dirty || cantidadRef.touched)) {
+            <div>
+              @if (cantidadRef.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">Este campo es obligatorio.</small>
+              }
+              @if (cantidadRef.errors?.min) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.min" [translateValues]="{ min: '1' }"
+                  >Este campo debe ser mayor que 1.</small
+                >
+              }
+              <small class="form-text text-danger" [hidden]="!cantidadRef.errors?.number" jhiTranslate="entity.validation.number"
+                >Este campo debe ser un número.</small
+              >
+            </div>
+          }
+        </div>
+
+        @let seleccionadoRef = editForm.get('seleccionado')!;
+        <div class="mb-3 form-check">
+          <input
+            type="checkbox"
+            class="form-check-input"
+            name="seleccionado"
+            id="field_seleccionado"
+            data-cy="seleccionado"
+            formControlName="seleccionado"
+          />
+          <label class="form-check-label" for="field_seleccionado" jhiTranslate="commerceApp.carritoItem.seleccionado">Seleccionado</label>
+          @if (seleccionadoRef.invalid && (seleccionadoRef.dirty || seleccionadoRef.touched)) {
+            <div>
+              @if (seleccionadoRef.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">Este campo es obligatorio.</small>
+              }
+            </div>
+          }
+        </div>
+
+        @let estadoRef = editForm.get('estado')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_estado" jhiTranslate="commerceApp.carritoItem.estado">Estado</label>
+          <select class="form-select" name="estado" formControlName="estado" id="field_estado" data-cy="estado">
+            <option [ngValue]="null">{{ 'commerceApp.EstadoItemCarrito.null' | translate }}</option>
+            @for (estadoItemCarrito of estadoItemCarritoValues; track $index) {
+              <option [value]="estadoItemCarrito">{{ 'commerceApp.EstadoItemCarrito.' + estadoItemCarrito | translate }}</option>
+            }
+          </select>
+          @if (estadoRef.invalid && (estadoRef.dirty || estadoRef.touched)) {
+            <div>
+              @if (estadoRef.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">Este campo es obligatorio.</small>
+              }
+            </div>
+          }
+        </div>
+
+        @let createdByRef = editForm.get('createdBy')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_createdBy" jhiTranslate="commerceApp.carritoItem.createdBy">Created By</label>
+          <input type="text" class="form-control" name="createdBy" id="field_createdBy" data-cy="createdBy" formControlName="createdBy" />
+          @if (createdByRef.invalid && (createdByRef.dirty || createdByRef.touched)) {
+            <div>
+              @if (createdByRef.errors?.maxlength) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '50' }"
+                  >Este campo no puede superar más de 50 caracteres.</small
+                >
+              }
+            </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_createdDate" jhiTranslate="commerceApp.carritoItem.createdDate">Created Date</label>
+          <div class="d-flex">
+            <input
+              id="field_createdDate"
+              data-cy="createdDate"
+              type="datetime-local"
+              class="form-control"
+              name="createdDate"
+              formControlName="createdDate"
+              placeholder="YYYY-MM-DD HH:mm"
+            />
+          </div>
+        </div>
+
+        @let lastModifiedByRef = editForm.get('lastModifiedBy')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_lastModifiedBy" jhiTranslate="commerceApp.carritoItem.lastModifiedBy"
+            >Last Modified By</label
+          >
+          <input
+            type="text"
+            class="form-control"
+            name="lastModifiedBy"
+            id="field_lastModifiedBy"
+            data-cy="lastModifiedBy"
+            formControlName="lastModifiedBy"
+          />
+          @if (lastModifiedByRef.invalid && (lastModifiedByRef.dirty || lastModifiedByRef.touched)) {
+            <div>
+              @if (lastModifiedByRef.errors?.maxlength) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '50' }"
+                  >Este campo no puede superar más de 50 caracteres.</small
+                >
+              }
+            </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_lastModifiedDate" jhiTranslate="commerceApp.carritoItem.lastModifiedDate"
+            >Last Modified Date</label
+          >
+          <div class="d-flex">
+            <input
+              id="field_lastModifiedDate"
+              data-cy="lastModifiedDate"
+              type="datetime-local"
+              class="form-control"
+              name="lastModifiedDate"
+              formControlName="lastModifiedDate"
+              placeholder="YYYY-MM-DD HH:mm"
+            />
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_producto" jhiTranslate="commerceApp.carritoItem.producto">Producto</label>
+          <select
+            class="form-select"
+            id="field_producto"
+            data-cy="producto"
+            name="producto"
+            formControlName="producto"
+            [compareWith]="compareProducto"
+          >
+            @if (!editForm.get('producto')!.value) {
+              <option [ngValue]="null" selected></option>
+            }
+            @for (productoOption of productosSharedCollection(); track $index) {
+              <option [ngValue]="productoOption">{{ productoOption.sku }}</option>
+            }
+          </select>
+        </div>
+        @if (editForm.get(['producto'])!.invalid && (editForm.get(['producto'])!.dirty || editForm.get(['producto'])!.touched)) {
+          <div>
+            @if (editForm.get(['producto'])?.errors?.required) {
+              <small class="form-text text-danger" jhiTranslate="entity.validation.required">Este campo es obligatorio.</small>
+            }
+          </div>
+        }
+
+        <div class="mb-3">
+          <label class="form-label" for="field_carrito" jhiTranslate="commerceApp.carritoItem.carrito">Carrito</label>
+          <select
+            class="form-select"
+            id="field_carrito"
+            data-cy="carrito"
+            name="carrito"
+            formControlName="carrito"
+            [compareWith]="compareCarrito"
+          >
+            @if (editForm.get(['carrito'])!.value === null) {
+              <option [ngValue]="null" selected></option>
+            }
+            @for (carritoOption of carritosSharedCollection(); track $index) {
+              <option [ngValue]="carritoOption">{{ carritoOption.id }}</option>
+            }
+          </select>
+        </div>
+        @if (editForm.get(['carrito'])!.invalid && (editForm.get(['carrito'])!.dirty || editForm.get(['carrito'])!.touched)) {
+          <div>
+            @if (editForm.get(['carrito'])?.errors?.required) {
+              <small class="form-text text-danger" jhiTranslate="entity.validation.required">Este campo es obligatorio.</small>
+            }
+          </div>
+        }
+      </div>
+
+      <div>
+        <button type="button" id="cancel-save" data-cy="entityCreateCancelButton" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon icon="ban" />&nbsp;<span jhiTranslate="entity.action.cancel">Cancelar</span>
+        </button>
+
+        <button
+          type="submit"
+          id="save-entity"
+          data-cy="entityCreateSaveButton"
+          [disabled]="editForm.invalid || isSaving()"
+          class="btn btn-primary"
+        >
+          <fa-icon icon="save" />&nbsp;<span jhiTranslate="entity.action.save">Guardar</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

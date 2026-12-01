@@ -1,0 +1,164 @@
+<div>
+  <h2 id="page-heading" data-cy="ResenaHeading">
+    <span jhiTranslate="commerceApp.resena.home.title">Resenas</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading()">
+        <fa-icon icon="sync" [animation]="isLoading() ? 'spin' : undefined" />
+        <span jhiTranslate="commerceApp.resena.home.refreshListLabel">Refrescar lista</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-resena"
+        [routerLink]="['/resena/new']"
+      >
+        <fa-icon icon="plus" />
+        <span jhiTranslate="commerceApp.resena.home.createLabel">Crear nuevo Resena</span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error />
+
+  <jhi-alert />
+
+  @if (resenas().length === 0) {
+    <div class="alert alert-warning" id="no-result">
+      <span jhiTranslate="commerceApp.resena.home.notFound">Ningún Resenas encontrado</span>
+    </div>
+  } @else {
+    <div class="table-responsive table-entities" id="entities">
+      <table class="table table-striped" aria-describedby="page-heading">
+        <thead>
+          <tr jhiSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+            <th scope="col" jhiSortBy="id">
+              <div class="d-flex">
+                <span jhiTranslate="global.field.id">ID</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="calificacion">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.resena.calificacion">Calificacion</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="comentario">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.resena.comentario">Comentario</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="compraVerificada">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.resena.compraVerificada">Compra Verificada</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="aprobada">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.resena.aprobada">Aprobada</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="fecha">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.resena.fecha">Fecha</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="createdBy">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.resena.createdBy">Created By</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="createdDate">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.resena.createdDate">Created Date</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="lastModifiedBy">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.resena.lastModifiedBy">Last Modified By</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="lastModifiedDate">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.resena.lastModifiedDate">Last Modified Date</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="cliente.codigo">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.resena.cliente">Cliente</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="producto.sku">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.resena.producto">Producto</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody infinite-scroll (scrolled)="loadNextPage()" [infiniteScrollDisabled]="!hasMorePage()" [infiniteScrollDistance]="0">
+          @for (resena of resenas(); track trackId(resena)) {
+            <tr data-cy="entityTable">
+              <td>
+                <a [routerLink]="['/resena', resena.id, 'view']">{{ resena.id }}</a>
+              </td>
+              <td>{{ resena.calificacion }}</td>
+              <td>{{ resena.comentario }}</td>
+              <td>{{ resena.compraVerificada }}</td>
+              <td>{{ resena.aprobada }}</td>
+              <td>{{ resena.fecha | formatMediumDatetime }}</td>
+              <td>{{ resena.createdBy }}</td>
+              <td>{{ resena.createdDate | formatMediumDatetime }}</td>
+              <td>{{ resena.lastModifiedBy }}</td>
+              <td>{{ resena.lastModifiedDate | formatMediumDatetime }}</td>
+              <td>
+                @if (resena.cliente) {
+                  <div>
+                    <a [routerLink]="['/cliente', resena.cliente.id, 'view']">{{ resena.cliente.codigo }}</a>
+                  </div>
+                }
+              </td>
+              <td>
+                @if (resena.producto) {
+                  <div>
+                    <a [routerLink]="['/producto', resena.producto.id, 'view']">{{ resena.producto.sku }}</a>
+                  </div>
+                }
+              </td>
+              <td class="text-end">
+                <div class="btn-group">
+                  <a [routerLink]="['/resena', resena.id, 'view']" class="btn btn-info btn-sm" data-cy="entityDetailsButton">
+                    <fa-icon icon="eye" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.view">Vista</span>
+                  </a>
+
+                  <a [routerLink]="['/resena', resena.id, 'edit']" class="btn btn-primary btn-sm" data-cy="entityEditButton">
+                    <fa-icon icon="pencil-alt" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Editar</span>
+                  </a>
+
+                  <button type="button" (click)="delete(resena)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                    <fa-icon icon="times" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Eliminar</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>

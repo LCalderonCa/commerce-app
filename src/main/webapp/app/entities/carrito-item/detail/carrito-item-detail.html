@@ -1,0 +1,78 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (carritoItem(); as carritoItemRef) {
+      <div>
+        <h2 data-cy="carritoItemDetailsHeading"><span jhiTranslate="commerceApp.carritoItem.detail.title">Carrito Item</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ carritoItemRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.carritoItem.cantidad">Cantidad</span></dt>
+          <dd>
+            <span>{{ carritoItemRef.cantidad }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.carritoItem.seleccionado">Seleccionado</span></dt>
+          <dd>
+            <span>{{ carritoItemRef.seleccionado }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.carritoItem.estado">Estado</span></dt>
+          <dd>
+            <span [jhiTranslate]="'commerceApp.EstadoItemCarrito.' + (carritoItemRef.estado ?? 'null')">{{
+              { null: '', ACTIVO: 'ACTIVO', GUARDADO: 'GUARDADO', CONVERTIDO: 'CONVERTIDO', ELIMINADO: 'ELIMINADO' }[
+                carritoItemRef.estado ?? 'null'
+              ]
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.carritoItem.createdBy">Created By</span></dt>
+          <dd>
+            <span>{{ carritoItemRef.createdBy }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.carritoItem.createdDate">Created Date</span></dt>
+          <dd>
+            <span>{{ carritoItemRef.createdDate | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.carritoItem.lastModifiedBy">Last Modified By</span></dt>
+          <dd>
+            <span>{{ carritoItemRef.lastModifiedBy }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.carritoItem.lastModifiedDate">Last Modified Date</span></dt>
+          <dd>
+            <span>{{ carritoItemRef.lastModifiedDate | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.carritoItem.producto">Producto</span></dt>
+          <dd>
+            @if (carritoItem()!.producto) {
+              <div>
+                <a [routerLink]="['/producto', carritoItem()!.producto?.id, 'view']">{{ carritoItemRef.producto?.sku }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="commerceApp.carritoItem.carrito">Carrito</span></dt>
+          <dd>
+            @if (carritoItem()!.carrito) {
+              <div>
+                <a [routerLink]="['/carrito', carritoItem()!.carrito?.id, 'view']">{{ carritoItemRef.carrito?.id }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="button" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left" />&nbsp;<span jhiTranslate="entity.action.back">Volver</span>
+        </button>
+
+        <button type="button" [routerLink]="['/carrito-item', carritoItemRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt" />&nbsp;<span jhiTranslate="entity.action.edit">Editar</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

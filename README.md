@@ -82,6 +82,9 @@ En modo `dev` la base de datos es **H2 en archivo** (`target/h2db`): no se neces
 Liquibase crea las tablas y carga los datos de prueba al primer arranque.
 Esperar el mensaje `Application 'commerceApp' is running!` → http://localhost:9999
 
+En http://localhost:9999 está la interfaz de administración de JHipster (Angular): ingresar con `admin` / `admin`.
+Incluye CRUD de entidades y el menú *Administration* (usuarios, métricas, salud, logs, API y *Database* → consola H2).
+
 ### 2. Datos de prueba y consola H2
 
 Se cargan solos al primer arranque desde `src/main/resources/config/liquibase/data/seed-datos-h2.sql`:

@@ -1,0 +1,178 @@
+<div>
+  <h2 id="page-heading" data-cy="DireccionHeading">
+    <span jhiTranslate="commerceApp.direccion.home.title">Direccions</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading()">
+        <fa-icon icon="sync" [animation]="isLoading() ? 'spin' : undefined" />
+        <span jhiTranslate="commerceApp.direccion.home.refreshListLabel">Refrescar lista</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-direccion"
+        [routerLink]="['/direccion/new']"
+      >
+        <fa-icon icon="plus" />
+        <span jhiTranslate="commerceApp.direccion.home.createLabel">Crear nuevo Direccion</span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error />
+
+  <jhi-alert />
+
+  @if (direccions().length === 0) {
+    <div class="alert alert-warning" id="no-result">
+      <span jhiTranslate="commerceApp.direccion.home.notFound">Ningún Direccions encontrado</span>
+    </div>
+  } @else {
+    <div class="table-responsive table-entities" id="entities">
+      <table class="table table-striped" aria-describedby="page-heading">
+        <thead>
+          <tr jhiSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+            <th scope="col" jhiSortBy="id">
+              <div class="d-flex">
+                <span jhiTranslate="global.field.id">ID</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="alias">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.direccion.alias">Alias</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="direccion">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.direccion.direccion">Direccion</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="referencia">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.direccion.referencia">Referencia</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="nombreContacto">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.direccion.nombreContacto">Nombre Contacto</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="telefonoContacto">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.direccion.telefonoContacto">Telefono Contacto</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="predeterminada">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.direccion.predeterminada">Predeterminada</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="activo">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.direccion.activo">Activo</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="createdBy">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.direccion.createdBy">Created By</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="createdDate">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.direccion.createdDate">Created Date</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="lastModifiedBy">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.direccion.lastModifiedBy">Last Modified By</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="lastModifiedDate">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.direccion.lastModifiedDate">Last Modified Date</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="ubigeo.codigo">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.direccion.ubigeo">Ubigeo</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="cliente.codigo">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.direccion.cliente">Cliente</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (direccion of direccions(); track trackId(direccion)) {
+            <tr data-cy="entityTable">
+              <td>
+                <a [routerLink]="['/direccion', direccion.id, 'view']">{{ direccion.id }}</a>
+              </td>
+              <td>{{ direccion.alias }}</td>
+              <td>{{ direccion.direccion }}</td>
+              <td>{{ direccion.referencia }}</td>
+              <td>{{ direccion.nombreContacto }}</td>
+              <td>{{ direccion.telefonoContacto }}</td>
+              <td>{{ direccion.predeterminada }}</td>
+              <td>{{ direccion.activo }}</td>
+              <td>{{ direccion.createdBy }}</td>
+              <td>{{ direccion.createdDate | formatMediumDatetime }}</td>
+              <td>{{ direccion.lastModifiedBy }}</td>
+              <td>{{ direccion.lastModifiedDate | formatMediumDatetime }}</td>
+              <td>
+                @if (direccion.ubigeo) {
+                  <div>
+                    <a [routerLink]="['/ubigeo', direccion.ubigeo.id, 'view']">{{ direccion.ubigeo.codigo }}</a>
+                  </div>
+                }
+              </td>
+              <td>
+                @if (direccion.cliente) {
+                  <div>
+                    <a [routerLink]="['/cliente', direccion.cliente.id, 'view']">{{ direccion.cliente.codigo }}</a>
+                  </div>
+                }
+              </td>
+              <td class="text-end">
+                <div class="btn-group">
+                  <a [routerLink]="['/direccion', direccion.id, 'view']" class="btn btn-info btn-sm" data-cy="entityDetailsButton">
+                    <fa-icon icon="eye" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.view">Vista</span>
+                  </a>
+
+                  <a [routerLink]="['/direccion', direccion.id, 'edit']" class="btn btn-primary btn-sm" data-cy="entityEditButton">
+                    <fa-icon icon="pencil-alt" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Editar</span>
+                  </a>
+
+                  <button type="button" (click)="delete(direccion)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                    <fa-icon icon="times" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Eliminar</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>

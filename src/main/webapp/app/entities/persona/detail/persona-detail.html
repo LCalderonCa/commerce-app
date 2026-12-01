@@ -1,0 +1,58 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (persona(); as personaRef) {
+      <div>
+        <h2 data-cy="personaDetailsHeading"><span jhiTranslate="commerceApp.persona.detail.title">Persona</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ personaRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.persona.nombres">Nombres</span></dt>
+          <dd>
+            <span>{{ personaRef.nombres }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.persona.apellidos">Apellidos</span></dt>
+          <dd>
+            <span>{{ personaRef.apellidos }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.persona.fechaNacimiento">Fecha Nacimiento</span></dt>
+          <dd>
+            <span>{{ personaRef.fechaNacimiento | formatMediumDate }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.persona.createdBy">Created By</span></dt>
+          <dd>
+            <span>{{ personaRef.createdBy }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.persona.createdDate">Created Date</span></dt>
+          <dd>
+            <span>{{ personaRef.createdDate | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.persona.lastModifiedBy">Last Modified By</span></dt>
+          <dd>
+            <span>{{ personaRef.lastModifiedBy }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.persona.lastModifiedDate">Last Modified Date</span></dt>
+          <dd>
+            <span>{{ personaRef.lastModifiedDate | formatMediumDatetime }}</span>
+          </dd>
+        </dl>
+
+        <button type="button" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left" />&nbsp;<span jhiTranslate="entity.action.back">Volver</span>
+        </button>
+
+        <button type="button" [routerLink]="['/persona', personaRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt" />&nbsp;<span jhiTranslate="entity.action.edit">Editar</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

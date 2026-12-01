@@ -1,0 +1,17 @@
+{
+  "commerceApp": {
+    "EstadoPedido": {
+      "null": "",
+      "PENDIENTE_PAGO": "PENDIENTE_PAGO",
+      "PAGADO": "PAGADO",
+      "EN_PREPARACION": "EN_PREPARACION",
+      "ENVIADO": "ENVIADO",
+      "LISTO_RECOJO": "LISTO_RECOJO",
+      "ENTREGADO": "ENTREGADO",
+      "RECHAZADO": "RECHAZADO",
+      "ANULADO": "ANULADO",
+      "CANCELADO": "CANCELADO",
+      "EXPIRADO": "EXPIRADO"
+    }
+  }
+}

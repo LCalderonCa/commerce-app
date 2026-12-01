@@ -1,0 +1,32 @@
+{
+  "commerceApp": {
+    "carritoItem": {
+      "home": {
+        "title": "Carrito Items",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Carrito Item",
+        "createOrEditLabel": "Create or edit a Carrito Item",
+        "notFound": "No Carrito Items found"
+      },
+      "created": "A new Carrito Item is created with identifier {{ param }}",
+      "updated": "A Carrito Item is updated with identifier {{ param }}",
+      "deleted": "A Carrito Item is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Carrito Item {{ id }}?"
+      },
+      "detail": {
+        "title": "Carrito Item"
+      },
+      "id": "ID",
+      "cantidad": "Cantidad",
+      "seleccionado": "Seleccionado",
+      "estado": "Estado",
+      "createdBy": "Created By",
+      "createdDate": "Created Date",
+      "lastModifiedBy": "Last Modified By",
+      "lastModifiedDate": "Last Modified Date",
+      "producto": "Producto",
+      "carrito": "Carrito"
+    }
+  }
+}

@@ -1,0 +1,30 @@
+@if (carritoItem) {
+  <form name="deleteForm" (ngSubmit)="confirmDelete(carritoItem.id)">
+    <div class="modal-header">
+      <h4 class="modal-title" data-cy="carritoItemDeleteDialogHeading" jhiTranslate="entity.delete.title">
+        Confirmar operación de borrado
+      </h4>
+    </div>
+
+    <div class="modal-body">
+      <jhi-alert-error />
+      <p
+        id="jhi-delete-carritoItem-heading"
+        jhiTranslate="commerceApp.carritoItem.delete.question"
+        [translateValues]="{ id: carritoItem.id }"
+      >
+        ¿Seguro que quiere eliminar Carrito Item {{ carritoItem.id }}?
+      </p>
+    </div>
+
+    <div class="modal-footer">
+      <button type="button" class="btn btn-secondary" (click)="cancel()">
+        <fa-icon icon="ban" />&nbsp;<span jhiTranslate="entity.action.cancel">Cancelar</span>
+      </button>
+
+      <button id="jhi-confirm-delete-carritoItem" data-cy="entityConfirmDeleteButton" type="submit" class="btn btn-danger">
+        <fa-icon icon="times" />&nbsp;<span jhiTranslate="entity.action.delete">Eliminar</span>
+      </button>
+    </div>
+  </form>
+}

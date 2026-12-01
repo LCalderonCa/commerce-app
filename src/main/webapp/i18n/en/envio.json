@@ -1,0 +1,39 @@
+{
+  "commerceApp": {
+    "envio": {
+      "home": {
+        "title": "Envios",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Envio",
+        "createOrEditLabel": "Create or edit a Envio",
+        "notFound": "No Envios found"
+      },
+      "created": "A new Envio is created with identifier {{ param }}",
+      "updated": "A Envio is updated with identifier {{ param }}",
+      "deleted": "A Envio is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Envio {{ id }}?"
+      },
+      "detail": {
+        "title": "Envio"
+      },
+      "id": "ID",
+      "courier": "Courier",
+      "tracking": "Tracking",
+      "estado": "Estado",
+      "direccionEntrega": "Direccion Entrega",
+      "ubigeoEntrega": "Ubigeo Entrega",
+      "referenciaEntrega": "Referencia Entrega",
+      "nombreReceptor": "Nombre Receptor",
+      "telefonoReceptor": "Telefono Receptor",
+      "fechaEstimada": "Fecha Estimada",
+      "fechaEntrega": "Fecha Entrega",
+      "createdBy": "Created By",
+      "createdDate": "Created Date",
+      "lastModifiedBy": "Last Modified By",
+      "lastModifiedDate": "Last Modified Date",
+      "pedido": "Pedido",
+      "direccion": "Direccion"
+    }
+  }
+}

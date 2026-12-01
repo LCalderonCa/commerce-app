@@ -1,0 +1,74 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (inventario(); as inventarioRef) {
+      <div>
+        <h2 data-cy="inventarioDetailsHeading"><span jhiTranslate="commerceApp.inventario.detail.title">Inventario</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ inventarioRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.inventario.stock">Stock</span></dt>
+          <dd>
+            <span>{{ inventarioRef.stock }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.inventario.stockReservado">Stock Reservado</span></dt>
+          <dd>
+            <span>{{ inventarioRef.stockReservado }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.inventario.stockMinimo">Stock Minimo</span></dt>
+          <dd>
+            <span>{{ inventarioRef.stockMinimo }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.inventario.createdBy">Created By</span></dt>
+          <dd>
+            <span>{{ inventarioRef.createdBy }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.inventario.createdDate">Created Date</span></dt>
+          <dd>
+            <span>{{ inventarioRef.createdDate | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.inventario.lastModifiedBy">Last Modified By</span></dt>
+          <dd>
+            <span>{{ inventarioRef.lastModifiedBy }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.inventario.lastModifiedDate">Last Modified Date</span></dt>
+          <dd>
+            <span>{{ inventarioRef.lastModifiedDate | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.inventario.producto">Producto</span></dt>
+          <dd>
+            @if (inventario()!.producto) {
+              <div>
+                <a [routerLink]="['/producto', inventario()!.producto?.id, 'view']">{{ inventarioRef.producto?.sku }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="commerceApp.inventario.tienda">Tienda</span></dt>
+          <dd>
+            @if (inventario()!.tienda) {
+              <div>
+                <a [routerLink]="['/tienda', inventario()!.tienda?.id, 'view']">{{ inventarioRef.tienda?.nombre }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="button" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left" />&nbsp;<span jhiTranslate="entity.action.back">Volver</span>
+        </button>
+
+        <button type="button" [routerLink]="['/inventario', inventarioRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt" />&nbsp;<span jhiTranslate="entity.action.edit">Editar</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

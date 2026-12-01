@@ -1,0 +1,62 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (productoImagen(); as productoImagenRef) {
+      <div>
+        <h2 data-cy="productoImagenDetailsHeading"><span jhiTranslate="commerceApp.productoImagen.detail.title">Producto Imagen</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ productoImagenRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.productoImagen.url">Url</span></dt>
+          <dd>
+            <span>{{ productoImagenRef.url }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.productoImagen.orden">Orden</span></dt>
+          <dd>
+            <span>{{ productoImagenRef.orden }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.productoImagen.createdBy">Created By</span></dt>
+          <dd>
+            <span>{{ productoImagenRef.createdBy }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.productoImagen.createdDate">Created Date</span></dt>
+          <dd>
+            <span>{{ productoImagenRef.createdDate | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.productoImagen.lastModifiedBy">Last Modified By</span></dt>
+          <dd>
+            <span>{{ productoImagenRef.lastModifiedBy }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.productoImagen.lastModifiedDate">Last Modified Date</span></dt>
+          <dd>
+            <span>{{ productoImagenRef.lastModifiedDate | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.productoImagen.producto">Producto</span></dt>
+          <dd>
+            @if (productoImagen()!.producto) {
+              <div>
+                <a [routerLink]="['/producto', productoImagen()!.producto?.id, 'view']">{{ productoImagenRef.producto?.sku }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="button" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left" />&nbsp;<span jhiTranslate="entity.action.back">Volver</span>
+        </button>
+
+        <button type="button" [routerLink]="['/producto-imagen', productoImagenRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt" />&nbsp;<span jhiTranslate="entity.action.edit">Editar</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

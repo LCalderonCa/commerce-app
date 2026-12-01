@@ -1,0 +1,106 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (envio(); as envioRef) {
+      <div>
+        <h2 data-cy="envioDetailsHeading"><span jhiTranslate="commerceApp.envio.detail.title">Envio</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ envioRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.envio.courier">Courier</span></dt>
+          <dd>
+            <span>{{ envioRef.courier }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.envio.tracking">Tracking</span></dt>
+          <dd>
+            <span>{{ envioRef.tracking }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.envio.estado">Estado</span></dt>
+          <dd>
+            <span [jhiTranslate]="'commerceApp.EstadoEnvio.' + (envioRef.estado ?? 'null')">{{
+              { null: '', PENDIENTE: 'PENDIENTE', EN_RUTA: 'EN_RUTA', ENTREGADO: 'ENTREGADO', DEVUELTO: 'DEVUELTO' }[
+                envioRef.estado ?? 'null'
+              ]
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.envio.direccionEntrega">Direccion Entrega</span></dt>
+          <dd>
+            <span>{{ envioRef.direccionEntrega }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.envio.ubigeoEntrega">Ubigeo Entrega</span></dt>
+          <dd>
+            <span>{{ envioRef.ubigeoEntrega }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.envio.referenciaEntrega">Referencia Entrega</span></dt>
+          <dd>
+            <span>{{ envioRef.referenciaEntrega }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.envio.nombreReceptor">Nombre Receptor</span></dt>
+          <dd>
+            <span>{{ envioRef.nombreReceptor }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.envio.telefonoReceptor">Telefono Receptor</span></dt>
+          <dd>
+            <span>{{ envioRef.telefonoReceptor }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.envio.fechaEstimada">Fecha Estimada</span></dt>
+          <dd>
+            <span>{{ envioRef.fechaEstimada | formatMediumDate }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.envio.fechaEntrega">Fecha Entrega</span></dt>
+          <dd>
+            <span>{{ envioRef.fechaEntrega | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.envio.createdBy">Created By</span></dt>
+          <dd>
+            <span>{{ envioRef.createdBy }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.envio.createdDate">Created Date</span></dt>
+          <dd>
+            <span>{{ envioRef.createdDate | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.envio.lastModifiedBy">Last Modified By</span></dt>
+          <dd>
+            <span>{{ envioRef.lastModifiedBy }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.envio.lastModifiedDate">Last Modified Date</span></dt>
+          <dd>
+            <span>{{ envioRef.lastModifiedDate | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.envio.pedido">Pedido</span></dt>
+          <dd>
+            @if (envio()!.pedido) {
+              <div>
+                <a [routerLink]="['/pedido', envio()!.pedido?.id, 'view']">{{ envioRef.pedido?.nroPedido }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="commerceApp.envio.direccion">Direccion</span></dt>
+          <dd>
+            @if (envio()!.direccion) {
+              <div>
+                <a [routerLink]="['/direccion', envio()!.direccion?.id, 'view']">{{ envioRef.direccion?.alias }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="button" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left" />&nbsp;<span jhiTranslate="entity.action.back">Volver</span>
+        </button>
+
+        <button type="button" [routerLink]="['/envio', envioRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt" />&nbsp;<span jhiTranslate="entity.action.edit">Editar</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

@@ -1,0 +1,11 @@
+export enum EstadoSunat {
+  PENDIENTE = 'PENDIENTE',
+
+  ACEPTADO = 'ACEPTADO',
+
+  OBSERVADO = 'OBSERVADO',
+
+  RECHAZADO = 'RECHAZADO',
+
+  ANULADO = 'ANULADO',
+}

@@ -1,0 +1,11 @@
+{
+  "commerceApp": {
+    "EstadoItemCarrito": {
+      "null": "",
+      "ACTIVO": "ACTIVO",
+      "GUARDADO": "GUARDADO",
+      "CONVERTIDO": "CONVERTIDO",
+      "ELIMINADO": "ELIMINADO"
+    }
+  }
+}

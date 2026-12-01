@@ -1,0 +1,92 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (medioContacto(); as medioContactoRef) {
+      <div>
+        <h2 data-cy="medioContactoDetailsHeading"><span jhiTranslate="commerceApp.medioContacto.detail.title">Medio Contacto</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ medioContactoRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.medioContacto.tipo">Tipo</span></dt>
+          <dd>
+            <span [jhiTranslate]="'commerceApp.TipoMedioContacto.' + (medioContactoRef.tipo ?? 'null')">{{
+              {
+                null: '',
+                CELULAR: 'CELULAR',
+                FIJO: 'FIJO',
+                TELEFONO_TRABAJO: 'TELEFONO_TRABAJO',
+                EMAIL: 'EMAIL',
+                EMAIL_TRABAJO: 'EMAIL_TRABAJO',
+                WHATSAPP: 'WHATSAPP',
+              }[medioContactoRef.tipo ?? 'null']
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.medioContacto.valor">Valor</span></dt>
+          <dd>
+            <span>{{ medioContactoRef.valor }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.medioContacto.codigoPais">Codigo Pais</span></dt>
+          <dd>
+            <span>{{ medioContactoRef.codigoPais }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.medioContacto.anexo">Anexo</span></dt>
+          <dd>
+            <span>{{ medioContactoRef.anexo }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.medioContacto.principal">Principal</span></dt>
+          <dd>
+            <span>{{ medioContactoRef.principal }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.medioContacto.verificado">Verificado</span></dt>
+          <dd>
+            <span>{{ medioContactoRef.verificado }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.medioContacto.activo">Activo</span></dt>
+          <dd>
+            <span>{{ medioContactoRef.activo }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.medioContacto.createdBy">Created By</span></dt>
+          <dd>
+            <span>{{ medioContactoRef.createdBy }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.medioContacto.createdDate">Created Date</span></dt>
+          <dd>
+            <span>{{ medioContactoRef.createdDate | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.medioContacto.lastModifiedBy">Last Modified By</span></dt>
+          <dd>
+            <span>{{ medioContactoRef.lastModifiedBy }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.medioContacto.lastModifiedDate">Last Modified Date</span></dt>
+          <dd>
+            <span>{{ medioContactoRef.lastModifiedDate | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.medioContacto.persona">Persona</span></dt>
+          <dd>
+            @if (medioContacto()!.persona) {
+              <div>
+                <a [routerLink]="['/persona', medioContacto()!.persona?.id, 'view']">{{ medioContactoRef.persona?.nombres }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="button" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left" />&nbsp;<span jhiTranslate="entity.action.back">Volver</span>
+        </button>
+
+        <button type="button" [routerLink]="['/medio-contacto', medioContactoRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt" />&nbsp;<span jhiTranslate="entity.action.edit">Editar</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

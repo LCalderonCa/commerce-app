@@ -1,0 +1,29 @@
+{
+  "commerceApp": {
+    "carrito": {
+      "home": {
+        "title": "Carritos",
+        "refreshListLabel": "Refrescar lista",
+        "createLabel": "Crear nuevo Carrito",
+        "createOrEditLabel": "Crear o editar Carrito",
+        "notFound": "Ningún Carritos encontrado"
+      },
+      "created": "Un nuevo Carrito ha sido creado con el identificador {{ param }}",
+      "updated": "Un Carrito ha sido actualizado con el identificador {{ param }}",
+      "deleted": "Un Carrito ha sido eliminado con el identificador {{ param }}",
+      "delete": {
+        "question": "¿Seguro que quiere eliminar Carrito {{ id }}?"
+      },
+      "detail": {
+        "title": "Carrito"
+      },
+      "id": "ID",
+      "createdBy": "Created By",
+      "createdDate": "Created Date",
+      "lastModifiedBy": "Last Modified By",
+      "lastModifiedDate": "Last Modified Date",
+      "cliente": "Cliente",
+      "items": "Items"
+    }
+  }
+}

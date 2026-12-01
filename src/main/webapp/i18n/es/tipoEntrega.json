@@ -1,0 +1,9 @@
+{
+  "commerceApp": {
+    "TipoEntrega": {
+      "null": "",
+      "DELIVERY": "DELIVERY",
+      "RECOJO_TIENDA": "RECOJO_TIENDA"
+    }
+  }
+}

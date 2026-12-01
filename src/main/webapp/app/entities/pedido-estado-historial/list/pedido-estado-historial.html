@@ -1,0 +1,154 @@
+<div>
+  <h2 id="page-heading" data-cy="PedidoEstadoHistorialHeading">
+    <span jhiTranslate="commerceApp.pedidoEstadoHistorial.home.title">Pedido Estado Historials</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading()">
+        <fa-icon icon="sync" [animation]="isLoading() ? 'spin' : undefined" />
+        <span jhiTranslate="commerceApp.pedidoEstadoHistorial.home.refreshListLabel">Refrescar lista</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-pedido-estado-historial"
+        [routerLink]="['/pedido-estado-historial/new']"
+      >
+        <fa-icon icon="plus" />
+        <span jhiTranslate="commerceApp.pedidoEstadoHistorial.home.createLabel">Crear nuevo Pedido Estado Historial</span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error />
+
+  <jhi-alert />
+
+  @if (pedidoEstadoHistorials().length === 0) {
+    <div class="alert alert-warning" id="no-result">
+      <span jhiTranslate="commerceApp.pedidoEstadoHistorial.home.notFound">Ningún Pedido Estado Historials encontrado</span>
+    </div>
+  } @else {
+    <div class="table-responsive table-entities" id="entities">
+      <table class="table table-striped" aria-describedby="page-heading">
+        <thead>
+          <tr jhiSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+            <th scope="col" jhiSortBy="id">
+              <div class="d-flex">
+                <span jhiTranslate="global.field.id">ID</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="estado">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.pedidoEstadoHistorial.estado">Estado</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="comentario">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.pedidoEstadoHistorial.comentario">Comentario</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="createdBy">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.pedidoEstadoHistorial.createdBy">Created By</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="createdDate">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.pedidoEstadoHistorial.createdDate">Created Date</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="lastModifiedBy">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.pedidoEstadoHistorial.lastModifiedBy">Last Modified By</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="lastModifiedDate">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.pedidoEstadoHistorial.lastModifiedDate">Last Modified Date</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="pedido.nroPedido">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.pedidoEstadoHistorial.pedido">Pedido</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (pedidoEstadoHistorial of pedidoEstadoHistorials(); track trackId(pedidoEstadoHistorial)) {
+            <tr data-cy="entityTable">
+              <td>
+                <a [routerLink]="['/pedido-estado-historial', pedidoEstadoHistorial.id, 'view']">{{ pedidoEstadoHistorial.id }}</a>
+              </td>
+              <td [jhiTranslate]="'commerceApp.EstadoPedido.' + (pedidoEstadoHistorial.estado ?? 'null')">
+                {{
+                  {
+                    null: '',
+                    PENDIENTE_PAGO: 'PENDIENTE_PAGO',
+                    PAGADO: 'PAGADO',
+                    EN_PREPARACION: 'EN_PREPARACION',
+                    ENVIADO: 'ENVIADO',
+                    LISTO_RECOJO: 'LISTO_RECOJO',
+                    ENTREGADO: 'ENTREGADO',
+                    RECHAZADO: 'RECHAZADO',
+                    ANULADO: 'ANULADO',
+                    CANCELADO: 'CANCELADO',
+                    EXPIRADO: 'EXPIRADO',
+                  }[pedidoEstadoHistorial.estado ?? 'null']
+                }}
+              </td>
+              <td>{{ pedidoEstadoHistorial.comentario }}</td>
+              <td>{{ pedidoEstadoHistorial.createdBy }}</td>
+              <td>{{ pedidoEstadoHistorial.createdDate | formatMediumDatetime }}</td>
+              <td>{{ pedidoEstadoHistorial.lastModifiedBy }}</td>
+              <td>{{ pedidoEstadoHistorial.lastModifiedDate | formatMediumDatetime }}</td>
+              <td>
+                @if (pedidoEstadoHistorial.pedido) {
+                  <div>
+                    <a [routerLink]="['/pedido', pedidoEstadoHistorial.pedido.id, 'view']">{{ pedidoEstadoHistorial.pedido.nroPedido }}</a>
+                  </div>
+                }
+              </td>
+              <td class="text-end">
+                <div class="btn-group">
+                  <a
+                    [routerLink]="['/pedido-estado-historial', pedidoEstadoHistorial.id, 'view']"
+                    class="btn btn-info btn-sm"
+                    data-cy="entityDetailsButton"
+                  >
+                    <fa-icon icon="eye" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.view">Vista</span>
+                  </a>
+
+                  <a
+                    [routerLink]="['/pedido-estado-historial', pedidoEstadoHistorial.id, 'edit']"
+                    class="btn btn-primary btn-sm"
+                    data-cy="entityEditButton"
+                  >
+                    <fa-icon icon="pencil-alt" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Editar</span>
+                  </a>
+
+                  <button type="button" (click)="delete(pedidoEstadoHistorial)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                    <fa-icon icon="times" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Eliminar</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>

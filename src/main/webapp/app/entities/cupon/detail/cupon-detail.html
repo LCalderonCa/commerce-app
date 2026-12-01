@@ -1,0 +1,88 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (cupon(); as cuponRef) {
+      <div>
+        <h2 data-cy="cuponDetailsHeading"><span jhiTranslate="commerceApp.cupon.detail.title">Cupon</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ cuponRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.cupon.codigo">Codigo</span></dt>
+          <dd>
+            <span>{{ cuponRef.codigo }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.cupon.descripcion">Descripcion</span></dt>
+          <dd>
+            <span>{{ cuponRef.descripcion }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.cupon.tipoDescuento">Tipo Descuento</span></dt>
+          <dd>
+            <span [jhiTranslate]="'commerceApp.TipoDescuento.' + (cuponRef.tipoDescuento ?? 'null')">{{
+              { null: '', PORCENTAJE: 'PORCENTAJE', MONTO_FIJO: 'MONTO_FIJO' }[cuponRef.tipoDescuento ?? 'null']
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.cupon.valor">Valor</span></dt>
+          <dd>
+            <span>{{ cuponRef.valor }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.cupon.montoMinimo">Monto Minimo</span></dt>
+          <dd>
+            <span>{{ cuponRef.montoMinimo }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.cupon.fechaInicio">Fecha Inicio</span></dt>
+          <dd>
+            <span>{{ cuponRef.fechaInicio | formatMediumDate }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.cupon.fechaFin">Fecha Fin</span></dt>
+          <dd>
+            <span>{{ cuponRef.fechaFin | formatMediumDate }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.cupon.usosMaximos">Usos Maximos</span></dt>
+          <dd>
+            <span>{{ cuponRef.usosMaximos }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.cupon.usosPorCliente">Usos Por Cliente</span></dt>
+          <dd>
+            <span>{{ cuponRef.usosPorCliente }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.cupon.activo">Activo</span></dt>
+          <dd>
+            <span>{{ cuponRef.activo }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.cupon.createdBy">Created By</span></dt>
+          <dd>
+            <span>{{ cuponRef.createdBy }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.cupon.createdDate">Created Date</span></dt>
+          <dd>
+            <span>{{ cuponRef.createdDate | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.cupon.lastModifiedBy">Last Modified By</span></dt>
+          <dd>
+            <span>{{ cuponRef.lastModifiedBy }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.cupon.lastModifiedDate">Last Modified Date</span></dt>
+          <dd>
+            <span>{{ cuponRef.lastModifiedDate | formatMediumDatetime }}</span>
+          </dd>
+        </dl>
+
+        <button type="button" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left" />&nbsp;<span jhiTranslate="entity.action.back">Volver</span>
+        </button>
+
+        <button type="button" [routerLink]="['/cupon', cuponRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt" />&nbsp;<span jhiTranslate="entity.action.edit">Editar</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

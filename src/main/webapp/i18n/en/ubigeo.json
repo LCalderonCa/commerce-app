@@ -1,0 +1,31 @@
+{
+  "commerceApp": {
+    "ubigeo": {
+      "home": {
+        "title": "Ubigeos",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Ubigeo",
+        "createOrEditLabel": "Create or edit a Ubigeo",
+        "notFound": "No Ubigeos found"
+      },
+      "created": "A new Ubigeo is created with identifier {{ param }}",
+      "updated": "A Ubigeo is updated with identifier {{ param }}",
+      "deleted": "A Ubigeo is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Ubigeo {{ id }}?"
+      },
+      "detail": {
+        "title": "Ubigeo"
+      },
+      "id": "ID",
+      "codigo": "Codigo",
+      "departamento": "Departamento",
+      "provincia": "Provincia",
+      "distrito": "Distrito",
+      "createdBy": "Created By",
+      "createdDate": "Created Date",
+      "lastModifiedBy": "Last Modified By",
+      "lastModifiedDate": "Last Modified Date"
+    }
+  }
+}

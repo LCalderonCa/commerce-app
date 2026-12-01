@@ -1,0 +1,36 @@
+{
+  "commerceApp": {
+    "pedidoDetalle": {
+      "home": {
+        "title": "Pedido Detalles",
+        "refreshListLabel": "Refrescar lista",
+        "createLabel": "Crear nuevo Pedido Detalle",
+        "createOrEditLabel": "Crear o editar Pedido Detalle",
+        "notFound": "Ningún Pedido Detalles encontrado"
+      },
+      "created": "Un nuevo Pedido Detalle ha sido creado con el identificador {{ param }}",
+      "updated": "Un Pedido Detalle ha sido actualizado con el identificador {{ param }}",
+      "deleted": "Un Pedido Detalle ha sido eliminado con el identificador {{ param }}",
+      "delete": {
+        "question": "¿Seguro que quiere eliminar Pedido Detalle {{ id }}?"
+      },
+      "detail": {
+        "title": "Pedido Detalle"
+      },
+      "id": "ID",
+      "skuProducto": "Sku Producto",
+      "nombreProducto": "Nombre Producto",
+      "cantidad": "Cantidad",
+      "tipoPrecio": "Tipo Precio",
+      "precioUnitario": "Precio Unitario",
+      "descuento": "Descuento",
+      "subtotal": "Subtotal",
+      "createdBy": "Created By",
+      "createdDate": "Created Date",
+      "lastModifiedBy": "Last Modified By",
+      "lastModifiedDate": "Last Modified Date",
+      "producto": "Producto",
+      "pedido": "Pedido"
+    }
+  }
+}

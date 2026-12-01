@@ -68,8 +68,7 @@ application {
     prodDatabaseType postgresql
     devDatabaseType h2Disk
     buildTool maven
-    clientFramework no
-    skipClient true
+    clientFramework angular
     nativeLanguage es
     languages [es, en]
     enableTranslation true

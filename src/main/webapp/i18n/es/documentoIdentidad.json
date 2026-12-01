@@ -1,0 +1,33 @@
+{
+  "commerceApp": {
+    "documentoIdentidad": {
+      "home": {
+        "title": "Documento Identidads",
+        "refreshListLabel": "Refrescar lista",
+        "createLabel": "Crear nuevo Documento Identidad",
+        "createOrEditLabel": "Crear o editar Documento Identidad",
+        "notFound": "Ningún Documento Identidads encontrado"
+      },
+      "created": "Un nuevo Documento Identidad ha sido creado con el identificador {{ param }}",
+      "updated": "Un Documento Identidad ha sido actualizado con el identificador {{ param }}",
+      "deleted": "Un Documento Identidad ha sido eliminado con el identificador {{ param }}",
+      "delete": {
+        "question": "¿Seguro que quiere eliminar Documento Identidad {{ id }}?"
+      },
+      "detail": {
+        "title": "Documento Identidad"
+      },
+      "id": "ID",
+      "tipoDocumento": "Tipo Documento",
+      "numero": "Numero",
+      "fechaVencimiento": "Fecha Vencimiento",
+      "principal": "Principal",
+      "vigente": "Vigente",
+      "createdBy": "Created By",
+      "createdDate": "Created Date",
+      "lastModifiedBy": "Last Modified By",
+      "lastModifiedDate": "Last Modified Date",
+      "persona": "Persona"
+    }
+  }
+}

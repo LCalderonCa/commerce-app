@@ -1,0 +1,175 @@
+<div>
+  <h2 id="page-heading" data-cy="CuponHeading">
+    <span jhiTranslate="commerceApp.cupon.home.title">Cupons</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading()">
+        <fa-icon icon="sync" [animation]="isLoading() ? 'spin' : undefined" />
+        <span jhiTranslate="commerceApp.cupon.home.refreshListLabel">Refrescar lista</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-cupon"
+        [routerLink]="['/cupon/new']"
+      >
+        <fa-icon icon="plus" />
+        <span jhiTranslate="commerceApp.cupon.home.createLabel">Crear nuevo Cupon</span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error />
+
+  <jhi-alert />
+
+  @if (cupons().length === 0) {
+    <div class="alert alert-warning" id="no-result">
+      <span jhiTranslate="commerceApp.cupon.home.notFound">Ningún Cupons encontrado</span>
+    </div>
+  } @else {
+    <div class="table-responsive table-entities" id="entities">
+      <table class="table table-striped" aria-describedby="page-heading">
+        <thead>
+          <tr jhiSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+            <th scope="col" jhiSortBy="id">
+              <div class="d-flex">
+                <span jhiTranslate="global.field.id">ID</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="codigo">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.cupon.codigo">Codigo</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="descripcion">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.cupon.descripcion">Descripcion</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="tipoDescuento">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.cupon.tipoDescuento">Tipo Descuento</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="valor">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.cupon.valor">Valor</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="montoMinimo">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.cupon.montoMinimo">Monto Minimo</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="fechaInicio">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.cupon.fechaInicio">Fecha Inicio</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="fechaFin">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.cupon.fechaFin">Fecha Fin</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="usosMaximos">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.cupon.usosMaximos">Usos Maximos</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="usosPorCliente">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.cupon.usosPorCliente">Usos Por Cliente</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="activo">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.cupon.activo">Activo</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="createdBy">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.cupon.createdBy">Created By</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="createdDate">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.cupon.createdDate">Created Date</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="lastModifiedBy">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.cupon.lastModifiedBy">Last Modified By</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="lastModifiedDate">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.cupon.lastModifiedDate">Last Modified Date</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (cupon of cupons(); track trackId(cupon)) {
+            <tr data-cy="entityTable">
+              <td>
+                <a [routerLink]="['/cupon', cupon.id, 'view']">{{ cupon.id }}</a>
+              </td>
+              <td>{{ cupon.codigo }}</td>
+              <td>{{ cupon.descripcion }}</td>
+              <td [jhiTranslate]="'commerceApp.TipoDescuento.' + (cupon.tipoDescuento ?? 'null')">
+                {{ { null: '', PORCENTAJE: 'PORCENTAJE', MONTO_FIJO: 'MONTO_FIJO' }[cupon.tipoDescuento ?? 'null'] }}
+              </td>
+              <td>{{ cupon.valor }}</td>
+              <td>{{ cupon.montoMinimo }}</td>
+              <td>{{ cupon.fechaInicio | formatMediumDate }}</td>
+              <td>{{ cupon.fechaFin | formatMediumDate }}</td>
+              <td>{{ cupon.usosMaximos }}</td>
+              <td>{{ cupon.usosPorCliente }}</td>
+              <td>{{ cupon.activo }}</td>
+              <td>{{ cupon.createdBy }}</td>
+              <td>{{ cupon.createdDate | formatMediumDatetime }}</td>
+              <td>{{ cupon.lastModifiedBy }}</td>
+              <td>{{ cupon.lastModifiedDate | formatMediumDatetime }}</td>
+              <td class="text-end">
+                <div class="btn-group">
+                  <a [routerLink]="['/cupon', cupon.id, 'view']" class="btn btn-info btn-sm" data-cy="entityDetailsButton">
+                    <fa-icon icon="eye" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.view">Vista</span>
+                  </a>
+
+                  <a [routerLink]="['/cupon', cupon.id, 'edit']" class="btn btn-primary btn-sm" data-cy="entityEditButton">
+                    <fa-icon icon="pencil-alt" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Editar</span>
+                  </a>
+
+                  <button type="button" (click)="delete(cupon)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                    <fa-icon icon="times" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Eliminar</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>

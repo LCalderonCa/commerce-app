@@ -1,0 +1,13 @@
+export enum TipoMedioContacto {
+  CELULAR = 'CELULAR',
+
+  FIJO = 'FIJO',
+
+  TELEFONO_TRABAJO = 'TELEFONO_TRABAJO',
+
+  EMAIL = 'EMAIL',
+
+  EMAIL_TRABAJO = 'EMAIL_TRABAJO',
+
+  WHATSAPP = 'WHATSAPP',
+}

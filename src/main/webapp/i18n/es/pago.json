@@ -1,0 +1,36 @@
+{
+  "commerceApp": {
+    "pago": {
+      "home": {
+        "title": "Pagos",
+        "refreshListLabel": "Refrescar lista",
+        "createLabel": "Crear nuevo Pago",
+        "createOrEditLabel": "Crear o editar Pago",
+        "notFound": "Ningún Pagos encontrado"
+      },
+      "created": "Un nuevo Pago ha sido creado con el identificador {{ param }}",
+      "updated": "Un Pago ha sido actualizado con el identificador {{ param }}",
+      "deleted": "Un Pago ha sido eliminado con el identificador {{ param }}",
+      "delete": {
+        "question": "¿Seguro que quiere eliminar Pago {{ id }}?"
+      },
+      "detail": {
+        "title": "Pago"
+      },
+      "id": "ID",
+      "metodo": "Metodo",
+      "subMetodo": "Sub Metodo",
+      "pasarela": "Pasarela",
+      "nroTransaccion": "Nro Transaccion",
+      "moneda": "Moneda",
+      "monto": "Monto",
+      "estado": "Estado",
+      "fechaPago": "Fecha Pago",
+      "createdBy": "Created By",
+      "createdDate": "Created Date",
+      "lastModifiedBy": "Last Modified By",
+      "lastModifiedDate": "Last Modified Date",
+      "pedido": "Pedido"
+    }
+  }
+}

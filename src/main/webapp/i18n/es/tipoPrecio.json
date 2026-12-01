@@ -1,0 +1,9 @@
+{
+  "commerceApp": {
+    "TipoPrecio": {
+      "null": "",
+      "LISTA": "LISTA",
+      "OFERTA": "OFERTA"
+    }
+  }
+}

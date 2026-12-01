@@ -1,0 +1,30 @@
+{
+  "commerceApp": {
+    "pedidoEstadoHistorial": {
+      "home": {
+        "title": "Pedido Estado Historials",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Pedido Estado Historial",
+        "createOrEditLabel": "Create or edit a Pedido Estado Historial",
+        "notFound": "No Pedido Estado Historials found"
+      },
+      "created": "A new Pedido Estado Historial is created with identifier {{ param }}",
+      "updated": "A Pedido Estado Historial is updated with identifier {{ param }}",
+      "deleted": "A Pedido Estado Historial is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Pedido Estado Historial {{ id }}?"
+      },
+      "detail": {
+        "title": "Pedido Estado Historial"
+      },
+      "id": "ID",
+      "estado": "Estado",
+      "comentario": "Comentario",
+      "createdBy": "Created By",
+      "createdDate": "Created Date",
+      "lastModifiedBy": "Last Modified By",
+      "lastModifiedDate": "Last Modified Date",
+      "pedido": "Pedido"
+    }
+  }
+}

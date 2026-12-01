@@ -1,0 +1,12 @@
+{
+  "commerceApp": {
+    "Cargo": {
+      "null": "",
+      "ADMINISTRADOR": "ADMINISTRADOR",
+      "SUPERVISOR": "SUPERVISOR",
+      "OPERADOR": "OPERADOR",
+      "ALMACENERO": "ALMACENERO",
+      "VENDEDOR": "VENDEDOR"
+    }
+  }
+}

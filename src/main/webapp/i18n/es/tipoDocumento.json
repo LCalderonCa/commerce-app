@@ -1,0 +1,11 @@
+{
+  "commerceApp": {
+    "TipoDocumento": {
+      "null": "",
+      "DNI": "DNI",
+      "CE": "CE",
+      "PASAPORTE": "PASAPORTE",
+      "OTRO": "OTRO"
+    }
+  }
+}

@@ -1,0 +1,78 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (documentoIdentidad(); as documentoIdentidadRef) {
+      <div>
+        <h2 data-cy="documentoIdentidadDetailsHeading">
+          <span jhiTranslate="commerceApp.documentoIdentidad.detail.title">Documento Identidad</span>
+        </h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ documentoIdentidadRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.documentoIdentidad.tipoDocumento">Tipo Documento</span></dt>
+          <dd>
+            <span [jhiTranslate]="'commerceApp.TipoDocumento.' + (documentoIdentidadRef.tipoDocumento ?? 'null')">{{
+              { null: '', DNI: 'DNI', CE: 'CE', PASAPORTE: 'PASAPORTE', OTRO: 'OTRO' }[documentoIdentidadRef.tipoDocumento ?? 'null']
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.documentoIdentidad.numero">Numero</span></dt>
+          <dd>
+            <span>{{ documentoIdentidadRef.numero }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.documentoIdentidad.fechaVencimiento">Fecha Vencimiento</span></dt>
+          <dd>
+            <span>{{ documentoIdentidadRef.fechaVencimiento | formatMediumDate }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.documentoIdentidad.principal">Principal</span></dt>
+          <dd>
+            <span>{{ documentoIdentidadRef.principal }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.documentoIdentidad.vigente">Vigente</span></dt>
+          <dd>
+            <span>{{ documentoIdentidadRef.vigente }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.documentoIdentidad.createdBy">Created By</span></dt>
+          <dd>
+            <span>{{ documentoIdentidadRef.createdBy }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.documentoIdentidad.createdDate">Created Date</span></dt>
+          <dd>
+            <span>{{ documentoIdentidadRef.createdDate | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.documentoIdentidad.lastModifiedBy">Last Modified By</span></dt>
+          <dd>
+            <span>{{ documentoIdentidadRef.lastModifiedBy }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.documentoIdentidad.lastModifiedDate">Last Modified Date</span></dt>
+          <dd>
+            <span>{{ documentoIdentidadRef.lastModifiedDate | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.documentoIdentidad.persona">Persona</span></dt>
+          <dd>
+            @if (documentoIdentidad()!.persona) {
+              <div>
+                <a [routerLink]="['/persona', documentoIdentidad()!.persona?.id, 'view']">{{ documentoIdentidadRef.persona?.nombres }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="button" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left" />&nbsp;<span jhiTranslate="entity.action.back">Volver</span>
+        </button>
+
+        <button type="button" [routerLink]="['/documento-identidad', documentoIdentidadRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt" />&nbsp;<span jhiTranslate="entity.action.edit">Editar</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

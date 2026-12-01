@@ -1,0 +1,90 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (direccion(); as direccionRef) {
+      <div>
+        <h2 data-cy="direccionDetailsHeading"><span jhiTranslate="commerceApp.direccion.detail.title">Direccion</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ direccionRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.direccion.alias">Alias</span></dt>
+          <dd>
+            <span>{{ direccionRef.alias }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.direccion.direccion">Direccion</span></dt>
+          <dd>
+            <span>{{ direccionRef.direccion }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.direccion.referencia">Referencia</span></dt>
+          <dd>
+            <span>{{ direccionRef.referencia }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.direccion.nombreContacto">Nombre Contacto</span></dt>
+          <dd>
+            <span>{{ direccionRef.nombreContacto }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.direccion.telefonoContacto">Telefono Contacto</span></dt>
+          <dd>
+            <span>{{ direccionRef.telefonoContacto }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.direccion.predeterminada">Predeterminada</span></dt>
+          <dd>
+            <span>{{ direccionRef.predeterminada }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.direccion.activo">Activo</span></dt>
+          <dd>
+            <span>{{ direccionRef.activo }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.direccion.createdBy">Created By</span></dt>
+          <dd>
+            <span>{{ direccionRef.createdBy }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.direccion.createdDate">Created Date</span></dt>
+          <dd>
+            <span>{{ direccionRef.createdDate | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.direccion.lastModifiedBy">Last Modified By</span></dt>
+          <dd>
+            <span>{{ direccionRef.lastModifiedBy }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.direccion.lastModifiedDate">Last Modified Date</span></dt>
+          <dd>
+            <span>{{ direccionRef.lastModifiedDate | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.direccion.ubigeo">Ubigeo</span></dt>
+          <dd>
+            @if (direccion()!.ubigeo) {
+              <div>
+                <a [routerLink]="['/ubigeo', direccion()!.ubigeo?.id, 'view']">{{ direccionRef.ubigeo?.codigo }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="commerceApp.direccion.cliente">Cliente</span></dt>
+          <dd>
+            @if (direccion()!.cliente) {
+              <div>
+                <a [routerLink]="['/cliente', direccion()!.cliente?.id, 'view']">{{ direccionRef.cliente?.codigo }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="button" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left" />&nbsp;<span jhiTranslate="entity.action.back">Volver</span>
+        </button>
+
+        <button type="button" [routerLink]="['/direccion', direccionRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt" />&nbsp;<span jhiTranslate="entity.action.edit">Editar</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

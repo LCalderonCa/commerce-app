@@ -1,0 +1,180 @@
+<div>
+  <h2 id="page-heading" data-cy="PedidoDetalleHeading">
+    <span jhiTranslate="commerceApp.pedidoDetalle.home.title">Pedido Detalles</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading()">
+        <fa-icon icon="sync" [animation]="isLoading() ? 'spin' : undefined" />
+        <span jhiTranslate="commerceApp.pedidoDetalle.home.refreshListLabel">Refrescar lista</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-pedido-detalle"
+        [routerLink]="['/pedido-detalle/new']"
+      >
+        <fa-icon icon="plus" />
+        <span jhiTranslate="commerceApp.pedidoDetalle.home.createLabel">Crear nuevo Pedido Detalle</span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error />
+
+  <jhi-alert />
+
+  @if (pedidoDetalles().length === 0) {
+    <div class="alert alert-warning" id="no-result">
+      <span jhiTranslate="commerceApp.pedidoDetalle.home.notFound">Ningún Pedido Detalles encontrado</span>
+    </div>
+  } @else {
+    <div class="table-responsive table-entities" id="entities">
+      <table class="table table-striped" aria-describedby="page-heading">
+        <thead>
+          <tr jhiSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+            <th scope="col" jhiSortBy="id">
+              <div class="d-flex">
+                <span jhiTranslate="global.field.id">ID</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="skuProducto">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.pedidoDetalle.skuProducto">Sku Producto</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="nombreProducto">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.pedidoDetalle.nombreProducto">Nombre Producto</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="cantidad">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.pedidoDetalle.cantidad">Cantidad</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="tipoPrecio">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.pedidoDetalle.tipoPrecio">Tipo Precio</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="precioUnitario">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.pedidoDetalle.precioUnitario">Precio Unitario</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="descuento">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.pedidoDetalle.descuento">Descuento</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="subtotal">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.pedidoDetalle.subtotal">Subtotal</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="createdBy">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.pedidoDetalle.createdBy">Created By</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="createdDate">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.pedidoDetalle.createdDate">Created Date</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="lastModifiedBy">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.pedidoDetalle.lastModifiedBy">Last Modified By</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="lastModifiedDate">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.pedidoDetalle.lastModifiedDate">Last Modified Date</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="producto.sku">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.pedidoDetalle.producto">Producto</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="pedido.nroPedido">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.pedidoDetalle.pedido">Pedido</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (pedidoDetalle of pedidoDetalles(); track trackId(pedidoDetalle)) {
+            <tr data-cy="entityTable">
+              <td>
+                <a [routerLink]="['/pedido-detalle', pedidoDetalle.id, 'view']">{{ pedidoDetalle.id }}</a>
+              </td>
+              <td>{{ pedidoDetalle.skuProducto }}</td>
+              <td>{{ pedidoDetalle.nombreProducto }}</td>
+              <td>{{ pedidoDetalle.cantidad }}</td>
+              <td [jhiTranslate]="'commerceApp.TipoPrecio.' + (pedidoDetalle.tipoPrecio ?? 'null')">
+                {{ { null: '', LISTA: 'LISTA', OFERTA: 'OFERTA' }[pedidoDetalle.tipoPrecio ?? 'null'] }}
+              </td>
+              <td>{{ pedidoDetalle.precioUnitario }}</td>
+              <td>{{ pedidoDetalle.descuento }}</td>
+              <td>{{ pedidoDetalle.subtotal }}</td>
+              <td>{{ pedidoDetalle.createdBy }}</td>
+              <td>{{ pedidoDetalle.createdDate | formatMediumDatetime }}</td>
+              <td>{{ pedidoDetalle.lastModifiedBy }}</td>
+              <td>{{ pedidoDetalle.lastModifiedDate | formatMediumDatetime }}</td>
+              <td>
+                @if (pedidoDetalle.producto) {
+                  <div>
+                    <a [routerLink]="['/producto', pedidoDetalle.producto.id, 'view']">{{ pedidoDetalle.producto.sku }}</a>
+                  </div>
+                }
+              </td>
+              <td>
+                @if (pedidoDetalle.pedido) {
+                  <div>
+                    <a [routerLink]="['/pedido', pedidoDetalle.pedido.id, 'view']">{{ pedidoDetalle.pedido.nroPedido }}</a>
+                  </div>
+                }
+              </td>
+              <td class="text-end">
+                <div class="btn-group">
+                  <a [routerLink]="['/pedido-detalle', pedidoDetalle.id, 'view']" class="btn btn-info btn-sm" data-cy="entityDetailsButton">
+                    <fa-icon icon="eye" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.view">Vista</span>
+                  </a>
+
+                  <a [routerLink]="['/pedido-detalle', pedidoDetalle.id, 'edit']" class="btn btn-primary btn-sm" data-cy="entityEditButton">
+                    <fa-icon icon="pencil-alt" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Editar</span>
+                  </a>
+
+                  <button type="button" (click)="delete(pedidoDetalle)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                    <fa-icon icon="times" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Eliminar</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>

@@ -1,0 +1,150 @@
+<div>
+  <h2 id="page-heading" data-cy="InventarioHeading">
+    <span jhiTranslate="commerceApp.inventario.home.title">Inventarios</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading()">
+        <fa-icon icon="sync" [animation]="isLoading() ? 'spin' : undefined" />
+        <span jhiTranslate="commerceApp.inventario.home.refreshListLabel">Refrescar lista</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-inventario"
+        [routerLink]="['/inventario/new']"
+      >
+        <fa-icon icon="plus" />
+        <span jhiTranslate="commerceApp.inventario.home.createLabel">Crear nuevo Inventario</span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error />
+
+  <jhi-alert />
+
+  @if (inventarios().length === 0) {
+    <div class="alert alert-warning" id="no-result">
+      <span jhiTranslate="commerceApp.inventario.home.notFound">Ningún Inventarios encontrado</span>
+    </div>
+  } @else {
+    <div class="table-responsive table-entities" id="entities">
+      <table class="table table-striped" aria-describedby="page-heading">
+        <thead>
+          <tr jhiSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+            <th scope="col" jhiSortBy="id">
+              <div class="d-flex">
+                <span jhiTranslate="global.field.id">ID</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="stock">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.inventario.stock">Stock</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="stockReservado">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.inventario.stockReservado">Stock Reservado</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="stockMinimo">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.inventario.stockMinimo">Stock Minimo</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="createdBy">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.inventario.createdBy">Created By</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="createdDate">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.inventario.createdDate">Created Date</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="lastModifiedBy">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.inventario.lastModifiedBy">Last Modified By</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="lastModifiedDate">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.inventario.lastModifiedDate">Last Modified Date</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="producto.sku">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.inventario.producto">Producto</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="tienda.nombre">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.inventario.tienda">Tienda</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (inventario of inventarios(); track trackId(inventario)) {
+            <tr data-cy="entityTable">
+              <td>
+                <a [routerLink]="['/inventario', inventario.id, 'view']">{{ inventario.id }}</a>
+              </td>
+              <td>{{ inventario.stock }}</td>
+              <td>{{ inventario.stockReservado }}</td>
+              <td>{{ inventario.stockMinimo }}</td>
+              <td>{{ inventario.createdBy }}</td>
+              <td>{{ inventario.createdDate | formatMediumDatetime }}</td>
+              <td>{{ inventario.lastModifiedBy }}</td>
+              <td>{{ inventario.lastModifiedDate | formatMediumDatetime }}</td>
+              <td>
+                @if (inventario.producto) {
+                  <div>
+                    <a [routerLink]="['/producto', inventario.producto.id, 'view']">{{ inventario.producto.sku }}</a>
+                  </div>
+                }
+              </td>
+              <td>
+                @if (inventario.tienda) {
+                  <div>
+                    <a [routerLink]="['/tienda', inventario.tienda.id, 'view']">{{ inventario.tienda.nombre }}</a>
+                  </div>
+                }
+              </td>
+              <td class="text-end">
+                <div class="btn-group">
+                  <a [routerLink]="['/inventario', inventario.id, 'view']" class="btn btn-info btn-sm" data-cy="entityDetailsButton">
+                    <fa-icon icon="eye" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.view">Vista</span>
+                  </a>
+
+                  <a [routerLink]="['/inventario', inventario.id, 'edit']" class="btn btn-primary btn-sm" data-cy="entityEditButton">
+                    <fa-icon icon="pencil-alt" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Editar</span>
+                  </a>
+
+                  <button type="button" (click)="delete(inventario)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                    <fa-icon icon="times" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Eliminar</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>

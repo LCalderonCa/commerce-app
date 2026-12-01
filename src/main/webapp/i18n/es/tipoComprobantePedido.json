@@ -1,0 +1,9 @@
+{
+  "commerceApp": {
+    "TipoComprobantePedido": {
+      "null": "",
+      "BOLETA": "BOLETA",
+      "FACTURA": "FACTURA"
+    }
+  }
+}

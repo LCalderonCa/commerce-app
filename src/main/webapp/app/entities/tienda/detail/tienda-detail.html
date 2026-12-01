@@ -1,0 +1,74 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (tienda(); as tiendaRef) {
+      <div>
+        <h2 data-cy="tiendaDetailsHeading"><span jhiTranslate="commerceApp.tienda.detail.title">Tienda</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ tiendaRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.tienda.nombre">Nombre</span></dt>
+          <dd>
+            <span>{{ tiendaRef.nombre }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.tienda.direccion">Direccion</span></dt>
+          <dd>
+            <span>{{ tiendaRef.direccion }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.tienda.telefono">Telefono</span></dt>
+          <dd>
+            <span>{{ tiendaRef.telefono }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.tienda.permiteRecojo">Permite Recojo</span></dt>
+          <dd>
+            <span>{{ tiendaRef.permiteRecojo }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.tienda.activo">Activo</span></dt>
+          <dd>
+            <span>{{ tiendaRef.activo }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.tienda.createdBy">Created By</span></dt>
+          <dd>
+            <span>{{ tiendaRef.createdBy }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.tienda.createdDate">Created Date</span></dt>
+          <dd>
+            <span>{{ tiendaRef.createdDate | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.tienda.lastModifiedBy">Last Modified By</span></dt>
+          <dd>
+            <span>{{ tiendaRef.lastModifiedBy }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.tienda.lastModifiedDate">Last Modified Date</span></dt>
+          <dd>
+            <span>{{ tiendaRef.lastModifiedDate | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.tienda.ubigeo">Ubigeo</span></dt>
+          <dd>
+            @if (tienda()!.ubigeo) {
+              <div>
+                <a [routerLink]="['/ubigeo', tienda()!.ubigeo?.id, 'view']">{{ tiendaRef.ubigeo?.codigo }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="button" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left" />&nbsp;<span jhiTranslate="entity.action.back">Volver</span>
+        </button>
+
+        <button type="button" [routerLink]="['/tienda', tiendaRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt" />&nbsp;<span jhiTranslate="entity.action.edit">Editar</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

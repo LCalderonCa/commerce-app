@@ -1,0 +1,70 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (categoria(); as categoriaRef) {
+      <div>
+        <h2 data-cy="categoriaDetailsHeading"><span jhiTranslate="commerceApp.categoria.detail.title">Categoria</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ categoriaRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.categoria.nombre">Nombre</span></dt>
+          <dd>
+            <span>{{ categoriaRef.nombre }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.categoria.slug">Slug</span></dt>
+          <dd>
+            <span>{{ categoriaRef.slug }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.categoria.orden">Orden</span></dt>
+          <dd>
+            <span>{{ categoriaRef.orden }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.categoria.activo">Activo</span></dt>
+          <dd>
+            <span>{{ categoriaRef.activo }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.categoria.createdBy">Created By</span></dt>
+          <dd>
+            <span>{{ categoriaRef.createdBy }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.categoria.createdDate">Created Date</span></dt>
+          <dd>
+            <span>{{ categoriaRef.createdDate | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.categoria.lastModifiedBy">Last Modified By</span></dt>
+          <dd>
+            <span>{{ categoriaRef.lastModifiedBy }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.categoria.lastModifiedDate">Last Modified Date</span></dt>
+          <dd>
+            <span>{{ categoriaRef.lastModifiedDate | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.categoria.padre">Padre</span></dt>
+          <dd>
+            @if (categoria()!.padre) {
+              <div>
+                <a [routerLink]="['/categoria', categoria()!.padre?.id, 'view']">{{ categoriaRef.padre?.nombre }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="button" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left" />&nbsp;<span jhiTranslate="entity.action.back">Volver</span>
+        </button>
+
+        <button type="button" [routerLink]="['/categoria', categoriaRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt" />&nbsp;<span jhiTranslate="entity.action.edit">Editar</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

@@ -1,0 +1,43 @@
+{
+  "commerceApp": {
+    "producto": {
+      "home": {
+        "title": "Productos",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Producto",
+        "createOrEditLabel": "Create or edit a Producto",
+        "notFound": "No Productos found"
+      },
+      "created": "A new Producto is created with identifier {{ param }}",
+      "updated": "A Producto is updated with identifier {{ param }}",
+      "deleted": "A Producto is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Producto {{ id }}?"
+      },
+      "detail": {
+        "title": "Producto"
+      },
+      "id": "ID",
+      "sku": "Sku",
+      "nombre": "Nombre",
+      "slug": "Slug",
+      "modelo": "Modelo",
+      "descripcion": "Descripcion",
+      "especificaciones": "Especificaciones",
+      "precioLista": "Precio Lista",
+      "precioOferta": "Precio Oferta",
+      "pesoKg": "Peso Kg",
+      "garantiaMeses": "Garantia Meses",
+      "activo": "Activo",
+      "createdBy": "Created By",
+      "createdDate": "Created Date",
+      "lastModifiedBy": "Last Modified By",
+      "lastModifiedDate": "Last Modified Date",
+      "imagenes": "Imagenes",
+      "inventarios": "Inventarios",
+      "resenas": "Resenas",
+      "categoria": "Categoria",
+      "marca": "Marca"
+    }
+  }
+}

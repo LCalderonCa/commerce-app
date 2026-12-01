@@ -1,0 +1,177 @@
+<div>
+  <h2 id="page-heading" data-cy="MedioContactoHeading">
+    <span jhiTranslate="commerceApp.medioContacto.home.title">Medio Contactos</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading()">
+        <fa-icon icon="sync" [animation]="isLoading() ? 'spin' : undefined" />
+        <span jhiTranslate="commerceApp.medioContacto.home.refreshListLabel">Refrescar lista</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-medio-contacto"
+        [routerLink]="['/medio-contacto/new']"
+      >
+        <fa-icon icon="plus" />
+        <span jhiTranslate="commerceApp.medioContacto.home.createLabel">Crear nuevo Medio Contacto</span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error />
+
+  <jhi-alert />
+
+  @if (medioContactos().length === 0) {
+    <div class="alert alert-warning" id="no-result">
+      <span jhiTranslate="commerceApp.medioContacto.home.notFound">Ningún Medio Contactos encontrado</span>
+    </div>
+  } @else {
+    <div class="table-responsive table-entities" id="entities">
+      <table class="table table-striped" aria-describedby="page-heading">
+        <thead>
+          <tr jhiSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+            <th scope="col" jhiSortBy="id">
+              <div class="d-flex">
+                <span jhiTranslate="global.field.id">ID</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="tipo">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.medioContacto.tipo">Tipo</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="valor">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.medioContacto.valor">Valor</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="codigoPais">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.medioContacto.codigoPais">Codigo Pais</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="anexo">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.medioContacto.anexo">Anexo</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="principal">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.medioContacto.principal">Principal</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="verificado">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.medioContacto.verificado">Verificado</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="activo">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.medioContacto.activo">Activo</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="createdBy">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.medioContacto.createdBy">Created By</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="createdDate">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.medioContacto.createdDate">Created Date</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="lastModifiedBy">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.medioContacto.lastModifiedBy">Last Modified By</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="lastModifiedDate">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.medioContacto.lastModifiedDate">Last Modified Date</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="persona.nombres">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.medioContacto.persona">Persona</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (medioContacto of medioContactos(); track trackId(medioContacto)) {
+            <tr data-cy="entityTable">
+              <td>
+                <a [routerLink]="['/medio-contacto', medioContacto.id, 'view']">{{ medioContacto.id }}</a>
+              </td>
+              <td [jhiTranslate]="'commerceApp.TipoMedioContacto.' + (medioContacto.tipo ?? 'null')">
+                {{
+                  {
+                    null: '',
+                    CELULAR: 'CELULAR',
+                    FIJO: 'FIJO',
+                    TELEFONO_TRABAJO: 'TELEFONO_TRABAJO',
+                    EMAIL: 'EMAIL',
+                    EMAIL_TRABAJO: 'EMAIL_TRABAJO',
+                    WHATSAPP: 'WHATSAPP',
+                  }[medioContacto.tipo ?? 'null']
+                }}
+              </td>
+              <td>{{ medioContacto.valor }}</td>
+              <td>{{ medioContacto.codigoPais }}</td>
+              <td>{{ medioContacto.anexo }}</td>
+              <td>{{ medioContacto.principal }}</td>
+              <td>{{ medioContacto.verificado }}</td>
+              <td>{{ medioContacto.activo }}</td>
+              <td>{{ medioContacto.createdBy }}</td>
+              <td>{{ medioContacto.createdDate | formatMediumDatetime }}</td>
+              <td>{{ medioContacto.lastModifiedBy }}</td>
+              <td>{{ medioContacto.lastModifiedDate | formatMediumDatetime }}</td>
+              <td>
+                @if (medioContacto.persona) {
+                  <div>
+                    <a [routerLink]="['/persona', medioContacto.persona.id, 'view']">{{ medioContacto.persona.nombres }}</a>
+                  </div>
+                }
+              </td>
+              <td class="text-end">
+                <div class="btn-group">
+                  <a [routerLink]="['/medio-contacto', medioContacto.id, 'view']" class="btn btn-info btn-sm" data-cy="entityDetailsButton">
+                    <fa-icon icon="eye" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.view">Vista</span>
+                  </a>
+
+                  <a [routerLink]="['/medio-contacto', medioContacto.id, 'edit']" class="btn btn-primary btn-sm" data-cy="entityEditButton">
+                    <fa-icon icon="pencil-alt" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Editar</span>
+                  </a>
+
+                  <button type="button" (click)="delete(medioContacto)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                    <fa-icon icon="times" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Eliminar</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>

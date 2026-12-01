@@ -1,0 +1,156 @@
+<div>
+  <h2 id="page-heading" data-cy="CarritoItemHeading">
+    <span jhiTranslate="commerceApp.carritoItem.home.title">Carrito Items</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading()">
+        <fa-icon icon="sync" [animation]="isLoading() ? 'spin' : undefined" />
+        <span jhiTranslate="commerceApp.carritoItem.home.refreshListLabel">Refrescar lista</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-carrito-item"
+        [routerLink]="['/carrito-item/new']"
+      >
+        <fa-icon icon="plus" />
+        <span jhiTranslate="commerceApp.carritoItem.home.createLabel">Crear nuevo Carrito Item</span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error />
+
+  <jhi-alert />
+
+  @if (carritoItems().length === 0) {
+    <div class="alert alert-warning" id="no-result">
+      <span jhiTranslate="commerceApp.carritoItem.home.notFound">Ningún Carrito Items encontrado</span>
+    </div>
+  } @else {
+    <div class="table-responsive table-entities" id="entities">
+      <table class="table table-striped" aria-describedby="page-heading">
+        <thead>
+          <tr jhiSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+            <th scope="col" jhiSortBy="id">
+              <div class="d-flex">
+                <span jhiTranslate="global.field.id">ID</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="cantidad">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.carritoItem.cantidad">Cantidad</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="seleccionado">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.carritoItem.seleccionado">Seleccionado</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="estado">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.carritoItem.estado">Estado</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="createdBy">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.carritoItem.createdBy">Created By</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="createdDate">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.carritoItem.createdDate">Created Date</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="lastModifiedBy">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.carritoItem.lastModifiedBy">Last Modified By</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="lastModifiedDate">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.carritoItem.lastModifiedDate">Last Modified Date</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="producto.sku">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.carritoItem.producto">Producto</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="carrito.id">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.carritoItem.carrito">Carrito</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (carritoItem of carritoItems(); track trackId(carritoItem)) {
+            <tr data-cy="entityTable">
+              <td>
+                <a [routerLink]="['/carrito-item', carritoItem.id, 'view']">{{ carritoItem.id }}</a>
+              </td>
+              <td>{{ carritoItem.cantidad }}</td>
+              <td>{{ carritoItem.seleccionado }}</td>
+              <td [jhiTranslate]="'commerceApp.EstadoItemCarrito.' + (carritoItem.estado ?? 'null')">
+                {{
+                  { null: '', ACTIVO: 'ACTIVO', GUARDADO: 'GUARDADO', CONVERTIDO: 'CONVERTIDO', ELIMINADO: 'ELIMINADO' }[
+                    carritoItem.estado ?? 'null'
+                  ]
+                }}
+              </td>
+              <td>{{ carritoItem.createdBy }}</td>
+              <td>{{ carritoItem.createdDate | formatMediumDatetime }}</td>
+              <td>{{ carritoItem.lastModifiedBy }}</td>
+              <td>{{ carritoItem.lastModifiedDate | formatMediumDatetime }}</td>
+              <td>
+                @if (carritoItem.producto) {
+                  <div>
+                    <a [routerLink]="['/producto', carritoItem.producto.id, 'view']">{{ carritoItem.producto.sku }}</a>
+                  </div>
+                }
+              </td>
+              <td>
+                @if (carritoItem.carrito) {
+                  <div>
+                    <a [routerLink]="['/carrito', carritoItem.carrito.id, 'view']">{{ carritoItem.carrito.id }}</a>
+                  </div>
+                }
+              </td>
+              <td class="text-end">
+                <div class="btn-group">
+                  <a [routerLink]="['/carrito-item', carritoItem.id, 'view']" class="btn btn-info btn-sm" data-cy="entityDetailsButton">
+                    <fa-icon icon="eye" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.view">Vista</span>
+                  </a>
+
+                  <a [routerLink]="['/carrito-item', carritoItem.id, 'edit']" class="btn btn-primary btn-sm" data-cy="entityEditButton">
+                    <fa-icon icon="pencil-alt" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Editar</span>
+                  </a>
+
+                  <button type="button" (click)="delete(carritoItem)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                    <fa-icon icon="times" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Eliminar</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>

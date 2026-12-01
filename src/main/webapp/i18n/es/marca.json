@@ -1,0 +1,31 @@
+{
+  "commerceApp": {
+    "marca": {
+      "home": {
+        "title": "Marcas",
+        "refreshListLabel": "Refrescar lista",
+        "createLabel": "Crear nuevo Marca",
+        "createOrEditLabel": "Crear o editar Marca",
+        "notFound": "Ningún Marcas encontrado"
+      },
+      "created": "Un nuevo Marca ha sido creado con el identificador {{ param }}",
+      "updated": "Un Marca ha sido actualizado con el identificador {{ param }}",
+      "deleted": "Un Marca ha sido eliminado con el identificador {{ param }}",
+      "delete": {
+        "question": "¿Seguro que quiere eliminar Marca {{ id }}?"
+      },
+      "detail": {
+        "title": "Marca"
+      },
+      "id": "ID",
+      "nombre": "Nombre",
+      "logoUrl": "Logo Url",
+      "activo": "Activo",
+      "createdBy": "Created By",
+      "createdDate": "Created Date",
+      "lastModifiedBy": "Last Modified By",
+      "lastModifiedDate": "Last Modified Date",
+      "productos": "Productos"
+    }
+  }
+}

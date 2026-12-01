@@ -1,0 +1,44 @@
+{
+  "commerceApp": {
+    "comprobante": {
+      "home": {
+        "title": "Comprobantes",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Comprobante",
+        "createOrEditLabel": "Create or edit a Comprobante",
+        "notFound": "No Comprobantes found"
+      },
+      "created": "A new Comprobante is created with identifier {{ param }}",
+      "updated": "A Comprobante is updated with identifier {{ param }}",
+      "deleted": "A Comprobante is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Comprobante {{ id }}?"
+      },
+      "detail": {
+        "title": "Comprobante"
+      },
+      "id": "ID",
+      "tipo": "Tipo",
+      "serie": "Serie",
+      "numero": "Numero",
+      "fechaEmision": "Fecha Emision",
+      "receptorTipoDocumento": "Receptor Tipo Documento",
+      "receptorNroDocumento": "Receptor Nro Documento",
+      "receptorNombre": "Receptor Nombre",
+      "receptorDireccion": "Receptor Direccion",
+      "moneda": "Moneda",
+      "opGravada": "Op Gravada",
+      "igv": "Igv",
+      "total": "Total",
+      "estadoSunat": "Estado Sunat",
+      "xmlUrl": "Xml Url",
+      "pdfUrl": "Pdf Url",
+      "createdBy": "Created By",
+      "createdDate": "Created Date",
+      "lastModifiedBy": "Last Modified By",
+      "lastModifiedDate": "Last Modified Date",
+      "comprobanteReferencia": "Comprobante Referencia",
+      "pedido": "Pedido"
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "commerceApp": {
+    "resena": {
+      "home": {
+        "title": "Resenas",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Resena",
+        "createOrEditLabel": "Create or edit a Resena",
+        "notFound": "No Resenas found"
+      },
+      "created": "A new Resena is created with identifier {{ param }}",
+      "updated": "A Resena is updated with identifier {{ param }}",
+      "deleted": "A Resena is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Resena {{ id }}?"
+      },
+      "detail": {
+        "title": "Resena"
+      },
+      "id": "ID",
+      "calificacion": "Calificacion",
+      "comentario": "Comentario",
+      "compraVerificada": "Compra Verificada",
+      "aprobada": "Aprobada",
+      "fecha": "Fecha",
+      "createdBy": "Created By",
+      "createdDate": "Created Date",
+      "lastModifiedBy": "Last Modified By",
+      "lastModifiedDate": "Last Modified Date",
+      "cliente": "Cliente",
+      "producto": "Producto"
+    }
+  }
+}

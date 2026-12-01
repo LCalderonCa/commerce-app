@@ -4,7 +4,7 @@
     "authenticationType": "jwt",
     "baseName": "commerceApp",
     "buildTool": "maven",
-    "clientFramework": "no",
+    "clientFramework": "angular",
     "creationTimestamp": 1702246707543,
     "databaseType": "sql",
     "defaultCommand": "app",
@@ -45,7 +45,6 @@
     "prodDatabaseType": "postgresql",
     "promptValues": {
       "nativeLanguage": "es"
-    },
-    "skipClient": true
+    }
   }
 }

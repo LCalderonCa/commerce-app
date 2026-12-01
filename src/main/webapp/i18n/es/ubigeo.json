@@ -1,0 +1,31 @@
+{
+  "commerceApp": {
+    "ubigeo": {
+      "home": {
+        "title": "Ubigeos",
+        "refreshListLabel": "Refrescar lista",
+        "createLabel": "Crear nuevo Ubigeo",
+        "createOrEditLabel": "Crear o editar Ubigeo",
+        "notFound": "Ningún Ubigeos encontrado"
+      },
+      "created": "Un nuevo Ubigeo ha sido creado con el identificador {{ param }}",
+      "updated": "Un Ubigeo ha sido actualizado con el identificador {{ param }}",
+      "deleted": "Un Ubigeo ha sido eliminado con el identificador {{ param }}",
+      "delete": {
+        "question": "¿Seguro que quiere eliminar Ubigeo {{ id }}?"
+      },
+      "detail": {
+        "title": "Ubigeo"
+      },
+      "id": "ID",
+      "codigo": "Codigo",
+      "departamento": "Departamento",
+      "provincia": "Provincia",
+      "distrito": "Distrito",
+      "createdBy": "Created By",
+      "createdDate": "Created Date",
+      "lastModifiedBy": "Last Modified By",
+      "lastModifiedDate": "Last Modified Date"
+    }
+  }
+}

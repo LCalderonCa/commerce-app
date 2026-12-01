@@ -1,0 +1,33 @@
+{
+  "commerceApp": {
+    "datoFacturacion": {
+      "home": {
+        "title": "Dato Facturacions",
+        "refreshListLabel": "Refrescar lista",
+        "createLabel": "Crear nuevo Dato Facturacion",
+        "createOrEditLabel": "Crear o editar Dato Facturacion",
+        "notFound": "Ningún Dato Facturacions encontrado"
+      },
+      "created": "Un nuevo Dato Facturacion ha sido creado con el identificador {{ param }}",
+      "updated": "Un Dato Facturacion ha sido actualizado con el identificador {{ param }}",
+      "deleted": "Un Dato Facturacion ha sido eliminado con el identificador {{ param }}",
+      "delete": {
+        "question": "¿Seguro que quiere eliminar Dato Facturacion {{ id }}?"
+      },
+      "detail": {
+        "title": "Dato Facturacion"
+      },
+      "id": "ID",
+      "ruc": "Ruc",
+      "razonSocial": "Razon Social",
+      "direccionFiscal": "Direccion Fiscal",
+      "predeterminado": "Predeterminado",
+      "activo": "Activo",
+      "createdBy": "Created By",
+      "createdDate": "Created Date",
+      "lastModifiedBy": "Last Modified By",
+      "lastModifiedDate": "Last Modified Date",
+      "cliente": "Cliente"
+    }
+  }
+}

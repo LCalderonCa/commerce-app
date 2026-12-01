@@ -1,0 +1,9 @@
+{
+  "commerceApp": {
+    "Moneda": {
+      "null": "",
+      "PEN": "PEN",
+      "USD": "USD"
+    }
+  }
+}

@@ -1,0 +1,205 @@
+<div>
+  <h2 id="page-heading" data-cy="EnvioHeading">
+    <span jhiTranslate="commerceApp.envio.home.title">Envios</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading()">
+        <fa-icon icon="sync" [animation]="isLoading() ? 'spin' : undefined" />
+        <span jhiTranslate="commerceApp.envio.home.refreshListLabel">Refrescar lista</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-envio"
+        [routerLink]="['/envio/new']"
+      >
+        <fa-icon icon="plus" />
+        <span jhiTranslate="commerceApp.envio.home.createLabel">Crear nuevo Envio</span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error />
+
+  <jhi-alert />
+
+  @if (envios().length === 0) {
+    <div class="alert alert-warning" id="no-result">
+      <span jhiTranslate="commerceApp.envio.home.notFound">Ningún Envios encontrado</span>
+    </div>
+  } @else {
+    <div class="table-responsive table-entities" id="entities">
+      <table class="table table-striped" aria-describedby="page-heading">
+        <thead>
+          <tr jhiSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+            <th scope="col" jhiSortBy="id">
+              <div class="d-flex">
+                <span jhiTranslate="global.field.id">ID</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="courier">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.envio.courier">Courier</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="tracking">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.envio.tracking">Tracking</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="estado">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.envio.estado">Estado</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="direccionEntrega">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.envio.direccionEntrega">Direccion Entrega</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="ubigeoEntrega">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.envio.ubigeoEntrega">Ubigeo Entrega</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="referenciaEntrega">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.envio.referenciaEntrega">Referencia Entrega</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="nombreReceptor">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.envio.nombreReceptor">Nombre Receptor</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="telefonoReceptor">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.envio.telefonoReceptor">Telefono Receptor</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="fechaEstimada">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.envio.fechaEstimada">Fecha Estimada</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="fechaEntrega">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.envio.fechaEntrega">Fecha Entrega</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="createdBy">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.envio.createdBy">Created By</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="createdDate">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.envio.createdDate">Created Date</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="lastModifiedBy">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.envio.lastModifiedBy">Last Modified By</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="lastModifiedDate">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.envio.lastModifiedDate">Last Modified Date</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="pedido.nroPedido">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.envio.pedido">Pedido</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="direccion.alias">
+              <div class="d-flex">
+                <span jhiTranslate="commerceApp.envio.direccion">Direccion</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (envio of envios(); track trackId(envio)) {
+            <tr data-cy="entityTable">
+              <td>
+                <a [routerLink]="['/envio', envio.id, 'view']">{{ envio.id }}</a>
+              </td>
+              <td>{{ envio.courier }}</td>
+              <td>{{ envio.tracking }}</td>
+              <td [jhiTranslate]="'commerceApp.EstadoEnvio.' + (envio.estado ?? 'null')">
+                {{
+                  { null: '', PENDIENTE: 'PENDIENTE', EN_RUTA: 'EN_RUTA', ENTREGADO: 'ENTREGADO', DEVUELTO: 'DEVUELTO' }[
+                    envio.estado ?? 'null'
+                  ]
+                }}
+              </td>
+              <td>{{ envio.direccionEntrega }}</td>
+              <td>{{ envio.ubigeoEntrega }}</td>
+              <td>{{ envio.referenciaEntrega }}</td>
+              <td>{{ envio.nombreReceptor }}</td>
+              <td>{{ envio.telefonoReceptor }}</td>
+              <td>{{ envio.fechaEstimada | formatMediumDate }}</td>
+              <td>{{ envio.fechaEntrega | formatMediumDatetime }}</td>
+              <td>{{ envio.createdBy }}</td>
+              <td>{{ envio.createdDate | formatMediumDatetime }}</td>
+              <td>{{ envio.lastModifiedBy }}</td>
+              <td>{{ envio.lastModifiedDate | formatMediumDatetime }}</td>
+              <td>
+                @if (envio.pedido) {
+                  <div>
+                    <a [routerLink]="['/pedido', envio.pedido.id, 'view']">{{ envio.pedido.nroPedido }}</a>
+                  </div>
+                }
+              </td>
+              <td>
+                @if (envio.direccion) {
+                  <div>
+                    <a [routerLink]="['/direccion', envio.direccion.id, 'view']">{{ envio.direccion.alias }}</a>
+                  </div>
+                }
+              </td>
+              <td class="text-end">
+                <div class="btn-group">
+                  <a [routerLink]="['/envio', envio.id, 'view']" class="btn btn-info btn-sm" data-cy="entityDetailsButton">
+                    <fa-icon icon="eye" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.view">Vista</span>
+                  </a>
+
+                  <a [routerLink]="['/envio', envio.id, 'edit']" class="btn btn-primary btn-sm" data-cy="entityEditButton">
+                    <fa-icon icon="pencil-alt" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Editar</span>
+                  </a>
+
+                  <button type="button" (click)="delete(envio)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                    <fa-icon icon="times" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Eliminar</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>

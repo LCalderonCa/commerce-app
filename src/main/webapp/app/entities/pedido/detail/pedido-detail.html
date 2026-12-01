@@ -1,0 +1,150 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (pedido(); as pedidoRef) {
+      <div>
+        <h2 data-cy="pedidoDetailsHeading"><span jhiTranslate="commerceApp.pedido.detail.title">Pedido</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ pedidoRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.pedido.nroPedido">Nro Pedido</span></dt>
+          <dd>
+            <span>{{ pedidoRef.nroPedido }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.pedido.tipoEntrega">Tipo Entrega</span></dt>
+          <dd>
+            <span [jhiTranslate]="'commerceApp.TipoEntrega.' + (pedidoRef.tipoEntrega ?? 'null')">{{
+              { null: '', DELIVERY: 'DELIVERY', RECOJO_TIENDA: 'RECOJO_TIENDA' }[pedidoRef.tipoEntrega ?? 'null']
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.pedido.tipoComprobante">Tipo Comprobante</span></dt>
+          <dd>
+            <span [jhiTranslate]="'commerceApp.TipoComprobantePedido.' + (pedidoRef.tipoComprobante ?? 'null')">{{
+              { null: '', BOLETA: 'BOLETA', FACTURA: 'FACTURA' }[pedidoRef.tipoComprobante ?? 'null']
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.pedido.estado">Estado</span></dt>
+          <dd>
+            <span [jhiTranslate]="'commerceApp.EstadoPedido.' + (pedidoRef.estado ?? 'null')">{{
+              {
+                null: '',
+                PENDIENTE_PAGO: 'PENDIENTE_PAGO',
+                PAGADO: 'PAGADO',
+                EN_PREPARACION: 'EN_PREPARACION',
+                ENVIADO: 'ENVIADO',
+                LISTO_RECOJO: 'LISTO_RECOJO',
+                ENTREGADO: 'ENTREGADO',
+                RECHAZADO: 'RECHAZADO',
+                ANULADO: 'ANULADO',
+                CANCELADO: 'CANCELADO',
+                EXPIRADO: 'EXPIRADO',
+              }[pedidoRef.estado ?? 'null']
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.pedido.moneda">Moneda</span></dt>
+          <dd>
+            <span [jhiTranslate]="'commerceApp.Moneda.' + (pedidoRef.moneda ?? 'null')">{{
+              { null: '', PEN: 'PEN', USD: 'USD' }[pedidoRef.moneda ?? 'null']
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.pedido.subtotal">Subtotal</span></dt>
+          <dd>
+            <span>{{ pedidoRef.subtotal }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.pedido.descuento">Descuento</span></dt>
+          <dd>
+            <span>{{ pedidoRef.descuento }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.pedido.costoEnvio">Costo Envio</span></dt>
+          <dd>
+            <span>{{ pedidoRef.costoEnvio }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.pedido.igv">Igv</span></dt>
+          <dd>
+            <span>{{ pedidoRef.igv }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.pedido.total">Total</span></dt>
+          <dd>
+            <span>{{ pedidoRef.total }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.pedido.fechaPedido">Fecha Pedido</span></dt>
+          <dd>
+            <span>{{ pedidoRef.fechaPedido | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.pedido.fechaExpiracion">Fecha Expiracion</span></dt>
+          <dd>
+            <span>{{ pedidoRef.fechaExpiracion | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.pedido.observaciones">Observaciones</span></dt>
+          <dd>
+            <span>{{ pedidoRef.observaciones }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.pedido.createdBy">Created By</span></dt>
+          <dd>
+            <span>{{ pedidoRef.createdBy }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.pedido.createdDate">Created Date</span></dt>
+          <dd>
+            <span>{{ pedidoRef.createdDate | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.pedido.lastModifiedBy">Last Modified By</span></dt>
+          <dd>
+            <span>{{ pedidoRef.lastModifiedBy }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.pedido.lastModifiedDate">Last Modified Date</span></dt>
+          <dd>
+            <span>{{ pedidoRef.lastModifiedDate | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.pedido.cupon">Cupon</span></dt>
+          <dd>
+            @if (pedido()!.cupon) {
+              <div>
+                <a [routerLink]="['/cupon', pedido()!.cupon?.id, 'view']">{{ pedidoRef.cupon?.codigo }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="commerceApp.pedido.tiendaRecojo">Tienda Recojo</span></dt>
+          <dd>
+            @if (pedido()!.tiendaRecojo) {
+              <div>
+                <a [routerLink]="['/tienda', pedido()!.tiendaRecojo?.id, 'view']">{{ pedidoRef.tiendaRecojo?.nombre }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="commerceApp.pedido.atendidoPor">Atendido Por</span></dt>
+          <dd>
+            @if (pedido()!.atendidoPor) {
+              <div>
+                <a [routerLink]="['/empleado', pedido()!.atendidoPor?.id, 'view']">{{ pedidoRef.atendidoPor?.codigo }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="commerceApp.pedido.cliente">Cliente</span></dt>
+          <dd>
+            @if (pedido()!.cliente) {
+              <div>
+                <a [routerLink]="['/cliente', pedido()!.cliente?.id, 'view']">{{ pedidoRef.cliente?.codigo }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="button" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left" />&nbsp;<span jhiTranslate="entity.action.back">Volver</span>
+        </button>
+
+        <button type="button" [routerLink]="['/pedido', pedidoRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt" />&nbsp;<span jhiTranslate="entity.action.edit">Editar</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

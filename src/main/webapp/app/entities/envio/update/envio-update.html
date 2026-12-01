@@ -1,0 +1,352 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <form name="editForm" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+      <h2 id="jhi-envio-heading" data-cy="EnvioCreateUpdateHeading" jhiTranslate="commerceApp.envio.home.createOrEditLabel">
+        Crear o editar Envio
+      </h2>
+
+      <div>
+        <jhi-alert-error />
+
+        @if (editForm.controls.id.value !== null) {
+          <div class="mb-3">
+            <label class="form-label" for="field_id" jhiTranslate="global.field.id">ID</label>
+            <input type="number" class="form-control" name="id" id="field_id" data-cy="id" formControlName="id" [readonly]="true" />
+          </div>
+        }
+
+        @let courierRef = editForm.get('courier')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_courier" jhiTranslate="commerceApp.envio.courier">Courier</label>
+          <input type="text" class="form-control" name="courier" id="field_courier" data-cy="courier" formControlName="courier" />
+          @if (courierRef.invalid && (courierRef.dirty || courierRef.touched)) {
+            <div>
+              @if (courierRef.errors?.maxlength) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '80' }"
+                  >Este campo no puede superar más de 80 caracteres.</small
+                >
+              }
+            </div>
+          }
+        </div>
+
+        @let trackingRef = editForm.get('tracking')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_tracking" jhiTranslate="commerceApp.envio.tracking">Tracking</label>
+          <input type="text" class="form-control" name="tracking" id="field_tracking" data-cy="tracking" formControlName="tracking" />
+          @if (trackingRef.invalid && (trackingRef.dirty || trackingRef.touched)) {
+            <div>
+              @if (trackingRef.errors?.maxlength) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '100' }"
+                  >Este campo no puede superar más de 100 caracteres.</small
+                >
+              }
+            </div>
+          }
+        </div>
+
+        @let estadoRef = editForm.get('estado')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_estado" jhiTranslate="commerceApp.envio.estado">Estado</label>
+          <select class="form-select" name="estado" formControlName="estado" id="field_estado" data-cy="estado">
+            <option [ngValue]="null">{{ 'commerceApp.EstadoEnvio.null' | translate }}</option>
+            @for (estadoEnvio of estadoEnvioValues; track $index) {
+              <option [value]="estadoEnvio">{{ 'commerceApp.EstadoEnvio.' + estadoEnvio | translate }}</option>
+            }
+          </select>
+          @if (estadoRef.invalid && (estadoRef.dirty || estadoRef.touched)) {
+            <div>
+              @if (estadoRef.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">Este campo es obligatorio.</small>
+              }
+            </div>
+          }
+        </div>
+
+        @let direccionEntregaRef = editForm.get('direccionEntrega')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_direccionEntrega" jhiTranslate="commerceApp.envio.direccionEntrega">Direccion Entrega</label>
+          <input
+            type="text"
+            class="form-control"
+            name="direccionEntrega"
+            id="field_direccionEntrega"
+            data-cy="direccionEntrega"
+            formControlName="direccionEntrega"
+          />
+          @if (direccionEntregaRef.invalid && (direccionEntregaRef.dirty || direccionEntregaRef.touched)) {
+            <div>
+              @if (direccionEntregaRef.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">Este campo es obligatorio.</small>
+              }
+              @if (direccionEntregaRef.errors?.maxlength) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '200' }"
+                  >Este campo no puede superar más de 200 caracteres.</small
+                >
+              }
+            </div>
+          }
+        </div>
+
+        @let ubigeoEntregaRef = editForm.get('ubigeoEntrega')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_ubigeoEntrega" jhiTranslate="commerceApp.envio.ubigeoEntrega">Ubigeo Entrega</label>
+          <input
+            type="text"
+            class="form-control"
+            name="ubigeoEntrega"
+            id="field_ubigeoEntrega"
+            data-cy="ubigeoEntrega"
+            formControlName="ubigeoEntrega"
+          />
+          @if (ubigeoEntregaRef.invalid && (ubigeoEntregaRef.dirty || ubigeoEntregaRef.touched)) {
+            <div>
+              @if (ubigeoEntregaRef.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">Este campo es obligatorio.</small>
+              }
+              @if (ubigeoEntregaRef.errors?.maxlength) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '6' }"
+                  >Este campo no puede superar más de 6 caracteres.</small
+                >
+              }
+            </div>
+          }
+        </div>
+
+        @let referenciaEntregaRef = editForm.get('referenciaEntrega')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_referenciaEntrega" jhiTranslate="commerceApp.envio.referenciaEntrega"
+            >Referencia Entrega</label
+          >
+          <input
+            type="text"
+            class="form-control"
+            name="referenciaEntrega"
+            id="field_referenciaEntrega"
+            data-cy="referenciaEntrega"
+            formControlName="referenciaEntrega"
+          />
+          @if (referenciaEntregaRef.invalid && (referenciaEntregaRef.dirty || referenciaEntregaRef.touched)) {
+            <div>
+              @if (referenciaEntregaRef.errors?.maxlength) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '200' }"
+                  >Este campo no puede superar más de 200 caracteres.</small
+                >
+              }
+            </div>
+          }
+        </div>
+
+        @let nombreReceptorRef = editForm.get('nombreReceptor')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_nombreReceptor" jhiTranslate="commerceApp.envio.nombreReceptor">Nombre Receptor</label>
+          <input
+            type="text"
+            class="form-control"
+            name="nombreReceptor"
+            id="field_nombreReceptor"
+            data-cy="nombreReceptor"
+            formControlName="nombreReceptor"
+          />
+          @if (nombreReceptorRef.invalid && (nombreReceptorRef.dirty || nombreReceptorRef.touched)) {
+            <div>
+              @if (nombreReceptorRef.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">Este campo es obligatorio.</small>
+              }
+              @if (nombreReceptorRef.errors?.maxlength) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '100' }"
+                  >Este campo no puede superar más de 100 caracteres.</small
+                >
+              }
+            </div>
+          }
+        </div>
+
+        @let telefonoReceptorRef = editForm.get('telefonoReceptor')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_telefonoReceptor" jhiTranslate="commerceApp.envio.telefonoReceptor">Telefono Receptor</label>
+          <input
+            type="text"
+            class="form-control"
+            name="telefonoReceptor"
+            id="field_telefonoReceptor"
+            data-cy="telefonoReceptor"
+            formControlName="telefonoReceptor"
+          />
+          @if (telefonoReceptorRef.invalid && (telefonoReceptorRef.dirty || telefonoReceptorRef.touched)) {
+            <div>
+              @if (telefonoReceptorRef.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">Este campo es obligatorio.</small>
+              }
+              @if (telefonoReceptorRef.errors?.maxlength) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '15' }"
+                  >Este campo no puede superar más de 15 caracteres.</small
+                >
+              }
+            </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_fechaEstimada" jhiTranslate="commerceApp.envio.fechaEstimada">Fecha Estimada</label>
+          <div class="input-group">
+            <input
+              id="field_fechaEstimada"
+              data-cy="fechaEstimada"
+              type="text"
+              class="form-control"
+              name="fechaEstimada"
+              ngbDatepicker
+              #fechaEstimadaDp="ngbDatepicker"
+              formControlName="fechaEstimada"
+            />
+            <button type="button" class="btn btn-secondary" (click)="fechaEstimadaDp.toggle()"><fa-icon icon="calendar-alt" /></button>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_fechaEntrega" jhiTranslate="commerceApp.envio.fechaEntrega">Fecha Entrega</label>
+          <div class="d-flex">
+            <input
+              id="field_fechaEntrega"
+              data-cy="fechaEntrega"
+              type="datetime-local"
+              class="form-control"
+              name="fechaEntrega"
+              formControlName="fechaEntrega"
+              placeholder="YYYY-MM-DD HH:mm"
+            />
+          </div>
+        </div>
+
+        @let createdByRef = editForm.get('createdBy')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_createdBy" jhiTranslate="commerceApp.envio.createdBy">Created By</label>
+          <input type="text" class="form-control" name="createdBy" id="field_createdBy" data-cy="createdBy" formControlName="createdBy" />
+          @if (createdByRef.invalid && (createdByRef.dirty || createdByRef.touched)) {
+            <div>
+              @if (createdByRef.errors?.maxlength) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '50' }"
+                  >Este campo no puede superar más de 50 caracteres.</small
+                >
+              }
+            </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_createdDate" jhiTranslate="commerceApp.envio.createdDate">Created Date</label>
+          <div class="d-flex">
+            <input
+              id="field_createdDate"
+              data-cy="createdDate"
+              type="datetime-local"
+              class="form-control"
+              name="createdDate"
+              formControlName="createdDate"
+              placeholder="YYYY-MM-DD HH:mm"
+            />
+          </div>
+        </div>
+
+        @let lastModifiedByRef = editForm.get('lastModifiedBy')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_lastModifiedBy" jhiTranslate="commerceApp.envio.lastModifiedBy">Last Modified By</label>
+          <input
+            type="text"
+            class="form-control"
+            name="lastModifiedBy"
+            id="field_lastModifiedBy"
+            data-cy="lastModifiedBy"
+            formControlName="lastModifiedBy"
+          />
+          @if (lastModifiedByRef.invalid && (lastModifiedByRef.dirty || lastModifiedByRef.touched)) {
+            <div>
+              @if (lastModifiedByRef.errors?.maxlength) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '50' }"
+                  >Este campo no puede superar más de 50 caracteres.</small
+                >
+              }
+            </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_lastModifiedDate" jhiTranslate="commerceApp.envio.lastModifiedDate"
+            >Last Modified Date</label
+          >
+          <div class="d-flex">
+            <input
+              id="field_lastModifiedDate"
+              data-cy="lastModifiedDate"
+              type="datetime-local"
+              class="form-control"
+              name="lastModifiedDate"
+              formControlName="lastModifiedDate"
+              placeholder="YYYY-MM-DD HH:mm"
+            />
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_pedido" jhiTranslate="commerceApp.envio.pedido">Pedido</label>
+          <select
+            class="form-select"
+            id="field_pedido"
+            data-cy="pedido"
+            name="pedido"
+            formControlName="pedido"
+            [compareWith]="comparePedido"
+          >
+            @if (editForm.get(['pedido'])!.value === null) {
+              <option [ngValue]="null" selected></option>
+            }
+            @for (pedidoOption of pedidosCollection(); track $index) {
+              <option [ngValue]="pedidoOption">{{ pedidoOption.nroPedido }}</option>
+            }
+          </select>
+        </div>
+        @if (editForm.get(['pedido'])!.invalid && (editForm.get(['pedido'])!.dirty || editForm.get(['pedido'])!.touched)) {
+          <div>
+            @if (editForm.get(['pedido'])?.errors?.required) {
+              <small class="form-text text-danger" jhiTranslate="entity.validation.required">Este campo es obligatorio.</small>
+            }
+          </div>
+        }
+
+        <div class="mb-3">
+          <label class="form-label" for="field_direccion" jhiTranslate="commerceApp.envio.direccion">Direccion</label>
+          <select
+            class="form-select"
+            id="field_direccion"
+            data-cy="direccion"
+            name="direccion"
+            formControlName="direccion"
+            [compareWith]="compareDireccion"
+          >
+            <option [ngValue]="null"></option>
+            @for (direccionOption of direccionsSharedCollection(); track $index) {
+              <option [ngValue]="direccionOption">{{ direccionOption.alias }}</option>
+            }
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <button type="button" id="cancel-save" data-cy="entityCreateCancelButton" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon icon="ban" />&nbsp;<span jhiTranslate="entity.action.cancel">Cancelar</span>
+        </button>
+
+        <button
+          type="submit"
+          id="save-entity"
+          data-cy="entityCreateSaveButton"
+          [disabled]="editForm.invalid || isSaving()"
+          class="btn btn-primary"
+        >
+          <fa-icon icon="save" />&nbsp;<span jhiTranslate="entity.action.save">Guardar</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

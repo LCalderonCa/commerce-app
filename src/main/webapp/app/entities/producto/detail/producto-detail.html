@@ -1,0 +1,106 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (producto(); as productoRef) {
+      <div>
+        <h2 data-cy="productoDetailsHeading"><span jhiTranslate="commerceApp.producto.detail.title">Producto</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ productoRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.producto.sku">Sku</span></dt>
+          <dd>
+            <span>{{ productoRef.sku }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.producto.nombre">Nombre</span></dt>
+          <dd>
+            <span>{{ productoRef.nombre }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.producto.slug">Slug</span></dt>
+          <dd>
+            <span>{{ productoRef.slug }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.producto.modelo">Modelo</span></dt>
+          <dd>
+            <span>{{ productoRef.modelo }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.producto.descripcion">Descripcion</span></dt>
+          <dd>
+            <span>{{ productoRef.descripcion }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.producto.especificaciones">Especificaciones</span></dt>
+          <dd>
+            <span>{{ productoRef.especificaciones }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.producto.precioLista">Precio Lista</span></dt>
+          <dd>
+            <span>{{ productoRef.precioLista }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.producto.precioOferta">Precio Oferta</span></dt>
+          <dd>
+            <span>{{ productoRef.precioOferta }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.producto.pesoKg">Peso Kg</span></dt>
+          <dd>
+            <span>{{ productoRef.pesoKg }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.producto.garantiaMeses">Garantia Meses</span></dt>
+          <dd>
+            <span>{{ productoRef.garantiaMeses }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.producto.activo">Activo</span></dt>
+          <dd>
+            <span>{{ productoRef.activo }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.producto.createdBy">Created By</span></dt>
+          <dd>
+            <span>{{ productoRef.createdBy }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.producto.createdDate">Created Date</span></dt>
+          <dd>
+            <span>{{ productoRef.createdDate | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.producto.lastModifiedBy">Last Modified By</span></dt>
+          <dd>
+            <span>{{ productoRef.lastModifiedBy }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.producto.lastModifiedDate">Last Modified Date</span></dt>
+          <dd>
+            <span>{{ productoRef.lastModifiedDate | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="commerceApp.producto.categoria">Categoria</span></dt>
+          <dd>
+            @if (producto()!.categoria) {
+              <div>
+                <a [routerLink]="['/categoria', producto()!.categoria?.id, 'view']">{{ productoRef.categoria?.nombre }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="commerceApp.producto.marca">Marca</span></dt>
+          <dd>
+            @if (producto()!.marca) {
+              <div>
+                <a [routerLink]="['/marca', producto()!.marca?.id, 'view']">{{ productoRef.marca?.nombre }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="button" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left" />&nbsp;<span jhiTranslate="entity.action.back">Volver</span>
+        </button>
+
+        <button type="button" [routerLink]="['/producto', productoRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt" />&nbsp;<span jhiTranslate="entity.action.edit">Editar</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>
